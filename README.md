@@ -19,6 +19,8 @@ can't be verified by the software, so **you are solely responsible** for your us
 Using Helios requires agreeing to the full terms in **[LEGAL.md](LEGAL.md)**, which are shown at
 setup and at each person's first sign-in.
 
+![The Helios Library: every app as a card, with where it is and its Settings](doc/images/library.png)
+
 ## Use cases
 
 1. **App and game companies** can deliver their software straight to users in the browser, with nothing to
