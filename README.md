@@ -87,6 +87,16 @@ setup and at each person's first sign-in.
 
 Details and the full tables are under **Requirements to run on a server** below.
 
+## Quick start (Windows)
+
+1. **Download** `helios-1.0.0-win-x64.zip` from the [Releases page](https://github.com/ramseur/helios/releases) and unzip it somewhere you can keep it. Helios keeps its accounts and settings in a `data` folder next to `Helios.exe`.
+2. **Double-click `Helios.exe`.** A console window opens and stays open while Helios runs; closing it stops Helios. Windows may warn about an unknown publisher, because the program is not code-signed yet: choose **More info**, then **Run anyway**.
+3. **Open <http://localhost:5000>** in your browser. Helios does not open it for you, and port 5000 answers on this PC only. If that port is busy, start it from a terminal with `Helios.exe --urls http://localhost:5290` and use that address instead.
+4. **Set up the admin.** The first visit goes to the setup page. It asks for a one-time code: the console says where it is, and it is in `data\setup-code.txt` next to `Helios.exe`. Enter the code, choose a user name and a password of at least 12 characters, and accept the Legal Notice.
+5. **Try an app.** Open **Admin > Manage Library > Catalog**, press **Add** beside **Helios Check**, then open it from **Library**.
+
+That is all you need to start. The steps below cover adding your own apps and people, other devices and HTTPS, and building from source.
+
 ## Getting started
 
 1. **Get Helios.** On Windows, unzip the release package and double-click `Helios.exe` (see **Run the Windows package**); or from a source checkout run `dotnet run --project src/Helios.Host` (see **Build and run**).
