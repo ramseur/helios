@@ -9,9 +9,11 @@ To run it
 1. Unzip this folder somewhere you can keep it. Helios stores its data (accounts, settings,
    downloaded providers) in a "data" folder next to Helios.exe.
 2. Double-click Helios.exe. A console window opens; leave it open while Helios runs.
-3. Open http://localhost:5000 in a browser. The first time, you create the admin account and
+3. Open http://localhost:5000 in a browser. The first visit goes to the setup page: it asks for the
+   one-time code in "setup-code.txt" in the data folder, then you create the admin account and
    accept the Legal Notice.
-4. In Manage Library, add a library folder, then add your apps. A test app, Helios Check, is already there to try.
+4. In Admin > Manage Library > Catalog, press Add beside Helios Check to try it, or press Add beside any
+   app Helios can fetch. To add an app you already have, use Manage Library > Apps > Add an app.
 
 About running apps
 ------------------

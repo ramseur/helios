@@ -4,12 +4,15 @@ Helios - start here
 1. Unzip the folder somewhere you can keep it (Helios keeps its accounts and settings in a
    "data" folder next to Helios.exe).
 2. Double-click Helios.exe and leave the window open.
-3. Open http://localhost:5000 in a browser. The first visit creates the admin account.
-4. Manage Library > Providers: check that the built-in WebAssembly engine is listed.
-5. Manage Library > Folders: choose the folder where your apps live. Then add them.
+3. Open http://localhost:5000 in a browser. The first visit goes to the setup page. It asks for the
+   one-time code in "setup-code.txt" in the data folder, a user name and password for the first admin,
+   and your agreement to the Legal Notice.
+4. Admin > Manage Library > Catalog: press Add beside Helios Check, then open it from Library to see
+   what your browser and this computer can do.
+5. Add your own apps: Manage Library > Apps > Add an app, or press Add beside any app in the Catalog.
+   Helios shows what it found and asks you to approve exactly that build.
 
-Apps that carry their own WebAssembly build open in your browser, on your own computer. A test app, Helios Check,
-is installed for you: open it from Apps to see that everything works.
+Apps run in your browser, on your own computer.
 
 Providers you add are kept in the "data/providers" folder next to Helios.exe (each
 version in its own folder; Manage Library > Providers shows the exact path). The "providers" folder

@@ -42,9 +42,11 @@ Remove-Item (Join-Path $out "web.config") -Force -ErrorAction SilentlyContinue #
 # What changed and where to start, inside the folder and beside it.
 Copy-Item (Join-Path $repo "packaging/START-HERE.txt") (Join-Path $out "START-HERE.txt")
 $changelog = Get-Content (Join-Path $repo "CHANGELOG.md") -Raw
-$unreleased = if ($changelog -match '(?s)## \[Unreleased\]\s*(.*?)\r?\n## \[') { $Matches[1].Trim() } else { "" }
-@("Helios $version - release notes", "", "Helios stays on 0.x until something is playable, so anything may change between versions.", "",
-  "Known limits: streaming has been removed and apps run in your browser, but only apps that carry their own WebAssembly build open so far; not safe to expose to the internet (no HTTPS); Windows only.", "",
+# The notes are this version's own section of the changelog; if it has none yet, whatever is under Unreleased.
+$versionPattern = '(?s)## \[' + [regex]::Escape($version) + '\][^\r\n]*\r?\n(.*?)(?:\r?\n## \[|\z)'
+$unreleased = if ($changelog -match $versionPattern) { $Matches[1].Trim() } elseif ($changelog -match '(?s)## \[Unreleased\]\s*(.*?)\r?\n## \[') { $Matches[1].Trim() } else { "" }
+@("Helios $version - release notes", "", "Version 1.0.0 is the first public release.", "",
+  "Known limits: apps run in your browser as WebAssembly (nothing is streamed); HTTPS is built in but has not yet been proven on a real second device or against Let's Encrypt itself, so keep Helios on a network you trust; Windows x64 is the only platform it has been run on; adding a provider from a GitHub project or a link, several apps at once, and saves on the host are not built yet.", "",
   "What is in this version", "-----------------------", $unreleased) -join "`n" | Set-Content (Join-Path $out "RELEASE-NOTES.txt") -Encoding utf8
 
 # Which code this package was built from, so a zip can always be matched to a commit.
