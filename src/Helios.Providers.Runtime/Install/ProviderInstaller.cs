@@ -54,7 +54,7 @@ public sealed class PreparedInstallStore
 /// <summary>
 /// Installs a provider in two steps so the user can see what they are approving:
 /// <see cref="PrepareAsync"/> downloads and checks the file, <see cref="CommitAsync"/> unpacks, validates the package,
-/// and switches to it. See doc/plan.md section 20 for the integrity rules this implements.
+/// and switches to it. See doc/plan.md (Design notes: Providers) for the integrity rules this implements.
 /// </summary>
 public sealed partial class ProviderInstaller(
     IReleaseSource releases,

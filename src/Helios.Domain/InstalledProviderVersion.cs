@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BUSL-1.1
 namespace Helios.Domain;
 
-/// <summary>How well a downloaded provider file was verified. See doc/plan.md section 20.</summary>
+/// <summary>How well a downloaded provider file was verified. See doc/plan.md, Design notes: Providers.</summary>
 public enum IntegrityLevel
 {
     /// <summary>The file matched a checksum the publisher provides (for example GitHub's release digest).</summary>

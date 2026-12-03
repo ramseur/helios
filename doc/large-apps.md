@@ -366,7 +366,7 @@ These need only an app already in the library (Helios Big or a sample).
 
 ### D. Known gaps (nothing to test; decide if they are worth building)
 
-- Compressing any kind of file when a checker says it pays: planned as step 8 in plan.md (Warzone's `.data` would go from 64 MB to about 38 MB on the first launch).
+- Compressing any kind of file when a checker says it pays: planned as step 8 of W13 in plan.md (Warzone's `.data` would go from 64 MB to about 38 MB on the first launch).
 - Fetching many small files in one request.
 - Checking each block against its chunk hash in the browser.
 

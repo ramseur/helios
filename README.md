@@ -97,7 +97,7 @@ Details and the full tables are under **Requirements to run on a server** below.
 6. **Use it from other devices.** Open **Admin > Security** and choose how people will reach Helios (a public IP address with a free Let's Encrypt certificate, your own domain, an uploaded certificate, or only this PC). The **Check a device** page tests a phone or TV. See **Using Helios from other devices (HTTPS)**.
 7. **Build it yourself (optional).** You need the .NET 10 SDK (10.0.103 or a later 10.0 release; `global.json` pins it) and nothing else. From the repository root:
    - `dotnet build Helios.slnx` builds everything (warnings are errors).
-   - `dotnet test Helios.slnx` runs all the tests (about 580; the integration tests take several minutes). Stop a running Helios first on Windows, because it locks its own files.
+   - `dotnet test Helios.slnx` runs all the tests (about 600; the integration tests take several minutes). Stop a running Helios first on Windows, because it locks its own files.
    - `dotnet run --project src/Helios.Host` starts it for development on `http://localhost:5171`. Run it from the repository root in Development mode, or it opens an empty data folder and shows unstyled pages (see **Run from source**).
    - `pwsh scripts/publish.ps1` makes the Windows release package (a self-contained folder, a zip, release notes and checksums) in `release/`.
    - To build an **app** for Helios rather than Helios itself, use `tools/Helios.Pack` to pack a folder, or **Admin > Manage Library > Build** (**Set up a folder as an app** for finished web app files, **Build from source** for a project) to build a C or C++ project with Emscripten (see [doc/bundles.md](doc/bundles.md)).

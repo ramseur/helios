@@ -147,7 +147,7 @@ All are ours (CC0) unless noted, none ships third-party content, and the built b
 | `samples/helios-big` | One program as wasm32 and wasm64, a 3 GB generated data file in 16 MB chunks, a timing page; results in `large-apps.md` | `scripts/make-sample-big.ps1` |
 | `samples/helios-threads` | One program with threads as wasm64 and wasm32; scaling, shared memory, a 4.6 GB heap with four threads | `scripts/make-sample-threads.ps1` |
 | `samples/helios-cache` | `helios-cache.js`, a helper that reads a big file a block at a time (compressed on the way), keeps the blocks in the browser's private file system between launches, and remembers what starting needs; usage in `large-apps.md` section 7a | copy into a bundle |
-| wasm-sobel (MDN, CC0 with an MIT part) | A real third-party prebuilt app, pinned to a commit, used by the sample acceptance stages S1 to S6 in `plan.md` | `scripts/make-sample-sobel.ps1` |
+| wasm-sobel (MDN, CC0 with an MIT part) | A real third-party prebuilt app, pinned to a commit, used by the sample acceptance tests in `tests/Helios.Tests.Samples` | `scripts/make-sample-sobel.ps1` |
 
 The `make-sample-*.ps1` scripts need an installed Emscripten (`-Framework <folder>`) and the .NET SDK. Known-good and deliberately broken bundles for the tests (a bad file hash, a path escape, an invalid `.wasm`, a bundle that tries to contact another host, an app folder that goes missing) live in the test projects.
 
