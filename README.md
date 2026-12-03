@@ -52,18 +52,31 @@ setup and at each person's first sign-in.
 - **Only WebAssembly.** An emulator is welcome if it is a WebAssembly build (installed as a provider). Native emulators are out of
   scope, because they run on the host's CPU and cannot run in a browser.
 
-**What is built today:** accounts and roles, sessions, Legal Notice acceptance, the **Library** (one home: running apps first, then
-recent ones, each with its own Settings panel) and categories, ownership statements (kept after removal), the **Catalog** (Warzone
-2100, N64Wasm, TabStationToo, Ruffle, BrowserPod and Helios Check, each downloaded and checked by Helios itself), **Set up a folder
-as an app**, Add and Edit pages that show the build's details, **Outside access** per app, the app bundle format and checks
-(`build.json`, fingerprint approval, big files in chunks, an optional data folder and start-up arguments), apps served from their own
-address with launch tokens and isolation headers, the Launch page (what the browser can do, frames, storage, a frame limit of 30
-to 120 per app, what an app has kept for faster starts with a Clear button), compressed delivery for big apps, Build from source
-with Emscripten, the audit log (with warnings and errors from Helios itself) and daily log files, backup, security headers and
-rate limits, HTTPS management on one Security page (a Let's Encrypt certificate for a public IP address or a domain, an uploaded
-certificate, a home-network certificate, redirect, HSTS, reverse proxies), a page that checks a device (`/Check`), and the
-Windows release package. **Not built:** adding a provider from a GitHub project or a link, several apps running at once with
-Pause, saves on the host, and threads in Build from source. See [doc/plan.md](doc/plan.md).
+### What is built today
+
+**People and control**
+- Accounts and roles, sessions, and Legal Notice acceptance.
+- Ownership statements, kept even after an app or person is removed.
+- An audit log (including warnings and errors from Helios itself), daily log files, backup, security headers and rate limits.
+
+**The Library and apps**
+- The **Library**: one home, with running apps first, then recent ones, each with its own Settings panel, plus categories.
+- The **Catalog**: Warzone 2100, N64Wasm, TabStationToo, Ruffle, BrowserPod and Helios Check, each downloaded and checked by Helios itself.
+- **Set up a folder as an app**, and Add and Edit pages that show the build's details.
+- **Outside access**, set per app.
+- **Build from source** with Emscripten.
+
+**Running apps**
+- The app bundle format and checks: `build.json`, fingerprint approval, big files in chunks, an optional data folder and start-up arguments.
+- Apps served from their own address, with launch tokens and isolation headers; compressed delivery for big apps.
+- The Launch page: what the browser can do, frames, storage, a frame limit of 30 to 120 per app, and what an app has kept for faster starts, with a Clear button.
+
+**HTTPS and devices**
+- One Security page for HTTPS: a Let's Encrypt certificate for a public IP address or a domain, an uploaded certificate, a home-network certificate, redirect, HSTS and reverse proxies.
+- A page that checks a device (`/Check`).
+- The Windows release package.
+
+**Not built yet:** adding a provider from a GitHub project or a link, several apps running at once with Pause, saves on the host, and threads in Build from source. See [doc/plan.md](doc/plan.md).
 
 ## Requirements at a glance
 
