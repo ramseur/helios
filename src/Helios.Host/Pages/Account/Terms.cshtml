@@ -1,0 +1,18 @@
+@page
+@model Helios.Host.Pages.Account.TermsModel
+@{
+    Layout = "_Bare";
+    ViewData["Title"] = "Legal notice";
+}
+
+<form class="dialog" method="post" novalidate>
+  <a class="brand"><span class="mark"></span><span>Helios</span></a>
+  <h1>One quick thing</h1>
+  <p class="lead">Helios needs you to agree to the Legal Notice (version @LegalNotice.CurrentVersion) before you continue.</p>
+  <label class="consent">
+    <input asp-for="Accept" type="checkbox">
+    <span>I have read and agree to the <a asp-page="/Legal" target="_blank" rel="noopener">Legal Notice</a>, and I own or license the apps I will run with Helios.</span>
+  </label>
+  <div asp-validation-summary="All" class="formerr"></div>
+  <button class="btn primary" type="submit">Continue</button>
+</form>

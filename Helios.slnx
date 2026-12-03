@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Helios.Apps/Helios.Apps.csproj" />
+    <Project Path="src/Helios.Data/Helios.Data.csproj" />
+    <Project Path="src/Helios.Domain/Helios.Domain.csproj" />
+    <Project Path="src/Helios.Host/Helios.Host.csproj" />
+    <Project Path="src/Helios.Providers.Abstractions/Helios.Providers.Abstractions.csproj" />
+    <Project Path="src/Helios.Providers.Runtime/Helios.Providers.Runtime.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Helios.Pack/Helios.Pack.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Helios.Tests.Integration/Helios.Tests.Integration.csproj" />
+    <Project Path="tests/Helios.Tests.Unit/Helios.Tests.Unit.csproj" />
+  </Folder>
+</Solution>

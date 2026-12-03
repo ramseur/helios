@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "name": "Helios Check",
+  "version": "1.0.0",
+  "publisher": "Helios",
+  "license": {
+    "id": "CC0-1.0",
+    "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "sourceUrl": "https://github.com/ramseur/helios"
+  },
+  "runtime": "wasm",
+  "entry": "app/index.html",
+  "builds": [
+    {
+      "target": "wasm32",
+      "file": "app/index.wasm"
+    }
+  ],
+  "network": [],
+  "files": [
+    {
+      "path": "app/NOTICES-NOTICE.txt",
+      "size": 780,
+      "sha256": "ab66712f250966bbdb4070549907a460efeddfac1dd2e80d077cd26cefb778a9"
+    },
+    {
+      "path": "app/index.html",
+      "size": 5134,
+      "sha256": "6cc444a3f4e99c1714490267b32d2a62cf1de4e7ff32b89878d734a41c36376c"
+    },
+    {
+      "path": "app/index.js",
+      "size": 12316,
+      "sha256": "a3471d8899b3a7246b16589ed33ebf0b37eea65092b54094f397c97924d74fb1"
+    },
+    {
+      "path": "app/index.wasm",
+      "size": 12687,
+      "sha256": "51a546ce4930ef9213bd45e0ca19f787b3e1ed19d12e1bbcc1f8ba48b98d05ec"
+    }
+  ],
+  "notices": "app/NOTICES-NOTICE.txt"
+}

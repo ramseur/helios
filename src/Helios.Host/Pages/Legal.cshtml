@@ -1,0 +1,11 @@
+@page
+@model LegalModel
+@{
+    ViewData["Title"] = "Legal notice";
+    if (User.Identity?.IsAuthenticated != true) { Layout = "_Bare"; }
+}
+
+<article class="legal">
+  @Model.Html
+  <p><a asp-page="/Index">Back to Helios</a></p>
+</article>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Sign in - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<main class="center">
+  
+<form action="index.html" method="get">
+  <a class="brand"><span class="mark"></span><span>Helios</span></a>
+  <h1>Sign in</h1>
+  <p class="lead">Use the account your host admin gave you.</p>
+  <input type="hidden" id="ReturnUrl" name="ReturnUrl" value="">
+  <div class="field">
+    <label for="Input_UserName">User name</label>
+    <input autocomplete="username" required autofocus type="text" id="Input_UserName" name="Input.UserName" value="">
+  </div>
+  <div class="field">
+    <label for="Input_Password">Password</label>
+    <input type="password" autocomplete="current-password" required id="Input_Password" name="Input.Password">
+  </div>
+  <div class="formerr validation-summary-valid" data-valmsg-summary="true"><ul><li style="display:none"></li>
+</ul></div>
+  <button class="btn primary" type="submit">Sign in</button>
+  <p class="hint" style="margin-top:12px">Admin and forgot your password? On the PC where Helios runs, stop it and run it once with <code>--recover</code>: it writes a starter password to a file in the data folder. There is no reset by email.</p>
+</form>
+
+<p class="hint" style="text-align:center;margin-top:14px">Design shortcuts: <a href="setup.html">first-run Setup</a> &middot; <a href="terms.html">a new member's first sign-in</a> &middot; <a href="legal.html">Legal Notice</a></p>
+</main>
+
+</body>
+</html>

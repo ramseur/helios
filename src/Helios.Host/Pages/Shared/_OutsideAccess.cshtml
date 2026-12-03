@@ -1,0 +1,28 @@
+@using Helios.Domain
+@model OutsideChoices
+@* The admin's table of outside access for one app, the same on the Add and Edit pages. One row per kind of access, never per address. Off blocks it; On allows exactly that kind for everyone who may open the app. *@
+<div class="span2"><h2 class="fs-title">Outside access</h2>
+  <p class="hint">Choose what this app may reach outside Helios. <b>Off</b> blocks it (the app may not start). <b>On for this app</b> allows it for everyone who may open it. Helios can't know in advance where an app's content comes from, so these are options for each kind of access, not a list of addresses, and the explanations never name one. <b>Ask the person</b> comes with each person's own Settings and is not available yet.</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Option</th><th>What it allows</th><th>For this app</th></tr></thead>
+    <tbody>
+    @foreach (var group in OutsideOptions.All.GroupBy(o => o.Group))
+    {
+      <tr><td colspan="3" class="outside-group">@group.Key</td></tr>
+      foreach (var option in group)
+      {
+        <tr>
+          <td><b>@option.Title</b></td>
+          <td>@if (option.Strong) { <span class="bad-text">Stronger than the others.</span> <text> </text> }@option.Description@if (!option.Built) { <text> </text><span class="chip">Coming soon</span> }</td>
+          <td class="outside-choice"><select name="Outside[@option.Id]" aria-label="@option.Id" disabled="@(!option.Built)">
+            <option value="off" selected="@(!Model.IsOn(option.Id))">Off</option>
+            <option value="ask" disabled>Ask the person (coming soon)</option>
+            <option value="on" selected="@Model.IsOn(option.Id)">On for this app</option>
+          </select></td>
+        </tr>
+      }
+    }
+    </tbody>
+  </table></div>
+  <p class="hint u-margin-top-10px">The app's policy is built from the options set to On and nothing wider. Anything else is blocked. The choices are saved with the approval and are part of the fingerprint: if they change, the app stops until it is approved again.</p>
+</div>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Setting up a folder - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span></div>
+<nav class="subtabs" aria-label="Manage Library sections">
+  <a href="manage-apps.html">Apps<span class="count">3</span></a>
+  <a href="catalog.html">Catalog<span class="count">4</span></a>
+  <a aria-current="page" href="build-app.html">Build</a>
+  <a  href="manage-providers.html">Providers<span class="count">3</span></a>
+  <a href="manage-categories.html">Categories<span class="count">3</span></a>
+</nav>
+
+<div class="build-grid">
+<section class="build-col">
+  <h2 class="state">Set up a folder as an app</h2>
+  <section class="panel" aria-live="polite">
+    <div class="kv">
+      <span class="chip"><span class="dot warn"></span>Setting up</span>
+      <span class="chip"><code>D:\Helios apps\Warzone 2100</code></span>
+      <span class="chip">Running for 0:19</span>
+    </div>
+    <p style="margin:12px 0 0;font-size:16px"><b>Reading every file to give it a checksum.</b> A big app takes a minute or more. You can leave this page; it carries on, and it is here when you come back.</p>
+
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="table">
+        <tbody>
+          <tr><td><b>Read the folder</b><br><small class="hint">14 files, 84 MB. No links and no hidden files.</small></td><td style="width:140px"><span class="chip">Done</span></td></tr>
+          <tr><td><b>Checksum every file</b><br><small class="hint">So Helios can tell later if anything in the folder changes.</small>
+            <div style="margin-top:8px"><progress max="84" value="37" style="width:100%"></progress></div>
+            <small class="hint">37 MB of 84 MB</small></td><td><span class="chip"><span class="dot warn"></span>Running</span></td></tr>
+          <tr><td><b>Write build.json</b><br><small class="hint">One file, added to the folder only when every checksum is done.</small></td><td><span class="chip">Waiting</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px"><button class="btn" type="button">Stop</button><a class="btn primary" href="add-apps.html" title="Drawn here so the next page can be reached; in the app the page goes on by itself when the checksums are done">Continue to the review</a></div>
+  </section>
+</section>
+</div>
+
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-29): what happens after Write build.json and review.</b> This is the same panel and the same progress bar and Stop button as the Add page's check of a big app, and it sits on the Build tab. <b>While it runs:</b> the three steps above, the bytes done, and Stop. <b>Stop leaves the folder exactly as it was:</b> <code>build.json</code> is written only when every checksum is finished (to a temporary name first, then renamed), so a stopped or failed set-up never leaves half a file behind. <b>When it finishes,</b> the page goes on by itself to the <b>review</b> (the Add page's "What Helios found": the build, its fingerprint, the category and the one tick that approves it and states the right to host), with the folder and answers already filled in. <b>If it fails:</b> it says which file could not be read, or that Helios is not allowed to write in the folder and where, and offers Try again or Change the answers (back to the form with everything still filled in); the folder is unchanged. <b>If the files change while it runs,</b> it starts the checksums again, and says so. The folder path and sizes are the real ones for the Warzone 2100 web build packed on 2026-11-29, apart from the path. For a small app none of this is seen: it is done before the page is drawn and the review appears at once.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

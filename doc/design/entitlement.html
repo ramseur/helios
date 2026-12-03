@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Confirm you own this app - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a aria-current="page" href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Before you open N64Wasm</h1></div>
+
+<section class="panel" style="max-width:720px">
+  <dl class="facts">
+    <dt>App</dt><dd>N64Wasm <span class="chip">Emulator</span></dd>
+    <dt>Runs with</dt><dd>WebAssembly</dd>
+  </dl>
+
+  <h2 class="fs-title" style="margin-top:20px">This app reaches outside</h2>
+  <dl class="facts">
+    <dt>Outside scripts</dt><dd>Asked for by this app</dd>
+    <dt>Outside styles</dt><dd>Asked for by this app</dd>
+    <dt>Run text as code</dt><dd><span class="chip"><span class="dot ok"></span>Allowed by your admin</span></dd>
+  </dl>
+
+  <form action="launch.html" method="get" style="margin-top:18px">
+    <label class="consent">
+      <input type="checkbox" name="outside" value="true" required>
+      <span>Allow this app to use outside scripts and styles.</span>
+    </label>
+    <label class="consent" style="margin-top:10px">
+      <input type="checkbox" name="confirm" value="true" required>
+      <span>I own or license N64Wasm, and I will use it only as its license allows.</span>
+    </label>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn primary" type="submit">Confirm and open</button>
+      <a class="btn" href="index.html">Cancel</a>
+    </div>
+  </form>
+  <p class="hint" style="margin-top:14px;max-width:62ch">Helios can't check your statement. It records it (who, which app, when) and an admin can see and revoke it. You can change what this app may reach later, in its Settings in the Library.</p>
+</section>
+
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-29): an app that reaches outside.</b> Short on purpose. The statement page gets one block, <i>This app reaches outside</i>, with a line per kind of access the admin approved. A row set to <b>Ask the person</b> gets a tick the person must make (here, scripts and styles); a row set to <b>On for this app</b> is only listed, as "Allowed by your admin" (here, running text as code); a row set to <b>Off</b> means the app is not offered. An app with no outside access shows none of this. What the person can change afterwards is in the app's Settings in the <a href="index.html#settings-tabstationtoo">Library</a>, and what they see when an app cannot start is on the <a href="launch.html">open-app page</a>. Drawn for N64Wasm as it ships, which needs outside scripts and styles and runs text as code. Only the options are named, never addresses: Helios cannot know where an app's content will come from.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

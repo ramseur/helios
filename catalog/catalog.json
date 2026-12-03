@@ -1,0 +1,544 @@
+[
+  {
+    "id": "warzone-2100",
+    "title": "Warzone 2100",
+    "tagline": "The Warzone 2100 Project's own web build of its real-time strategy game.",
+    "genre": "Game",
+    "publisher": "Warzone 2100 Project",
+    "version": "web-2026-11-29",
+    "license": "GPL-2.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0 AND OFL-1.1 AND BSL-1.0",
+    "sizeBytes": 88045571,
+    "helios": {
+      "runtime": "wasm",
+      "category": "Game",
+      "name": "Warzone 2100",
+      "termsUrl": "https://github.com/Warzone2100/warzone2100/blob/master/COPYING",
+      "sourceUrl": "https://github.com/Warzone2100/warzone2100",
+      "entry": "app/index.html",
+      "builds": [
+        {
+          "target": "wasm32",
+          "file": "app/warzone2100.wasm"
+        }
+      ],
+      "network": [],
+      "notices": "Warzone 2100 (web build)\n\nAn unmodified copy of the Warzone 2100 Project's own web build, as published at https://play.wz2100.net/latest/ (program, page, loader and data).\nProject and source: https://github.com/Warzone2100/warzone2100\nLicense terms: https://github.com/Warzone2100/warzone2100/blob/master/COPYING\n\nLicenses named for this build (SPDX): GPL-2.0-or-later (the program), CC-BY-SA-3.0 (much of the game's art and sound), CC0-1.0, OFL-1.1 (fonts), BSL-1.0.\nThe project states further exceptions and the licenses of its data in its COPYING and data license files; read them at the address above.\n\nKnown gap: the program is built with libraries linked into it statically. They are not itemised here.\nA full list of components and their license texts is in the project's source repository.\n",
+      "files": [
+        {
+          "path": "app/assets/android-chrome-192x192.png",
+          "url": "https://play.wz2100.net/latest/assets/android-chrome-192x192.png",
+          "size": 23331,
+          "sha256": "e4ab588956e98cc2dbe02e29826dd82965eaae4ef401f85ef477f57a02630ccd"
+        },
+        {
+          "path": "app/assets/apple-touch-icon.png",
+          "url": "https://play.wz2100.net/latest/assets/apple-touch-icon.png",
+          "size": 18763,
+          "sha256": "c9ad817abf3ed0922a14e6326fdf780a27fb0180a806eacd2a28868961036d5b"
+        },
+        {
+          "path": "app/assets/favicon-16x16.png",
+          "url": "https://play.wz2100.net/latest/assets/favicon-16x16.png",
+          "size": 968,
+          "sha256": "417bd4a3447fa3c36170ea2622c642e9d6bdc568b1715e88d0dd05591f47c323"
+        },
+        {
+          "path": "app/assets/favicon-32x32.png",
+          "url": "https://play.wz2100.net/latest/assets/favicon-32x32.png",
+          "size": 2061,
+          "sha256": "6f5eb8e15be4786c9697a6db936c2f149ca5d354f40f104ee62c3e93f7f28ee8"
+        },
+        {
+          "path": "app/index.html",
+          "url": "https://play.wz2100.net/latest/index.html",
+          "size": 90930,
+          "sha256": "0e9e5fc07a88e939e05381a29292644bc1a22b0913b1055649aec21627538ebd"
+        },
+        {
+          "path": "app/manifest.json",
+          "url": "https://play.wz2100.net/latest/manifest.json",
+          "size": 863,
+          "sha256": "3842a16b6069ac832bddffa18b6954fcf94156826847a1cfa5fe09cb4e291544"
+        },
+        {
+          "path": "app/pkg/music/warzone2100-music.data",
+          "url": "https://data.play.wz2100.net/latest/pkg/music/warzone2100-music.data",
+          "size": 8314177,
+          "sha256": "2429d21adc338a061560ef9fb150bbce86391d3c1f1bf45a5dca4f5846d6c865"
+        },
+        {
+          "path": "app/pkg/music/warzone2100-music.js",
+          "url": "https://play.wz2100.net/latest/pkg/music/warzone2100-music.js",
+          "size": 14778,
+          "sha256": "9f6c0c4f3bf93e02f457561ae4e7e957be3ca3f8415c2fa9708834dd9fd4ad5f"
+        },
+        {
+          "path": "app/pkg/terrain_overrides/warzone2100-terrain-classic.data",
+          "url": "https://data.play.wz2100.net/latest/pkg/terrain_overrides/warzone2100-terrain-classic.data",
+          "size": 819194,
+          "sha256": "7d34e5ad2a36096bcddc09cfecc1be387a9932039ad36f524017b0a28ffcba48"
+        },
+        {
+          "path": "app/pkg/terrain_overrides/warzone2100-terrain-classic.js",
+          "url": "https://play.wz2100.net/latest/pkg/terrain_overrides/warzone2100-terrain-classic.js",
+          "size": 43686,
+          "sha256": "e271c17d3505ea941a41f9ab9d18a964e50b5e05aa44f2626d476848705a5720"
+        },
+        {
+          "path": "app/warzone2100.data",
+          "url": "https://data.play.wz2100.net/latest/warzone2100.data",
+          "size": 64424618,
+          "sha256": "9e89d11c8b67b5f68ddc0be43290233c28cd43b3d2a96fea1a7b4beaf83b8424"
+        },
+        {
+          "path": "app/warzone2100.js",
+          "url": "https://play.wz2100.net/latest/warzone2100.js",
+          "size": 725145,
+          "sha256": "a0c89f14b8ff8bb3a512c598eb125235d2a13680c96d305bbfb8ea8a5aaaef5a"
+        },
+        {
+          "path": "app/warzone2100.wasm",
+          "url": "https://play.wz2100.net/latest/warzone2100.wasm",
+          "size": 13567057,
+          "sha256": "5cfd676db13c96899a876fbd77197b7092b924ed265feed8594a2356f0b2492d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "n64wasm",
+    "title": "N64Wasm",
+    "tagline": "A Nintendo 64 emulator that runs in the browser. You bring your own games.",
+    "genre": "Emulator",
+    "publisher": "Neil Barkhina",
+    "version": "2025-02-10",
+    "license": "MIT AND GPL-2.0-only",
+    "sizeBytes": 3135056,
+    "helios": {
+      "runtime": "wasm",
+      "category": "Emulator",
+      "name": "N64Wasm",
+      "termsUrl": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/master/LICENSE",
+      "sourceUrl": "https://github.com/nbarkhina/N64Wasm",
+      "entry": "app/index.html",
+      "builds": [
+        {
+          "target": "wasm32",
+          "file": "app/n64wasm.wasm"
+        }
+      ],
+      "network": [],
+      "notices": "N64Wasm by Neil Barkhina (https://github.com/nbarkhina/N64Wasm), MIT License.\nIt is a WebAssembly port of the ParaLLEl N64 core (https://github.com/libretro/parallel-n64), whose own license applies to the compiled core.\nThe core's exact license identifier has not been checked. Bring your own games; none are included.\nThe files are the project's own, taken from its repository at commit f2db6b4 (2025-02-10) without changes.\n",
+      "files": [
+        {
+          "path": "app/assets.zip",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/assets.zip",
+          "size": 204557,
+          "sha256": "72f8b414469d0b40630c82ca193b6f67dba906bd84ccc43991ee1ac3e4b900a2"
+        },
+        {
+          "path": "app/index.html",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/index.html",
+          "size": 61997,
+          "sha256": "8d997ae575bc0385f3cbdf1eb0f41d1b1d02fddb3daa4c41748ed9598cd63348"
+        },
+        {
+          "path": "app/input_controller.js",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/input_controller.js",
+          "size": 25591,
+          "sha256": "ba8a1ba86602c3cf27f1bdee21e5fb9d1ea6c90572d8a7345779edc4a4ad778c"
+        },
+        {
+          "path": "app/n64wasm.js",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/n64wasm.js",
+          "size": 257963,
+          "sha256": "1db1dce5e356d1a1673d5dab6f73afd30bf4b69523c3292b1d44e33ff8f4d22e"
+        },
+        {
+          "path": "app/n64wasm.wasm",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/n64wasm.wasm",
+          "size": 2525063,
+          "sha256": "c829ac2ac2a620816a3906af1135c1203f606b92ae7a6e118ea8a90749f028ea"
+        },
+        {
+          "path": "app/romlist.js",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/romlist.js",
+          "size": 164,
+          "sha256": "ef9a680a7fbf5d2f66cd1b201bd9fdb3d6f04cf38e301165c1a65069b7911c2e"
+        },
+        {
+          "path": "app/script.js",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/script.js",
+          "size": 59492,
+          "sha256": "91afedf5596fae87438101ea414aec6e9ad58ceae3829daebd97aedbe2707cb0"
+        },
+        {
+          "path": "app/settings.js",
+          "url": "https://raw.githubusercontent.com/nbarkhina/N64Wasm/f2db6b4f6244c001b9256780667d43485434f8a9/dist/settings.js",
+          "size": 229,
+          "sha256": "8f8b9b5d065127d731a62119ccca4958e0f3ae841ea12b457a938c1d5f7bafb2"
+        }
+      ],
+      "needs": [
+        "scripts",
+        "styles",
+        "eval"
+      ]
+    }
+  },
+  {
+    "id": "tabstationtoo",
+    "title": "TabStationToo",
+    "tagline": "A PlayStation 2 emulator (PCSX2) that runs in the browser. You bring your own BIOS and games.",
+    "genre": "Emulator",
+    "publisher": "TabStationToo",
+    "version": "demo-2026-11-29",
+    "license": "GPL-3.0-or-later AND OFL-1.1 AND MIT",
+    "sizeBytes": 16833362,
+    "helios": {
+      "runtime": "wasm",
+      "category": "Emulator",
+      "name": "TabStationToo",
+      "termsUrl": "https://github.com/TabStationToo/TabStationToo",
+      "sourceUrl": "https://github.com/TabStationToo/TabStationToo",
+      "entry": "app/index.html",
+      "builds": [
+        {
+          "target": "wasm32",
+          "file": "app/pcsx2-wasm.wasm"
+        }
+      ],
+      "network": [],
+      "notices": "TabStationToo (https://github.com/TabStationToo/TabStationToo): PCSX2 (PlayStation 2 emulator) compiled to WebAssembly. GPL-3.0, like PCSX2 (https://github.com/PCSX2/pcsx2). Not affiliated with or supported by the PCSX2 project or Sony.\nAlso: Archivo and Chivo Mono fonts (SIL OFL 1.1), Phosphor Icons (MIT), coi-serviceworker (MIT), matter.js (MIT). Their license files are in this folder.\nTEST COPY for Helios only: built files taken from the project's hosted demo; the exact GPL identifier has not been checked. Bring your own BIOS and games; none are included.\n",
+      "files": [
+        {
+          "path": "app/app.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/app.js",
+          "size": 412849,
+          "sha256": "eeec9dec3a1ce2a3f861c1ffe21d1f4cc5b67a8dcc8dcf44f6cb3304b3cd753e"
+        },
+        {
+          "path": "app/audio-tap.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/audio-tap.js",
+          "size": 1791,
+          "sha256": "20fc936714aaf61fb922280e372bf246de973a90fbd55635b01f8369003a386b"
+        },
+        {
+          "path": "app/cable-worker.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/cable-worker.js",
+          "size": 11664,
+          "sha256": "53211325425eb420c744523774f6632227ce959f5de01566a4d6d922f265299f"
+        },
+        {
+          "path": "app/coi-serviceworker-LICENSE.txt",
+          "url": "https://tabstationtoo.github.io/TabStationToo/coi-serviceworker-LICENSE.txt",
+          "size": 1070,
+          "sha256": "3ee2c88cec9f3036fd4b0cba94e94485bb8b4673be7b8e0f3b1496c5baff75cb"
+        },
+        {
+          "path": "app/coi-serviceworker.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/coi-serviceworker.js",
+          "size": 4678,
+          "sha256": "d12bd536e27e39a773d7dc7adb1a1167d24002293e97ac81c995fb00cf8d4d5a"
+        },
+        {
+          "path": "app/disc-worker.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/disc-worker.js",
+          "size": 40640,
+          "sha256": "4ab427b1383240143ec8508889363d5ea4c6150304d4b87d52461928fb174432"
+        },
+        {
+          "path": "app/favicon.svg",
+          "url": "https://tabstationtoo.github.io/TabStationToo/favicon.svg",
+          "size": 393,
+          "sha256": "c03aa5365b4ea4cd29710772321fc44d62b8664811dfb731bfa00149d03ff16b"
+        },
+        {
+          "path": "app/fonts/Archivo-OFL.txt",
+          "url": "https://tabstationtoo.github.io/TabStationToo/fonts/Archivo-OFL.txt",
+          "size": 4503,
+          "sha256": "c3c8402eec0e31dc9a76851235b1c02a0bb821488b2db8e35bcc2ab60ca8fc2b"
+        },
+        {
+          "path": "app/fonts/ChivoMono-OFL.txt",
+          "url": "https://tabstationtoo.github.io/TabStationToo/fonts/ChivoMono-OFL.txt",
+          "size": 4492,
+          "sha256": "7f3169de22ef42f67ffa761b8b0d68f637244aab62b31a3aa1366d6d065a24f9"
+        },
+        {
+          "path": "app/fonts/archivo.woff2",
+          "url": "https://tabstationtoo.github.io/TabStationToo/fonts/archivo.woff2",
+          "size": 90104,
+          "sha256": "e3a28eade21a900c7155a247757f4b2834c07bb7ef07ad7efa55cebaac1e8f5e"
+        },
+        {
+          "path": "app/fonts/chivo-mono.woff2",
+          "url": "https://tabstationtoo.github.io/TabStationToo/fonts/chivo-mono.woff2",
+          "size": 26336,
+          "sha256": "c00775f8ecb034b6c193c7b253d698cfe882a1d6c0df67299a3d5382c2e82216"
+        },
+        {
+          "path": "app/icons.svg",
+          "url": "https://tabstationtoo.github.io/TabStationToo/icons.svg",
+          "size": 15783,
+          "sha256": "b88ae2f5b2779bd9c2d163c8d7b7afcb05358f47d1ae5b77dc7e4f0bd905f729"
+        },
+        {
+          "path": "app/icons/Phosphor-LICENSE.txt",
+          "url": "https://tabstationtoo.github.io/TabStationToo/icons/Phosphor-LICENSE.txt",
+          "size": 1071,
+          "sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
+        },
+        {
+          "path": "app/index.html",
+          "url": "https://tabstationtoo.github.io/TabStationToo/index.html",
+          "size": 56925,
+          "sha256": "e72b07443909907734c2c03b1b4a257ca5ecfa39310d332e7e719499981d2599"
+        },
+        {
+          "path": "app/isolation.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/isolation.js",
+          "size": 4124,
+          "sha256": "c8706912b77b2504496f39d4a335646ecf57638aa11671a74aceb756c27d1e74"
+        },
+        {
+          "path": "app/library/console-bar.css",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/console-bar.css",
+          "size": 13584,
+          "sha256": "15bcb13ee579ec0ddf930e8e3058555f371bcdca9d302d590c66f609bc9fe4f6"
+        },
+        {
+          "path": "app/library/console-pads.css",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/console-pads.css",
+          "size": 10436,
+          "sha256": "85ab10317ee0d219ba3ad950159a32846bbaa388e82ba8f05c33758ed71d5361"
+        },
+        {
+          "path": "app/library/console-tv.css",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/console-tv.css",
+          "size": 2587,
+          "sha256": "ea430e9ddc595f502863c5032904568fdecf79e296e7e71ece2233b6391b77a2"
+        },
+        {
+          "path": "app/library/disc-art.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/disc-art.js",
+          "size": 8840,
+          "sha256": "512f4b8c4c8bd74c832e7e603ac885fec0b05d7f79a4d22e6085fd86db6b5b2a"
+        },
+        {
+          "path": "app/library/disc-clean.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/disc-clean.js",
+          "size": 5143,
+          "sha256": "1547822925e2ebe6e73ade332fc5620f1949251b8509c69f99e16f732389c382"
+        },
+        {
+          "path": "app/library/disc-info.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/disc-info.js",
+          "size": 10688,
+          "sha256": "764cdffb4e8b19d302d406cf5e9c9755629b2060ea69a4a070ce3fdb5c12bb14"
+        },
+        {
+          "path": "app/library/disc-library.css",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/disc-library.css",
+          "size": 16095,
+          "sha256": "902e9791489525a4ccf2e5b8854accf8b38cec8df2781576406444d77cefb54c"
+        },
+        {
+          "path": "app/library/disc-library.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/disc-library.js",
+          "size": 45121,
+          "sha256": "a5137611b3f3f58afbd739f20121cd4148923aba0f420909d96eedf3d8d7b55b"
+        },
+        {
+          "path": "app/library/folder.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/folder.js",
+          "size": 7697,
+          "sha256": "c8c2174a97d3643bc3060d505e3e835903faaf8bba724fbfa41ad675bd9aecb8"
+        },
+        {
+          "path": "app/library/player-library.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/player-library.js",
+          "size": 5333,
+          "sha256": "b64fc66afc5d2e158b526bf948ec92e6da2d03172d7649d349a7b78ddc8dcef2"
+        },
+        {
+          "path": "app/library/ps2.webp",
+          "url": "https://tabstationtoo.github.io/TabStationToo/library/ps2.webp",
+          "size": 236564,
+          "sha256": "e7da015d47b6c59efe508be1ac62be23f5bb581d98d4d7d1cf99075fa61ccc2f"
+        },
+        {
+          "path": "app/pcsx2-wasm.data",
+          "url": "https://tabstationtoo.github.io/TabStationToo/pcsx2-wasm.data",
+          "size": 4385820,
+          "sha256": "f319564908613b0dda88f1040489dc4d7ce237df140ecbe721ed2cba49293af3"
+        },
+        {
+          "path": "app/pcsx2-wasm.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/pcsx2-wasm.js",
+          "size": 220650,
+          "sha256": "55812f85b1def3484d78cfc94bd5b9033d49d32e77c05509eac4faad0f91ad4a"
+        },
+        {
+          "path": "app/pcsx2-wasm.wasm",
+          "url": "https://tabstationtoo.github.io/TabStationToo/pcsx2-wasm.wasm",
+          "size": 11051793,
+          "sha256": "c955ad4a9dfb934ab5cad20f05f1ab94b7377517e08407bd65a008e73ae0af6e"
+        },
+        {
+          "path": "app/style.css",
+          "url": "https://tabstationtoo.github.io/TabStationToo/style.css",
+          "size": 52020,
+          "sha256": "4b458999ff75ac950c6febea35aabbf1b2feba4b30a64ef99727b4535a8ead64"
+        },
+        {
+          "path": "app/vendor/matter-js-LICENSE.txt",
+          "url": "https://tabstationtoo.github.io/TabStationToo/vendor/matter-js-LICENSE.txt",
+          "size": 1092,
+          "sha256": "ed182087be5b26734aa6d4789743de3a97417950e8c1e3ff2e3d19c6462720d3"
+        },
+        {
+          "path": "app/vendor/matter.min.js",
+          "url": "https://tabstationtoo.github.io/TabStationToo/vendor/matter.min.js",
+          "size": 83476,
+          "sha256": "72d30be0f579eb02ce1e0b6f9d359a4f392e6837e5a26ba8be5dbee7f88e24ae"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ruffle",
+    "title": "Ruffle",
+    "tagline": "Plays Flash (.swf) files in the browser. You bring your own files.",
+    "genre": "Emulator",
+    "publisher": "Ruffle contributors",
+    "version": "0.8.0",
+    "license": "MIT OR Apache-2.0",
+    "sizeBytes": 29848790,
+    "helios": {
+      "runtime": "wasm",
+      "category": "Emulator",
+      "name": "Ruffle",
+      "termsUrl": "https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/LICENSE_MIT",
+      "sourceUrl": "https://github.com/ruffle-rs/ruffle",
+      "entry": "app/index.html",
+      "builds": [
+        {
+          "target": "wasm32",
+          "file": "app/ruffle_web_bg.QDRSAAAZ.wasm"
+        }
+      ],
+      "network": [],
+      "notices": "Ruffle (https://ruffle.rs), an emulator for Flash content, by the Ruffle contributors. Version 0.8.0, the project's own npm package, unchanged.\nLicense: MIT OR Apache-2.0 (the two license files are in this folder: LICENSE_MIT and LICENSE_APACHE).\nSource: https://github.com/ruffle-rs/ruffle\nindex.html is a small player page written for Helios (CC0-1.0); it lets you open a .swf file from your own computer. No Flash content is included.\n",
+      "files": [
+        {
+          "path": "app/ruffle.js",
+          "url": "https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/ruffle.js",
+          "size": 683062,
+          "sha256": "3abfdeee9373e3ad654973d31cbb255d75dfdcbf44124d5d9882f026d99bc8b7"
+        },
+        {
+          "path": "app/ruffle_web_bg.QDRSAAAZ.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/ruffle_web_bg.QDRSAAAZ.wasm",
+          "size": 14638326,
+          "sha256": "ab23c8d226603425f4f4b620aa035c64df46dba9e8149e7e33ef54e0a25547cb"
+        },
+        {
+          "path": "app/ruffle_web-wasm_mvp_bg.UMWKJ7EM.wasm",
+          "url": "https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/ruffle_web-wasm_mvp_bg.UMWKJ7EM.wasm",
+          "size": 14513591,
+          "sha256": "070f9859d2ebe421388cc437ccf950fe98c344850ba91faf340730a00e14df44"
+        },
+        {
+          "path": "app/LICENSE_MIT",
+          "url": "https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/LICENSE_MIT",
+          "size": 1097,
+          "sha256": "4de9338a7879c68e911742a7d691f0797ff1ef8d8a6fb978b0c711e258fe959c"
+        },
+        {
+          "path": "app/LICENSE_APACHE",
+          "url": "https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/LICENSE_APACHE",
+          "size": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "app/index.html",
+          "size": 2991,
+          "sha256": "2431d8a8d448fef0830a860e0484b3b9ac21383814b04fcbc86110a25cd1d254",
+          "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ruffle</title>\n<style>\n  html, body { height: 100%; margin: 0; background: #0f1318; color: #e8ecf1; font: 16px system-ui, sans-serif; }\n  #bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 14px; background: #1a2028; }\n  #bar button, #bar label { background: #2b6cb0; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }\n  #status { color: #9aa6b2; }\n  #stage { height: calc(100% - 58px); display: flex; align-items: center; justify-content: center; }\n  #drop { border: 2px dashed #556; border-radius: 10px; padding: 40px; color: #9aa6b2; text-align: center; }\n  #stage ruffle-player { width: 100%; height: 100%; }\n</style>\n<script>window.RufflePlayer = window.RufflePlayer || {}; window.RufflePlayer.config = { autoplay: 'on', unmuteOverlay: 'hidden' };</script>\n<script src=\"ruffle.js\"></script>\n</head>\n<body>\n<div id=\"bar\">\n  <label>Open a .swf file<input id=\"file\" type=\"file\" accept=\".swf\" hidden></label>\n  <button id=\"demo\" type=\"button\">Play the test movie</button>\n  <span id=\"status\" role=\"status\">Starting Ruffle.</span>\n</div>\n<div id=\"stage\"><div id=\"drop\">Drop a Flash (.swf) file here, or choose one above. Nothing leaves this browser.</div></div>\n<script>\n(function () {\n  var status = document.getElementById('status');\n  var stage = document.getElementById('stage');\n  var ruffle = window.RufflePlayer && window.RufflePlayer.newest ? window.RufflePlayer.newest() : null;\n  if (!ruffle) { status.textContent = 'Ruffle did not start.'; return; }\n  status.textContent = 'Ruffle is ready.';\n\n  // A 30-byte movie that shows a blue stage, so there is something to play without any file.\n  var TEST = 'RldTBh4AAAB4AAVfAAAPoAAADAEAQwIrbLBAAAAA';\n\n  function play(bytes, name) {\n    stage.textContent = '';\n    var player = ruffle.createPlayer();\n    stage.appendChild(player);\n    status.textContent = 'Loading ' + name + '.';\n    player.load({ data: bytes, swfFileName: name }).then(\n      function () { status.textContent = 'Playing ' + name + '.'; },\n      function (e) { status.textContent = 'Could not play ' + name + ': ' + e; });\n  }\n\n  document.getElementById('demo').addEventListener('click', function () {\n    var raw = atob(TEST), bytes = new Uint8Array(raw.length);\n    for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);\n    play(bytes, 'the test movie');\n  });\n\n  function openFile(file) {\n    if (!file) return;\n    file.arrayBuffer().then(function (buffer) { play(new Uint8Array(buffer), file.name); });\n  }\n  document.getElementById('file').addEventListener('change', function (e) { openFile(e.target.files[0]); });\n  stage.addEventListener('dragover', function (e) { e.preventDefault(); });\n  stage.addEventListener('drop', function (e) { e.preventDefault(); openFile(e.dataTransfer.files[0]); });\n})();\n</script>\n</body>\n</html>\n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "browserpod",
+    "title": "BrowserPod",
+    "tagline": "A Node.js terminal, an IDE or AI coding agents in your browser. It loads its runtime from BrowserPod's own servers; the IDE and agents are BrowserCode, shown from its makers' site.",
+    "genre": "App",
+    "publisher": "Leaning Technologies",
+    "version": "4.3.1",
+    "license": "LicenseRef-BrowserPod-Community",
+    "sizeBytes": 23401,
+    "helios": {
+      "runtime": "wasm",
+      "category": "App",
+      "name": "BrowserPod",
+      "termsUrl": "https://browserpod.io/license",
+      "entry": "app/index.html",
+      "builds": [],
+      "network": [
+        "rt.browserpod.io",
+        "disks.browserpod.io"
+      ],
+      "notices": "BrowserPod (https://browserpod.io), by Leaning Technologies Limited. Version 4.3.1.\nThe files in lib/browserpod/ are the project's own npm package @leaningtech/browserpod 4.3.1, unmodified, with its licence (LICENSE.txt) and copyright notice (COPYRIGHT.txt).\nBrowserPod is proprietary software, free for any use under the BrowserPod Community Licence (https://browserpod.io/license) as long as it is credited: \"Powered by BrowserPod\", linked to https://browserpod.io, is shown on this app's page.\nThe runtime and its disk images are NOT part of this app and are not copied or hosted by Helios. Each person's browser loads them from BrowserPod's own servers (rt.browserpod.io and disks.browserpod.io), as the licence requires.\nindex.html is a small page written for Helios (CC0-1.0) that offers two choices: a terminal, which starts BrowserPod, and an IDE, which shows BrowserCode (https://browsercode.io, Apache-2.0, by Leaning Technologies) inside a frame. BrowserCode is not part of this app: it is loaded from its makers' site and Helios does not host or change it.\n",
+      "conditions": "BrowserPod is proprietary software, free for any use (commercial too) under the BrowserPod Community Licence, with these conditions, which this app meets:\nCredit: the page must show \"Powered by BrowserPod\" linked to browserpod.io. This app's page does, and its notices file says so.\nLoad it from the vendor: the runtime and its disk images must be loaded from BrowserPod's own servers (rt.browserpod.io and disks.browserpod.io) and never copied, hosted or mirrored. Helios does not: it downloads only BrowserPod's small package (about 12 KB, unmodified), and each person's browser loads the runtime and disk itself. This is why the app needs the outside access ticked below.\nPrivacy: loading them tells BrowserPod's servers the person's IP address and this page's address. The page says so and does not load anything until the person chooses Terminal or IDE.\nThe runtime prints a notice in the browser's console when a pod starts; it must not be hidden. Helios does not hide it.\nThe IDE and AI workloads choices show BrowserCode, a separate site run by the same company at browsercode.io (its licensing page allows links and embeds on any site). It is framed, not hosted, so it needs the Outside frames option; it loads it and the runtime from their servers, which see the person's IP address and the page's address, and its previews and agents use BrowserPod's network service under the vendor's own terms.\nHosting the runtime yourself, or changing it, needs a separate Enterprise Licence from Leaning Technologies.",
+      "needs": [
+        "scripts",
+        "connect",
+        "websocket",
+        "eval",
+        "nowasm",
+        "frames"
+      ],
+      "files": [
+        {
+          "path": "app/lib/browserpod/index.js",
+          "url": "https://cdn.jsdelivr.net/npm/@leaningtech/browserpod@4.3.1/index.js",
+          "size": 375,
+          "sha256": "56f129335ff760334124c893855a665966e8055168093f67d2cd573b97c13034"
+        },
+        {
+          "path": "app/lib/browserpod/LICENSE.txt",
+          "url": "https://cdn.jsdelivr.net/npm/@leaningtech/browserpod@4.3.1/LICENSE.txt",
+          "size": 11718,
+          "sha256": "f11082ecd862347fc9c9211e83984bfe46ceef350f1e6b2c09c73eb3d5daa3bb"
+        },
+        {
+          "path": "app/lib/browserpod/COPYRIGHT.txt",
+          "url": "https://cdn.jsdelivr.net/npm/@leaningtech/browserpod@4.3.1/COPYRIGHT.txt",
+          "size": 362,
+          "sha256": "6e5d7ae505f4c3216c52cbdcff8fd17387bc159ea70a0b49b18c832a4c35d87f"
+        },
+        {
+          "path": "app/index.html",
+          "size": 10946,
+          "sha256": "bfe11e0384288d23f1dcd4c4f21f5f37afd4800d269addec5a7aba0093b3d302",
+          "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>BrowserPod</title>\n<style>\n  html, body { height: 100%; margin: 0; background: #0f1318; color: #e8ecf1; font: 16px system-ui, sans-serif; }\n  body { display: flex; flex-direction: column; }\n  header { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding: 12px 16px; background: #1a2028; }\n  h1 { margin: 0; font-size: 20px; }\n  a { color: #8cc4ff; }\n  button, select { font: inherit; border-radius: 6px; }\n  button { background: #2b6cb0; color: #fff; border: 0; padding: 8px 16px; cursor: pointer; }\n  button[disabled] { opacity: .5; cursor: default; }\n  button.plain { background: #2a323d; }\n  select { background: #0f1318; color: #e8ecf1; border: 1px solid #3a4452; padding: 7px 10px; }\n  #status { color: #9aa6b2; }\n  .credit { margin-left: auto; font-weight: 600; }\n  .sr { position: absolute; left: -9999px; }\n  #choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 16px; }\n  .card { background: #161c24; border: 1px solid #2b3440; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }\n  .card h2 { margin: 0; font-size: 18px; }\n  .card p { margin: 0; color: #b5c0cc; line-height: 1.5; }\n  .card .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: auto; }\n  #terminal-view, #ide-view { flex: 1; display: none; flex-direction: column; min-height: 0; }\n  body[data-mode=\"terminal\"] #terminal-view, body[data-mode=\"ide\"] #ide-view { display: flex; }\n  body[data-mode] #choose { display: none; }\n  #console { flex: 1; min-height: 240px; margin: 12px 16px 0; background: #000; border: 1px solid #333; border-radius: 6px; }\n  #ide-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px 0; }\n  #ide-bar button[aria-pressed=\"false\"] { background: #2a323d; }\n  #ide-bar .hint { color: #9aa6b2; font-size: 14px; }\n  #ide-frame { flex: 1; min-height: 480px; margin: 12px 16px 0; background: #000; border: 1px solid #333; border-radius: 6px; width: calc(100% - 32px); }\n  .note { margin: 10px 16px 14px; color: #9aa6b2; font-size: 14px; line-height: 1.5; }\n</style>\n<script>\n  addEventListener('securitypolicyviolation', function (e) {\n    var s = document.getElementById('status');\n    if (s) s.textContent = 'Helios blocked something this app needs (' + e.violatedDirective + '). Ask an admin to check the app\\'s outside access.';\n  });\n</script>\n</head>\n<body>\n<header>\n  <h1>BrowserPod</h1>\n  <button id=\"back\" type=\"button\" class=\"plain\" hidden>Choose again</button>\n  <span id=\"status\" role=\"status\">Choose Terminal, IDE or AI workloads. Nothing is loaded from outside until you do.</span>\n  <span class=\"credit\">Powered by <a href=\"https://browserpod.io\" target=\"_blank\" rel=\"noopener\">BrowserPod</a></span>\n</header>\n\n<section id=\"choose\">\n  <div class=\"card\">\n    <h2>Terminal</h2>\n    <p>A bash terminal with Node.js 22, git and npm, running in a sandbox in this browser tab. Type <code>node -e \"console.log(2**64)\"</code>, run scripts, install packages.</p>\n    <div class=\"row\"><button id=\"open-terminal\" type=\"button\">Open the terminal</button></div>\n  </div>\n  <div class=\"card\">\n    <h2>IDE</h2>\n    <p>An editor, file list, terminal and live preview for web apps and Java, from <b>BrowserCode</b>, made by the makers of BrowserPod and shown here from their site, <code>browsercode.io</code>. You pick the template inside it.</p>\n    <div class=\"row\"><button id=\"open-ide\" type=\"button\">Open the IDE</button></div>\n  </div>\n  <div class=\"card\">\n    <h2>AI workloads</h2>\n    <p>An AI coding agent in a sandbox in this tab, also from BrowserCode: Claude Code, Codex CLI or Pi. An agent asks you to sign in or give a key inside its frame.</p>\n    <div class=\"row\">\n      <label for=\"agent-kind\" class=\"sr\">Which agent</label>\n      <select id=\"agent-kind\">\n        <option value=\"agent=claude\">Claude Code</option>\n        <option value=\"agent=codex\">Codex CLI</option>\n        <option value=\"agent=pi\">Pi</option>\n      </select>\n      <button id=\"open-agents\" type=\"button\">Open AI workloads</button>\n    </div>\n  </div>\n</section>\n\n<section id=\"terminal-view\"><div id=\"console\"></div></section>\n<section id=\"ide-view\"></section>\n\n<p class=\"note\" id=\"note-terminal\" hidden>\n  The terminal loads BrowserPod's runtime and a Node.js disk image <b>from BrowserPod's own servers</b> (<code>rt.browserpod.io</code> and <code>disks.browserpod.io</code>, run by Leaning Technologies), into this browser.\n  Their servers see your IP address and the address of this page when you do; they say they send no telemetry and nothing about what you run\n  (<a href=\"https://browserpod.io/runtime-privacy\" target=\"_blank\" rel=\"noopener\">runtime privacy policy</a>).\n  Helios does not host or copy those files. Whatever you run here runs in your browser, not on the Helios computer.\n  BrowserPod is free to use under its <a href=\"https://browserpod.io/license\" target=\"_blank\" rel=\"noopener\">Community Licence</a>.\n</p>\n<p class=\"note\" id=\"note-ide\" hidden>\n  The IDE and the AI agents are <b>BrowserCode</b>, a separate site run by Leaning Technologies at <code>browsercode.io</code>, shown inside this page. It is not part of Helios and Helios does not host or change it.\n  Opening it loads that site and BrowserPod's runtime from their servers, which see your IP address and the address of this page; its previews and agents use BrowserPod's network service, and an agent may ask you to sign in or give a key inside the frame.\n  BrowserCode may count visits with its own analytics (Plausible), which Helios does not control.\n  Switch between the IDE and the agents with the buttons above the frame: BrowserCode only allows its agent pages on its own site, so the Agents button inside the IDE shows a blank page here, while these buttons open its embedded agent view, which can be framed.\n  Your files stay in this browser. See BrowserCode's own\n  <a href=\"https://browsercode.io/privacy\" target=\"_blank\" rel=\"noopener\">privacy policy</a>. BrowserCode is open source under the Apache License 2.0.\n</p>\n\n<script type=\"module\">\n  var status = document.getElementById('status');\n  var back = document.getElementById('back');\n  var buttons = [document.getElementById('open-terminal'), document.getElementById('open-ide'), document.getElementById('open-agents')];\n\n  function enter(mode, message) {\n    document.body.setAttribute('data-mode', mode);\n    back.hidden = false;\n    status.textContent = message;\n    document.getElementById('note-' + mode).hidden = false;\n    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;\n  }\n\n  // A fresh start is a fresh page: it also lets go of any pod that was running.\n  back.addEventListener('click', function () { location.reload(); });\n\n  document.getElementById('open-terminal').addEventListener('click', async function () {\n    enter('terminal', 'Loading BrowserPod from its own servers.');\n    try {\n      var lib = await import('./lib/browserpod/index.js');\n      var BrowserPod = lib.BrowserPod;\n      if (!BrowserPod) throw new Error('the runtime did not load from BrowserPod\\'s servers');\n      status.textContent = 'Starting Node.js. The first start can take a little while.';\n      var pod = await BrowserPod.boot({ network: await BrowserPod.createFetchNetwork({ fetch: BrowserPod.opinionatedFetch }) });\n      var box = document.getElementById('console');\n      var terminal = await pod.createDefaultTerminal(box);\n      box.addEventListener('click', function () { var t = box.querySelector('textarea'); if (t) t.focus(); });\n      await pod.run('node', ['-v'], { terminal: terminal });\n      status.textContent = 'Node.js is running. Click in the black box and type, for example: node -e \"console.log(2**64)\"';\n      document.body.setAttribute('data-pod', 'running');\n      await pod.run('bash', [], { terminal: terminal });\n      status.textContent = 'The shell ended. Choose again to start another.';\n    } catch (e) {\n      status.textContent = 'Could not start: ' + (e && e.message ? e.message : e);\n    }\n  });\n\n  // What the frame shows is named by a kind: \"page=ide\" is BrowserCode's own playground, where the person picks a template inside it;\n  // \"agent=...\" is its embedded view of one agent, which (unlike its agent pages) may be framed on another site.\n  function ideUrl(kind) {\n    return kind.indexOf('page=') === 0 ? 'https://browsercode.io/' + kind.slice(5) : 'https://browsercode.io/embed?' + kind;\n  }\n\n  var SWITCH = [['page=ide', 'IDE'], ['agent=claude', 'Claude Code'], ['agent=codex', 'Codex CLI'], ['agent=pi', 'Pi']];\n\n  function openFrame(kind, label) {\n    var current = { kind: kind, label: label };\n    enter('ide', 'Opening BrowserCode (' + label + ') from browsercode.io.');\n\n    var view = document.getElementById('ide-view');\n    var bar = document.createElement('div');\n    bar.id = 'ide-bar';\n    var frame = document.createElement('iframe');\n    frame.id = 'ide-frame';\n    frame.title = 'BrowserCode';\n    frame.setAttribute('allow', 'cross-origin-isolated');\n    frame.setAttribute('referrerpolicy', 'no-referrer');\n    frame.addEventListener('load', function () {\n      status.textContent = 'BrowserCode is open (' + current.label + '). It is a separate site shown in this frame.';\n      document.body.setAttribute('data-ide', 'loaded');\n    });\n\n    function show(next, nextLabel) {\n      current = { kind: next, label: nextLabel };\n      status.textContent = 'Opening BrowserCode (' + nextLabel + ') from browsercode.io.';\n      var all = bar.querySelectorAll('button');\n      for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i].getAttribute('data-kind') === next ? 'true' : 'false');\n      frame.src = ideUrl(next);\n    }\n\n    for (var i = 0; i < SWITCH.length; i++) {\n      (function (k, l) {\n        var button = document.createElement('button');\n        button.type = 'button';\n        button.setAttribute('data-kind', k);\n        button.setAttribute('aria-pressed', 'false');\n        button.textContent = l;\n        button.addEventListener('click', function () { show(k, l); });\n        bar.appendChild(button);\n      })(SWITCH[i][0], SWITCH[i][1]);\n    }\n    var hint = document.createElement('span');\n    hint.className = 'hint';\n    hint.textContent = 'Switch here: inside the IDE, its Agents button shows a blank page in this frame.';\n    bar.appendChild(hint);\n\n    view.appendChild(bar);\n    view.appendChild(frame);\n    show(kind, label);\n  }\n\n  document.getElementById('open-ide').addEventListener('click', function () { openFrame('page=ide', 'IDE'); });\n  document.getElementById('open-agents').addEventListener('click', function () {\n    var select = document.getElementById('agent-kind');\n    openFrame(select.value, select.selectedOptions[0].textContent);\n  });\n</script>\n</body>\n</html>\n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "helios-check",
+    "title": "Helios Check",
+    "tagline": "Helios's own test app: shows whether this browser and this host can run apps well. Uses no camera, microphone or network.",
+    "genre": "App",
+    "publisher": "Helios",
+    "license": "CC0-1.0",
+    "helios": {
+      "runtime": "wasm",
+      "category": "App",
+      "local": "helios-check"
+    }
+  }
+]

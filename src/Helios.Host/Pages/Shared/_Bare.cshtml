@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@(ViewData["Title"] is string title ? title + " - " : "")Helios</title>
+<link rel="stylesheet" href="@ViewContext.HttpContext.AssetUrl("css/site.css")">
+</head>
+<body>
+<main class="center">
+  @RenderBody()
+</main>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

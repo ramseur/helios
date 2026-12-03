@@ -1,0 +1,8 @@
+@model LibraryTabsModel
+<nav class="subtabs" aria-label="Manage Library sections">
+  <a asp-page="/Admin/Library/Index" aria-current="@(Model.Active == "apps" ? "page" : null)">Apps<span class="count">@Model.Counts.Apps</span></a>
+  <a asp-page="/Admin/Library/Catalog" aria-current="@(Model.Active == "catalog" ? "page" : null)">Catalog<span class="count">@Model.Counts.Catalog</span></a>
+  <a asp-page="/Admin/Library/Build" aria-current="@(Model.Active == "build" ? "page" : null)">Build</a>
+  <a asp-page="/Admin/Library/Providers/Index" aria-current="@(Model.Active == "providers" ? "page" : null)">Providers<span class="count">@Model.Counts.Providers</span></a>
+  <a asp-page="/Admin/Library/Categories" aria-current="@(Model.Active == "categories" ? "page" : null)">Categories<span class="count">@Model.Counts.Categories</span></a>
+</nav>

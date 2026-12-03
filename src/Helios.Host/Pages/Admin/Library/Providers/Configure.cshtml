@@ -1,0 +1,59 @@
+@page
+@model Helios.Host.Pages.Admin.Library.Providers.ConfigureModel
+@{
+    ViewData["Title"] = "Configure " + Model.Name;
+    ViewData["Nav"] = "admin-library";
+}
+
+<div class="topbar"><h1>Configure @Model.Name</h1> <span class="u-margin-left-10px chip">@(Model.Tool is null ? "Built in" : "Framework")</span><span class="spacer"></span><a class="btn" asp-page="/Admin/Library/Providers/Index">Back to Providers</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "providers" })
+
+<p class="section-note">What you change here is saved on this host. More settings (limits for apps, such as the most memory they may ask for) come later.</p>
+
+<form method="post" asp-page-handler="Save" asp-route-id="@Model.Id" class="u-max-width-760px">
+  <input type="hidden" name="Id" value="@Model.Id">
+
+@if (Model.Tool is { } tool)
+{
+  var info = tool.Manifest.Framework!;
+  <h2 class="state">Availability</h2>
+  <section class="panel">
+    <label class="consent"><input asp-for="Offered" type="checkbox"><span>Allow Build from source to use this framework</span></label>
+    <p class="u-margin-8px-0-0-26px-max-width-62ch hint">Turning it off stops new builds. Apps already built keep working, because they are plain files.</p>
+  </section>
+
+  <h2 class="state">What it needs</h2>
+  <section class="panel">
+    <p class="u-margin-0">Version <code>@info.Version</code> (pinned: it changes only when you ask), about @FrameworkSpace.Size(info.ApproxSizeBytes) installed. Its installer brings its own Node and Python, so nothing else has to be installed first.</p>
+    @if (Model.Space is { } space)
+    {
+      <p class="u-margin-10px-0-0">@(space.Enough switch { true => "There is room for it", false => "There is not enough room for it", _ => "Free space couldn't be read" })@(space.FreeBytes is { } free ? $": {FrameworkSpace.Size(free)} free, {FrameworkSpace.Size(space.NeededBytes)} needed (its size plus a margin for downloading and unpacking)." : ".")</p>
+      <p class="u-margin-8px-0-0 hint">It would install in <code>@space.InstallPath</code>.@(space.PathTooLong ? " That path is long, and the installer has failed under long paths on Windows." : "")</p>
+    }
+  </section>
+
+  <h2 class="state">Where it comes from</h2>
+  <section class="panel">
+    <p class="u-margin-0">The official <code>@tool.Manifest.Source.Repo</code> project. It is installed from the <a asp-page="/Admin/Library/Providers/Framework" asp-route-id="@tool.Manifest.Id">Install page</a>, which checks every download against a checksum shipped with Helios.</p>
+  </section>
+}
+else
+{
+  <h2 class="state">Availability</h2>
+  <section class="panel">
+    <label class="consent"><input asp-for="Offered" type="checkbox"><span>Offer this provider when adding or editing an app</span></label>
+    <p class="u-margin-8px-0-0-26px-max-width-62ch hint">Turning it off hides it from the Runs with list. Apps already using it keep working.</p>
+  </section>
+
+  <h2 class="state">Where it comes from</h2>
+  <section class="panel">
+    <p class="u-margin-0">Built into Helios. Updates arrive with Helios, so there is no version to follow or pin and nothing to download.</p>
+  </section>
+}
+
+  <div class="u-display-flex-gap-10px-margin-t-e30f">
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn" asp-page="/Admin/Library/Providers/Index">Cancel</a>
+  </div>
+  <p class="u-margin-top-12px-max-width-66ch hint">Changes are recorded in the audit log, with what changed.</p>
+</form>

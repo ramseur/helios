@@ -1,0 +1,26 @@
+@page
+@model Helios.Host.Pages.CheckModel
+@{
+    Layout = "_Bare";
+    ViewData["Title"] = "Is this device ready?";
+}
+
+<div class="check-page" id="check" data-secure-url="@Model.SecureUrl" data-apps="@Model.AppsUrl" data-apps-fallback="@Model.AppsFallbackUrl" data-home="@(Model.HomeCertificate ? "true" : "false")">
+  <a class="brand"><span class="mark"></span><span>Helios</span></a>
+  <h1>Is this device ready?</h1>
+  <p class="lead">Open this page on the phone, tablet, TV or PC you want to use Helios on. It checks what apps need, here, in this browser.</p>
+
+  <section class="panel">
+    <dl class="facts" id="check-rows">
+      <dt>Checking</dt><dd>One moment...</dd>
+    </dl>
+    <noscript><p class="hint">This check needs JavaScript, and so do apps.</p></noscript>
+    <div class="test-result" role="status" id="check-verdict" hidden><span class="dot"></span><div></div></div>
+    <a class="btn primary u-margin-top-12px" asp-page="/Login" id="check-signin" hidden>Sign in</a>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="@ViewContext.HttpContext.AssetUrl("js/features.js")"></script>
+  <script src="@ViewContext.HttpContext.AssetUrl("js/check.js")"></script>
+}

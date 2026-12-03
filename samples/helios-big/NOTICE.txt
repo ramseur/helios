@@ -1,0 +1,12 @@
+Helios Big 1.0.0
+
+Helios Big is a test app made by the Helios project. Its source (src/main.c, web/index.html and tools/make-data.cs) and the helper
+samples/helios-cache/helios-cache.js are dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+It was built with Emscripten (https://emscripten.org), whose compiler is under the MIT and NCSA (University of Illinois/NCSA
+Open Source) licenses. The small runtime library Emscripten adds to every program (the JavaScript glue in big32.js and big64.js and the
+C library compiled into big32.wasm and big64.wasm, which includes parts of musl libc under the MIT license) is distributed under those
+same terms. LLVM, the compiler behind it, is under the Apache License 2.0 with LLVM Exceptions.
+
+data/world.bin holds generated test bytes and nothing else. Helios Big uses no camera, no microphone and no network beyond reading its
+own files from the Helios that serves it, and sends nothing anywhere.

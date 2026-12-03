@@ -1,0 +1,202 @@
+@page
+@model Helios.Host.Pages.Admin.Library.AddModel
+@{
+    var editing = Model.Editing is not null;
+    ViewData["Title"] = editing ? "Edit an app" : "Add an app";
+    ViewData["Nav"] = "admin-library";
+    var build = Model.BuildToApprove;
+    var manifest = build?.Report.Manifest;
+    static string Size(long bytes) => bytes >= 1L << 30 ? (bytes / (double)(1L << 30)).ToString("0.0") + " GB" : bytes >= 1L << 20 ? (bytes / (double)(1L << 20)).ToString("0.#") + " MB" : bytes.ToString("N0") + " bytes";
+    var about = editing && Model.Current is not null && Model.Found is { Problem: null };   // the build's own values can be changed here
+}
+
+<div class="topbar"><h1>@(editing ? "Edit " + Model.Editing!.Name : "Add an app")</h1><span class="spacer"></span><a class="btn" asp-page="/Admin/Library/Index">Cancel</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "apps" })
+
+@if (editing && build is not null && Model.Rewrote && Model.Error is null)
+{
+  <div class="u-margin-bottom-16px test-result warn" role="alert" id="not-saved"><span class="dot warn"></span><div>
+    <b>build.json was written again with your changes, but a file in the folder is not the one that was approved, so nothing is saved yet.</b> The outside access you chose is filled in below.
+    <a href="#review">Go to the approval</a>, check the fingerprint, tick the box and press <b>Save changes</b>.</div></div>
+}
+else if (editing && build is not null && Request.Method == "POST" && Model.Error is null)
+{
+  <div class="u-margin-bottom-16px test-result warn" role="alert" id="not-saved"><span class="dot warn"></span><div>
+    <b>Not saved yet.</b> The build in the folder is not the one that was approved, so it has to be approved before anything is saved.
+    <a href="#review">Go to the approval</a>, check the fingerprint, tick the box and press <b>Save changes</b>.</div></div>
+}
+
+@if (Model.Error is { } error)
+{
+  <div class="u-margin-bottom-16px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div>
+}
+
+@if (Model.Checking is { } checking)
+{
+  <div class="u-margin-bottom-16px test-result" role="status" id="checking" data-url="@Url.Page("/Admin/Library/Add", "Progress", new { check = checking.Id })">
+    <span class="dot"></span><div>
+      <b>Checking every file in the app folder@(string.IsNullOrWhiteSpace(Model.DataFolder) ? "" : " and the data folder").</b> A big game can take a minute or more. You can leave this page open; it carries on by itself when the check finishes.
+      <br><progress id="check-bar" max="1000" value="0"></progress> <span id="check-text">Starting...</span>
+      <form method="post" asp-page-handler="StopCheck" asp-route-check="@checking.Id" asp-route-id="@Model.Id"><button class="btn" type="submit">Stop checking</button></form>
+    </div></div>
+}
+
+<div class="build-grid">
+<form method="post" asp-page-handler="Save" asp-route-id="@Model.Id" class="build-col" id="add-form">
+  <div class="setup-grid">
+
+    @if (editing && build is null && Model.Error is null && Model.Editing is { } approved && (approved.BuildApprovedAt is not null || approved.OperatorStatedAt is not null))
+    {
+      <div class="span2 test-result ok" role="status"><span class="dot ok"></span><div>
+        <b>Approved.</b>
+        @if (approved.BuildApprovedAt is { } when && approved.BuildFingerprint is { Length: >= 12 } print) { <text>Its build (fingerprint <code>@print[..12]</code>) was approved on @when.ToString("MMM d, yyyy").</text> }
+        @if (approved.OperatorStatedAt is { } stated) { <text>The right to host it was stated on @stated.ToString("MMM d, yyyy").</text> }
+        @if (!string.IsNullOrEmpty(approved.DataFolder)) { <text>Its data folder is part of that approval.</text> }
+      </div></div>
+    }
+
+    <div><label for="Name">Name</label><input id="Name" name="Name" value="@Model.Name" maxlength="160" required></div>
+    <div><label for="Category">Category</label>
+      <select id="Category" name="Category">
+        @foreach (var c in Model.Categories)
+        {
+          <option value="@c" selected="@string.Equals(c, Model.Category, StringComparison.OrdinalIgnoreCase)">@c</option>
+        }
+      </select></div>
+
+    <div class="span2"><label for="FolderPath">App folder</label>
+      <div class="pick">
+        <input id="FolderPath" name="FolderPath" value="@Model.FolderPath" placeholder="No folder chosen" autocomplete="off" readonly required>
+        <a class="btn" data-choose-folder asp-page="/Admin/Library/ChooseFolder" asp-route-id="@Model.Id" asp-route-path="@Model.PickerStart" asp-route-field="app" asp-route-folder="@Model.FolderPath" asp-route-data="@Model.DataFolder">Choose folder</a>
+      </div>
+      <p class="hint">The app's own files, on this host. The app runs from this folder; Helios serves its files to each person's browser read-only, and never copies them.</p></div>
+
+    <div class="span2"><label for="DataFolder">Data folder <small class="hint">(optional)</small></label>
+      <div class="pick">
+        <input id="DataFolder" name="DataFolder" value="@Model.DataFolder" placeholder="None: the app carries its own data" autocomplete="off" readonly>
+        <a class="btn" data-choose-folder asp-page="/Admin/Library/ChooseFolder" asp-route-id="@Model.Id" asp-route-path="@Model.DataPickerStart" asp-route-field="data" asp-route-folder="@Model.FolderPath" asp-route-data="@Model.DataFolder">Choose folder</a>
+        @if (!string.IsNullOrWhiteSpace(Model.DataFolder))
+        {
+          <a class="btn" data-choose-folder asp-page="/Admin/Library/Add" asp-route-id="@Model.Id" asp-route-folder="@Model.FolderPath" asp-route-cleardata="1">Clear</a>
+        }
+      </div>
+      <p class="hint">For an app whose data is kept apart from the app, such as an engine that reads files you already own. Served read-only next to the app's own files, checked once, never copied or changed.</p></div>
+
+    <div class="span2"><h2 class="fs-title">Engine</h2>
+      <p class="hint">What runs the app: its own WebAssembly build in the app folder, or a provider you pick.</p>
+      <label class="consent u-margin-top-10px"><input type="checkbox" name="UseAppFolder" value="true" checked="@Model.UseAppFolder"><span>Use app folder (it contains the app's own build: a <code>build.json</code> with its files)</span></label></div>
+    <div><label for="Provider">Or pick a provider</label>
+      @if (Model.Options.Count == 0)
+      {
+        <p class="hint">No provider is offered right now. Turn one on under Providers, or use the app folder's own build.</p>
+      }
+      else
+      {
+        <select id="Provider" name="Provider">
+          @foreach (var o in Model.Options)
+          {
+            <option value="@o.Id" selected="@string.Equals(o.Id, Model.Provider, StringComparison.OrdinalIgnoreCase)">@o.Name</option>
+          }
+        </select>
+        <p class="hint">Lists every provider on the Providers page that is offered here. Ignored while Use app folder is ticked.</p>
+      }
+    </div>
+
+    @if (Model.NeedsSetUp && Model.UseAppFolder)
+    {
+      <div class="span2 test-result warn" role="status"><span class="dot warn"></span><div>
+        <b>This folder has no <code>build.json</code>,</b> the small file that tells Helios what the app is. <a asp-page="/Admin/Library/SetUp" asp-route-folder="@Model.FolderPath">Set up this folder as an app</a>; it comes back here when it has written the file.</div></div>
+    }
+
+    @if (build is not null && manifest is not null)
+    {
+      <div class="span2" id="review"><h2 class="fs-title">What Helios found</h2>
+        <div class="test-result ok u-margin-top-10px" role="status"><span class="dot ok"></span><div>
+          <b>Build found in the app folder:</b> @manifest.Name @manifest.Version, @(manifest.Builds.Count == 0 ? "no WebAssembly file of its own" : string.Join(" + ", manifest.Builds.Select(b => b.Target))), @manifest.Files.Count files, license <code>@manifest.License.Id</code>. Network hosts: @(manifest.Network.Count == 0 ? "none" : string.Join(", ", manifest.Network)).
+          @foreach (var warning in build.Report.Issues.Where(i => !i.IsError)) { <br><small class="hint">@warning.Message</small> }
+          @if (manifest.Arguments is { Count: > 0 })
+          {
+            <br><small class="hint">Start-up arguments from the build: <code class="u-word-break-break-all">@string.Join(" ", manifest.Arguments)</code></small>
+          }
+          @if (build.Data is { IsValid: true } data)
+          {
+            <br><small class="hint">Data folder: @data.Files.Count.ToString("N0") files, @Size(data.Bytes), read-only under <code>/data/</code>.</small>
+          }
+          <br><small class="hint">Fingerprint <code class="u-word-break-break-all">@Model.ApprovalShown</code>@(Model.OutsideNow.IsEmpty ? "" : " (the build and the outside access chosen below)")</small></div></div>
+        @if (editing)
+        {
+          <p class="u-margin-top-10px"><b>The build in the folder is not the one that was approved.</b> A file or its <code>build.json</code> changed, so the app stays off until you approve what is there now: check the fingerprint, tick the box below and press Save changes.</p>
+        }
+        <input type="hidden" name="Fingerprint" value="@Model.ApprovalShown">
+        <p class="hint u-margin-top-10px">A folder has no publisher checksum, so Helios shows what it found and asks an admin to approve exactly that. The fingerprint is saved and checked again before each open; if the build changes, the app stops until it is approved again.</p></div>
+
+      @if (!editing)
+      {
+        <div><label for="ver">Version</label><input id="ver" value="@manifest.Version" readonly></div>
+        <div><label for="pub">Made by</label><input id="pub" value="@manifest.Publisher" readonly></div>
+        <div class="span2"><label for="lic">License</label><input id="lic" value="@manifest.License.Id" readonly>
+          @if (manifest.License.TermsUrl is { } terms || manifest.License.SourceUrl is not null)
+          {
+            <p class="hint">@if (manifest.License.TermsUrl is { } t) { <a href="@t" rel="noopener noreferrer" target="_blank">License terms</a> }@if (manifest.License.TermsUrl is not null && manifest.License.SourceUrl is not null) { <text> &middot; </text> }@if (manifest.License.SourceUrl is { } src) { <a href="@src" rel="noopener noreferrer" target="_blank">Source</a> }</p>
+          }</div>
+        <div><label for="entry">Page to open</label><input id="entry" value="@manifest.Entry" readonly></div>
+        <div><label for="wasm">WebAssembly file</label><input id="wasm" value="@(manifest.Builds.Count == 0 ? "none" : string.Join(", ", manifest.Builds.Select(b => b.File)))" readonly></div>
+        <div><label for="net">Network hosts</label><input id="net" value="@(manifest.Network.Count == 0 ? "none" : string.Join(", ", manifest.Network))" readonly></div>
+        <div><label for="args">Start-up arguments</label><input id="args" value="@(manifest.Arguments is { Count: > 0 } a ? string.Join(" ", a) : "none")" readonly></div>
+        <p class="hint span2">Read from <code>build.json</code> in the app folder. To change any of it, add the app, then use Edit.</p>
+      }
+    }
+
+    @if (about)
+    {
+      var found = Model.Found!;
+      <input type="hidden" name="AboutShown" value="true">
+      <div class="span2"><h2 class="fs-title">About the build</h2>
+        <p class="hint">Read from <code>build.json</code> in the app folder, and changed here. <b>Saving a change here writes build.json again, and the app stays off until you approve the new fingerprint.</b></p></div>
+
+      <div><label for="ver">Version</label><input id="ver" name="Version" value="@Model.Version" maxlength="40" required></div>
+      <div><label for="pub">Made by</label><input id="pub" name="Publisher" value="@Model.Publisher" maxlength="160"></div>
+
+      <div class="span2"><label for="lic">License</label><input id="lic" name="License" value="@Model.License" maxlength="200" required></div>
+      <div><label for="terms">Link to the license terms</label><input id="terms" name="TermsUrl" value="@Model.TermsUrl" placeholder="https://"></div>
+      <div><label for="src">Link to the source</label><input id="src" name="SourceUrl" value="@Model.SourceUrl" placeholder="https://"></div>
+
+      <div><label for="entry">Page to open</label>
+        <select id="entry" name="Entry">@foreach (var entry in found.Pages) { <option value="@entry" selected="@(entry == Model.Entry)">@entry</option> }</select>
+        <p class="hint">The page each person's browser starts the app from. Chosen from the pages in the folder.</p></div>
+      <div><label for="wasm">WebAssembly file</label>
+        <select id="wasm" name="Wasm">
+          @if (found.Wasm.Count == 0) { <option value="">none: the page loads its engine from outside</option> }
+          @foreach (var w in found.Wasm) { <option value="@w.Path" selected="@(w.Path == Model.Wasm)">@w.Path (@w.Bits-bit)</option> }
+          @if (Model.Wasm is { Length: > 0 } named && !found.Wasm.Any(w => w.Path == named)) { <option value="@named" selected>@named</option> }
+        </select>
+        <p class="hint">If the folder has both a 32-bit and a 64-bit build, both are used.</p></div>
+
+      <div class="span2"><label for="notes">Notices file</label>
+        <select id="notes" name="Notices">
+          @foreach (var n in found.Notices) { <option value="@n" selected="@(n == Model.Notices)">@n</option> }
+          @if (Model.Notices is { Length: > 0 } current && !found.Notices.Contains(current)) { <option value="@current" selected>@current</option> }
+          <option value="" selected="@(string.IsNullOrEmpty(Model.Notices))">None (only for software with no public license)</option>
+        </select></div>
+
+      <div><label for="net">Network hosts</label><input id="net" name="Network" value="@Model.Network" placeholder="none">
+        <p class="hint">Outside addresses the app may contact. Usually none.</p></div>
+      <div><label for="args">Start-up arguments</label><input id="args" name="Arguments" value="@Model.Arguments" placeholder="none">
+        <p class="hint">Only for an engine started with options.</p></div>
+    }
+
+    <partial name="_OutsideAccess" model="Model.OutsideNow" />
+
+    <label class="consent span2 u-margin-top-6px">
+      <input type="checkbox" name="Operator" value="true" checked="@Model.Operator" required="@(build is not null)" autofocus="@(build is not null && (Request.Method == "POST" || Model.Rewrote))">
+      <span>@(build is not null ? (Model.OutsideNow.IsEmpty ? "I approve this build, with this fingerprint, and I have the right to host this app and to serve it to the people who use this Helios." : "I approve this build, with this fingerprint and the outside access set above, and I have the right to host this app and to serve it to the people who use this Helios.") : "I have the right to host this app and to serve it to the people who use this Helios.") <span class="hint">Each person is asked to state that they own or license an app before first opening it; Helios records these statements, it can't check them, and they are not proof.</span></span>
+    </label>
+    <div class="span2"><button class="btn primary" type="submit">@(editing ? "Save changes" : build is null ? "Add app" : "Approve and add")</button></div>
+  </div>
+</form>
+</div>
+
+@section Scripts {
+  <script src="@ViewContext.HttpContext.AssetUrl("js/check-progress.js")"></script>
+  <script src="@ViewContext.HttpContext.AssetUrl("js/choose-folder.js")"></script>
+}

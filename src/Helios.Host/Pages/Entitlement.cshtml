@@ -1,0 +1,28 @@
+@page
+@model EntitlementModel
+@{
+    var app = Model.App!;
+    ViewData["Title"] = "Before you open " + app.Item.Name;
+    ViewData["Nav"] = "library";
+}
+
+<div class="topbar"><h1>Before you open @app.Item.Name</h1></div>
+
+@if (Model.Error is { } error)
+{
+  <div class="u-max-width-640px-margin-bottom-16px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div>
+}
+
+<section class="u-max-width-640px panel">
+  <table class="table">
+    <tbody>
+      <tr><th class="u-width-120px">App</th><td>@app.Item.Name <span class="chip">@app.Item.Category</span></td></tr>
+      <tr><th>Runs with</th><td>@app.RunsWithName</td></tr>
+    </tbody>
+  </table>
+  <form method="post" asp-route-appId="@Model.AppId" class="u-margin-top-16px">
+    <label class="consent"><input type="checkbox" name="Owns" value="true" required><span>I own or license @app.Item.Name, and I will use it only as its license allows.</span></label>
+    <div class="u-margin-top-14px"><button class="btn primary" type="submit">Confirm and open</button> <a class="btn" asp-page="/Index">Cancel</a></div>
+  </form>
+  <p class="u-margin-top-14px-max-width-62ch hint">Helios can't check this. It records your statement (who, which app, when) and an admin can see and revoke it. You are asked once for each app.</p>
+</section>

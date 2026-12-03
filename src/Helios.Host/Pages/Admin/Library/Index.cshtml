@@ -1,0 +1,59 @@
+@page
+@model Helios.Host.Pages.Admin.Library.IndexModel
+@{
+    ViewData["Title"] = "Manage Library";
+    ViewData["Nav"] = "admin-library";
+}
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span><a class="btn primary" asp-page="/Admin/Library/Add">Add an app</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "apps" })
+
+@if (Model.Apps.Count == 0)
+{
+  <div class="u-text-align-center-padding-30px-20px panel">
+    <h3>No apps added</h3>
+    <p class="u-margin-8px-auto-14px-max-width-56ch hint">Add an app from the <a asp-page="/Admin/Library/Catalog">Catalog</a>, or add one you already have by choosing its folder on this host. Helios remembers where it is and never copies it.</p>
+    <a class="btn primary" asp-page="/Admin/Library/Add">Add an app</a>
+  </div>
+}
+else
+{
+  <table class="table">
+    <thead><tr><th>App</th><th>Runs with</th><th>Size</th><th>Status</th><th>App folder</th><th class="num">Actions</th></tr></thead>
+    <tbody>
+      @foreach (var row in Model.Apps)
+      {
+        <tr>
+          <td><div class="who">@row.Item.Name</div><span class="u-margin-top-4px chip">@row.Item.Category</span></td>
+          <td>@row.RunsWithName</td>
+          @{ var sizes = Model.SizesOf(row); }
+          <td>
+            @if (sizes.OnDisk is { } onDisk)
+            {
+              @IndexModel.Size(onDisk)
+              @if (sizes.MostKept is { } most && most > 0) { <br><small class="hint">up to @IndexModel.Size(most) kept on each device</small> }
+              @if (sizes.CopiesHere > 0) { <br><small class="hint">@IndexModel.Size(sizes.CopiesHere) of compressed copies here</small> }
+            }
+            else { <span class="hint">not measured</span> }
+          </td>
+          <td title="@row.Status.Reason"><span class="chip"><span class="dot @row.Status.Tone"></span>@row.Status.Text</span>
+            @if (!row.Status.Playable) { <br><small class="hint">@row.Status.Reason</small> }
+            else if (row.Item.LastCheckAt is { } at) { <br><small class="hint">Checked @at.ToLocalTime().ToString("MMM d, HH:mm")</small> }
+          </td>
+          <td class="path">@row.Item.AppFolder</td>
+          <td class="num">
+            @if (!row.Status.Playable && row.Item.RunsWith == Helios.Domain.RunsWith.AppFolder && Directory.Exists(row.Item.AppFolder))
+            {
+              <a class="btn small primary" asp-page="/Admin/Library/Add" asp-route-id="@row.Item.Id" title="Shows the build that is in the folder now, with its fingerprint, for you to approve">Review and approve</a>
+            }
+            <a class="btn small" asp-page="/Admin/Library/Add" asp-route-id="@row.Item.Id">Edit</a>
+            <a class="btn small" asp-page="/Admin/Library/Statements" asp-route-id="@row.Item.Id">Statements</a>
+            <form method="post" asp-page-handler="Check" asp-route-id="@row.Item.Id" class="u-display-inline"><button class="btn small" type="submit" title="Checks the build against its approved fingerprint, or that the folder is there">Check</button></form>
+            <form method="post" asp-page-handler="Remove" asp-route-id="@row.Item.Id" class="u-display-inline"><button class="btn small danger" type="submit">Remove</button></form>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="u-margin-top-8px hint">Every app has its own folder and runs with a provider or with the build in its folder. Hover a status for the reason. Removing an app only forgets it; no files are touched.</p>
+}

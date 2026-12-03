@@ -1,0 +1,98 @@
+@page
+@model Helios.Host.Pages.Account.SettingsModel
+@{
+    ViewData["Title"] = "My settings";
+    ViewData["Nav"] = "settings";
+}
+
+<div class="topbar"><h1>My settings</h1></div>
+
+<section class="u-margin-top-0 section">
+  <div class="section-head"><h2>Account</h2><span>Read-only</span></div>
+  <div class="panel">
+    <dl class="facts">
+      <dt>User name</dt><dd>@Model.UserName</dd>
+      <dt>Role</dt><dd>@(Model.IsAdmin ? "Admin" : "Member")</dd>
+      <dt>Legal Notice</dt>
+      <dd>
+        @if (Model.Acceptance is { } accepted)
+        {
+          <text>Accepted version @accepted.LegalVersion on @accepted.AcceptedAt.ToString("MMM d, yyyy")</text>
+        }
+        else
+        {
+          <text>Not accepted yet</text>
+        }
+      </dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Security</h2></div>
+  <div class="list">
+    <article class="panel item">
+      <div><h3>Password</h3><p>Changing it signs you out of Helios on your other devices.</p></div>
+      <div class="actions"><a class="btn small" asp-page="/Account/Password">Change password</a></div>
+    </article>
+    <article class="panel item">
+      <div><h3>Sign out everywhere</h3><p>End your session on every device at once, including this one.</p></div>
+      <form class="actions" method="post" asp-page-handler="SignOutEverywhere"><button class="btn small" type="submit">Sign out everywhere</button></form>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>My statements</h2><span>Apps you said you own or license</span></div>
+  <div class="panel">
+    @if (Model.Statements.Count == 0)
+    {
+      <p class="hint">None yet. Helios asks you once for each app, before you first open it.</p>
+    }
+    else
+    {
+      <table class="table">
+        <thead><tr><th>App</th><th>Stated</th><th>Legal Notice</th><th class="num">Actions</th></tr></thead>
+        <tbody>
+          @foreach (var s in Model.Statements)
+          {
+            <tr><td class="who">@s.AppName</td><td>@s.StatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td><td>@s.NoticeVersion</td>
+              <td class="num"><form method="post" asp-page-handler="Withdraw" asp-route-statementId="@s.Id" class="u-display-inline"><button class="btn small" type="submit">Withdraw</button></form></td></tr>
+          }
+        </tbody>
+      </table>
+    }
+    <p class="u-margin-top-10px-max-width-70ch hint">Helios records each statement but can't check it. Withdrawing one makes Helios ask you again before you next open that app. An admin can also see and revoke your statements. Helios keeps the record of what you stated, with your name on it, even after an app or your account is removed.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Preferences</h2></div>
+  <div class="panel">
+    <form method="post" asp-page-handler="Theme">
+      <div class="u-max-width-360px field"><label for="theme">Look</label>
+        <select id="theme" name="theme">
+          <option value="" selected="@(Model.Theme == "")">Match my device</option>
+          <option value="light" selected="@(Model.Theme == "light")">Light</option>
+          <option value="dark" selected="@(Model.Theme == "dark")">Dark</option>
+        </select></div>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Privacy</h2></div>
+  <div class="panel">
+    <ul class="u-margin-top-0 rules">
+      <li>Helios never uploads your apps, games, firmware, or saves. It only remembers where they are on the host and never copies them.</li>
+      <li>There is no telemetry and no analytics, and Helios pages load nothing from other sites.</li>
+      <li>The only outbound connections are to GitHub (<code>api.github.com</code>, <code>github.com</code>, <code>*.githubusercontent.com</code>), to list and download provider releases, and only when an admin presses Install or Check for updates.</li>
+      <li>Helios stores accounts (passwords as hashes, never the password), the library list, test results, and an audit log the admin can read, all in the data folder on this host.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <form method="post" asp-page="/Account/Logout"><button class="btn" type="submit">Sign out</button></form>
+</section>

@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helios Check</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f9; --ink: #1b1f24; --dim: #5a6472; --line: #d5d9e0; --ok: #1a7f37; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14171c; --ink: #e8ebef; --dim: #9aa4b2; --line: #333b46; --ok: #4ac26b; } }
+  html, body { height: 100%; }
+  body { margin: 0; padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  /* an ordinary app: the picture takes the window; its few controls are one slim row under it */
+  canvas { flex: 1 1 auto; min-height: 0; width: auto; max-width: 100%; aspect-ratio: 16 / 9; image-rendering: pixelated; background: #000; border-radius: 6px; cursor: crosshair; }
+  canvas:focus { outline: 2px solid var(--ok); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; color: var(--dim); font-size: 13px; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--dim); }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="320" height="180" tabindex="0" aria-label="Animation drawn by WebAssembly. Click it to use the keyboard and mouse."></canvas>
+<div class="bar">
+  <button id="grow64">Take 64 MB</button><button id="grow256">Take 256 MB</button><button id="release">Give it back</button><button id="bench">Run the benchmark</button><button id="look" title="Hides the pointer and reports how far the mouse moves, as a game with mouse look would. Esc gives it back.">Try mouse look</button>
+  <span id="result">Click the picture to use the keyboard; the pointer stays visible. Try mouse look to hide it (Esc gives it back). The details are in the Details panel under the app.</span>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('canvas');
+
+  // ---- an ordinary app tells the Helios page around it how it is going (doc/bundles.md); Helios shows it in Details > App
+  const post = (message) => { try { parent.postMessage(Object.assign({ helios: 1 }, message), '*'); } catch (e) { /* not framed by Helios */ } };
+  window.addEventListener('error', (e) => post({ type: 'error', message: String(e.message || 'An error occurred').slice(0, 200) }));
+
+  // ---- what the person is doing, kept for the report
+  const held = new Set(), buttons = new Set();
+  let lastKey = '(none yet)', mousePos = '(move over it)', wheel = 0, moved = '0, 0', lastMessage = '(none)', lastAction = '', lastBench = '';
+  canvas.addEventListener('keydown', (e) => { held.add(e.code); lastKey = `${e.key} (${e.code})`; e.preventDefault(); });
+  canvas.addEventListener('keyup', (e) => { held.delete(e.code); e.preventDefault(); });
+  canvas.addEventListener('blur', () => held.clear()); // losing focus lets go of every key
+  canvas.addEventListener('mousemove', (e) => {
+    if (document.pointerLockElement === canvas) moved = `${e.movementX}, ${e.movementY}`;
+    else { const r = canvas.getBoundingClientRect(); mousePos = `${Math.round((e.clientX - r.left) * canvas.width / r.width)}, ${Math.round((e.clientY - r.top) * canvas.height / r.height)}`; }
+  });
+  canvas.addEventListener('mousedown', (e) => { buttons.add(e.button); canvas.focus(); }); // clicking never takes the pointer: it stays visible and free to move
+  window.addEventListener('mouseup', (e) => buttons.delete(e.button));
+  canvas.addEventListener('wheel', (e) => { wheel += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  function controllers() {
+    const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+    if (!pads.length) return 'none seen yet (connect one and press a button)';
+    return pads.map((p) => `${p.id.slice(0, 40)}: buttons ${p.buttons.map((b, i) => b.pressed ? i : null).filter((i) => i !== null).join(',') || 'none'}`).join('; ');
+  }
+
+  // ---- the numbers the compiled code reports, plus the above, sent a couple of times a second
+  let announced = false;
+  var Module = {
+    canvas,
+    print: (text) => { lastMessage = String(text).slice(0, 80); },
+    printErr: (text) => { lastMessage = String(text).slice(0, 80); },
+    onAbort: (what) => post({ type: 'error', message: 'The app stopped: ' + String(what).slice(0, 150) }),
+    heliosStats: (frames, fps, heapMb, takenMb) => {
+      if (!announced) { announced = true; post({ type: 'ready' }); }
+      const v = (label, value) => ({ label, value: String(value).slice(0, 80) });
+      post({
+        type: 'stats',
+        summary: `${fps.toFixed(0)} fps · heap memory ${heapMb} MB`,
+        values: [
+          v('Frames per second', fps.toFixed(1)),
+          v('Frames drawn', frames),
+          v('Memory heap', heapMb + ' MB'),
+          v('Taken by the buttons', takenMb + ' MB'),
+          v('Cross-origin isolated', window.crossOriginIsolated),
+          v('Keys held', held.size ? [...held].join(', ') : '(none)'),
+          v('Last key', lastKey),
+          v('Mouse on the picture', mousePos),
+          v('Mouse buttons held', buttons.size ? [...buttons].join(', ') : '(none)'),
+          v('Mouse wheel total', wheel),
+          v('Mouse locked (mouse look)', document.pointerLockElement === canvas ? 'yes (Esc to let go)' : 'no'),
+          v('Mouse movement while locked', moved),
+          v('Controllers', controllers()),
+          v('Last memory action', lastAction || '(none yet)'),
+          v('Benchmark', lastBench || '(not run yet)'),
+          v('Last message from the app', lastMessage),
+        ],
+      });
+    },
+  };
+
+  // ---- buttons that call the compiled code
+  const say = (text) => { lastAction = text; $('result').textContent = text; };
+  const grow = (mb) => {
+    const total = Module._helios_grow(mb);
+    say(total < 0 ? `Could not take ${mb} MB more: the app's memory limit was reached.` : `Took ${mb} MB more; ${total} MB in all.`);
+  };
+  $('grow64').onclick = () => grow(64);
+  $('grow256').onclick = () => grow(256);
+  $('release').onclick = () => { Module._helios_release(); say('Gave it all back.'); };
+  $('look').onclick = () => { canvas.focus(); if (canvas.requestPointerLock) canvas.requestPointerLock(); };
+  $('bench').onclick = () => {
+    $('result').textContent = 'Running the benchmark...';
+    setTimeout(() => { lastBench = `Fifty million square roots took ${Module._helios_bench(50).toFixed(0)} ms (smaller is faster)`; $('result').textContent = lastBench; }, 30);
+  };
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

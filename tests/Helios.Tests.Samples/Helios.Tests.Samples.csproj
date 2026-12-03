@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Acceptance tests against real third-party samples that are NOT in this repository (see doc/plan.md, "Sample acceptance test").
+       Not part of Helios.slnx, so a normal "dotnet test Helios.slnx" does not need the samples. Run on demand:
+         pwsh scripts/make-sample-sobel.ps1
+         dotnet test tests/Helios.Tests.Samples -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Helios.Apps\Helios.Apps.csproj" />
+    <ProjectReference Include="..\..\src\Helios.Host\Helios.Host.csproj" />
+  </ItemGroup>
+
+</Project>

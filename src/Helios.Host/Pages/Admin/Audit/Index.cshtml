@@ -1,0 +1,121 @@
+@page
+@model Helios.Host.Pages.Admin.Audit.IndexModel
+@using Helios.Domain
+@{
+    ViewData["Title"] = "Audit log";
+    ViewData["Nav"] = "admin-audit";
+    string? lastDay = null;
+}
+
+<div class="topbar">
+  <h1>Audit log</h1><span class="spacer"></span>
+  <a class="btn" asp-page-handler="Records" title="Who stated that they own or license which app, and who accepted the Legal Notice. Kept after an app or a person is removed, and never expires.">Export statements and acceptances</a>
+  <a class="u-margin-left-8px btn" asp-page-handler="Export" asp-route-what="@Model.What" asp-route-who="@Model.Who" asp-route-from="@Model.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.To?.ToString("yyyy-MM-dd")" asp-route-q="@Model.Q" asp-route-outcome="@(Model.OnlyAttention ? "attention" : null)">Export as CSV</a>
+</div>
+<p class="section-note">A record of what people did on this host, and of warnings, errors and major events Helios noticed itself (area System). It is for the admin and is never shared. Entries cannot be edited or removed, only expire (see Keeping entries below).</p>
+
+<nav class="subtabs" aria-label="Audit log views">
+  <a asp-page="/Admin/Audit/Index" asp-route-what="@Model.What" asp-route-who="@Model.Who" asp-route-from="@Model.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.To?.ToString("yyyy-MM-dd")" asp-route-q="@Model.Q" aria-current="@(Model.OnlyAttention ? null : "page")">Everything</a>
+  <a asp-page="/Admin/Audit/Index" asp-route-outcome="attention" asp-route-what="@Model.What" asp-route-who="@Model.Who" asp-route-from="@Model.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.To?.ToString("yyyy-MM-dd")" asp-route-q="@Model.Q" aria-current="@(Model.OnlyAttention ? "page" : null)" title="Warnings and problems: failed sign-ins, failed installs and builds, and anything Helios itself reported as a warning or an error">Needs attention<span class="count">@(Model.AttentionToday == 0 ? "none in the last 24 hours" : $"{Model.AttentionToday} in the last 24 hours")</span></a>
+</nav>
+
+<form class="filters" method="get">
+  @if (Model.OnlyAttention) { <input type="hidden" name="outcome" value="attention"> }
+  <div class="field"><label for="what">What</label>
+    <select id="what" name="what">
+      <option value="">Everything</option>
+      @foreach (var area in AuditAreas.All) { <option value="@area" selected="@(Model.What == area)">@area</option> }
+    </select></div>
+  <div class="field"><label for="who">Who</label>
+    <select id="who" name="who">
+      <option value="">Everyone</option>
+      @foreach (var actor in Model.Actors) { <option value="@actor" selected="@(Model.Who == actor)">@actor</option> }
+    </select></div>
+  <div class="field"><label for="from">From</label><input id="from" name="from" type="date" value="@Model.From?.ToString("yyyy-MM-dd")"></div>
+  <div class="field"><label for="to">To</label><input id="to" name="to" type="date" value="@Model.To?.ToString("yyyy-MM-dd")"></div>
+  <div class="field grow"><label for="q">Search</label><input id="q" name="q" type="search" maxlength="100" value="@Model.Q" placeholder="An app, a user name, a provider"></div>
+  <button class="btn primary" type="submit">Filter</button>
+</form>
+
+@if (Model.Result.Entries.Count == 0)
+{
+  <div class="u-text-align-center-padding-30px-905d panel">
+    @if (Model.Filtered)
+    {
+      <h3>No entries match</h3>
+      <p class="u-margin-8px-auto-14px-max-width-52ch hint">@(Model.OnlyAttention ? "Nothing needs attention in this range. That is good news." : "Try a wider date range, or choose Everything and Everyone.")</p>
+      <a class="btn" asp-page="/Admin/Audit/Index">Clear filters</a>
+    }
+    else
+    {
+      <h3>Nothing recorded yet</h3>
+      <p class="u-margin-8px-auto-0-max-width-52ch hint">Sign-ins, user changes, library and provider changes, and statements about apps will appear here.</p>
+    }
+  </div>
+}
+else
+{
+  <table class="table audit">
+    <thead><tr><th>When</th><th>Who</th><th>Area</th><th>What happened</th><th>Details</th></tr></thead>
+    <tbody>
+      @foreach (var entry in Model.Result.Entries)
+      {
+        var day = Model.DayLabel(entry.At);
+        if (day != lastDay)
+        {
+          lastDay = day;
+          <tr class="day"><td colspan="5">@day</td></tr>
+        }
+        <tr>
+          <td>@Helios.Host.Pages.Admin.Audit.IndexModel.Time(entry.At)</td>
+          <td>@entry.Actor</td>
+          <td><span class="chip">@entry.Area</span></td>
+          <td><span class="chip"><span class="dot @entry.Tone"></span>@entry.Action</span></td>
+          <td class="hint-cell">@entry.Details</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="pager">
+    <span class="hint">Showing @Model.Result.Entries.Count of @Model.Result.Total @(Model.Result.Total == 1 ? "entry" : "entries")</span><span class="spacer"></span>
+    @if (Model.Result.HasNewer) { <a class="btn small" asp-page="/Admin/Audit/Index" asp-all-route-data="@(new Dictionary<string, string?> { ["what"] = Model.What, ["who"] = Model.Who, ["from"] = Model.From?.ToString("yyyy-MM-dd"), ["to"] = Model.To?.ToString("yyyy-MM-dd"), ["q"] = Model.Q, ["outcome"] = Model.OnlyAttention ? "attention" : null, ["p"] = (Model.Result.PageNumber - 1).ToString() })">Newer</a> }
+    else { <button class="btn small" type="button" disabled>Newer</button> }
+    @if (Model.Result.HasOlder) { <a class="btn small" asp-page="/Admin/Audit/Index" asp-all-route-data="@(new Dictionary<string, string?> { ["what"] = Model.What, ["who"] = Model.Who, ["from"] = Model.From?.ToString("yyyy-MM-dd"), ["to"] = Model.To?.ToString("yyyy-MM-dd"), ["q"] = Model.Q, ["outcome"] = Model.OnlyAttention ? "attention" : null, ["p"] = (Model.Result.PageNumber + 1).ToString() })">Older</a> }
+    else { <button class="btn small" type="button" disabled>Older</button> }
+  </div>
+}
+
+<div class="u-margin-top-34px cols">
+  <section class="panel">
+    <h3>What is recorded</h3>
+    <ul class="u-margin-top-8px rules">
+      <li><b>Sign-ins:</b> successful and failed sign-ins, and sign-outs.</li>
+      <li><b>Users:</b> added, removed, role changed, password changed.</li>
+      <li><b>Legal:</b> each person accepting the Legal Notice, and which version.</li>
+      <li><b>Library:</b> apps added, changed or removed (with their folder, what runs them and the admin's statement that they may host them), and build checks.</li>
+      <li><b>Providers:</b> installs and framework downloads, switching versions, settings, and any install approved without a publisher checksum.</li>
+      <li><b>Settings:</b> certificate, app ports, redirect, HSTS and proxy changes, and how long entries are kept.</li>
+      <li><b>System:</b> warnings and errors Helios noticed itself (a build or install that failed, an app address that could not be opened, a database or disk problem) and major events such as Helios starting and stopping. The same problem is written once, then summed up ("happened 14 more times"), and at most 20 are written a minute. The same lines, with technical detail, are in the <b>logs</b> folder of the data folder (one file a day, kept 30 days). Launch addresses, passwords and long secrets are removed before anything is written.</li>
+      <li><b>Apps:</b> who opened or ended which app, who stated they own or license it, and statements revoked or withdrawn. An app that ends because its tab was closed is not recorded: the host cannot see that.</li>
+    </ul>
+    <h3 class="u-margin-top-16px">What is never recorded</h3>
+    <ul class="u-margin-top-8px rules">
+      <li>Passwords or anything typed into a password box.</li>
+      <li>The contents of any app, game, or firmware file.</li>
+      <li>What happens inside a running app (no screen, audio, or controller recording; apps run in your browser, not on Helios).</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h3>Keeping entries</h3>
+    <p class="u-margin-top-6px hint">Entries are kept for a set time, then removed automatically. Nobody can delete an entry earlier, not even an admin, so the log can be trusted.</p>
+    <form method="post" asp-page-handler="Keep" class="u-margin-top-12px">
+      <div class="u-max-width-260px field"><label for="keep">Keep entries for</label>
+        <select id="keep" name="Keep">
+          @foreach (var (days, label) in Helios.Host.Audit.AuditLog.RetentionChoices) { <option value="@days" selected="@(Model.RetentionDays == days)">@label</option> }
+        </select></div>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+    <p class="u-margin-top-14px hint">Stored in the same data folder as everything else, so it is included when you back that folder up. Nothing is sent anywhere.</p>
+  </section>
+</div>

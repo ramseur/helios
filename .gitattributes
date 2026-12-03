@@ -1,0 +1,18 @@
+# Keep line endings identical on Windows and Linux so diffs stay clean and commits stop warning.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Never touch binary files.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.gz binary
+*.dll binary
+*.exe binary
+# The shipped Helios Check bundle is hashed byte for byte (build.json lists every file's SHA-256), so git must never change its line endings.
+samples/helios-check/dist/** -text

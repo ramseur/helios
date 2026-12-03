@@ -1,0 +1,11 @@
+Helios Check 1.0.0
+
+Helios Check is a test app made by the Helios project. Its source (src/main.c and web/shell.html) is dedicated to the public
+domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+It was built with Emscripten (https://emscripten.org), whose compiler is under the MIT and NCSA (University of Illinois/NCSA
+Open Source) licenses. The small runtime library Emscripten adds to every program (the JavaScript glue in index.js and the C
+library compiled into index.wasm, which includes parts of musl libc under the MIT license) is distributed under those same
+terms. LLVM, the compiler behind it, is under the Apache License 2.0 with LLVM Exceptions.
+
+Helios Check uses no camera, no microphone and no network, and sends nothing anywhere.

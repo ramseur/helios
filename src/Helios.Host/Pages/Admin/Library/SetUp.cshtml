@@ -1,0 +1,84 @@
+@page
+@model Helios.Host.Pages.Admin.Library.SetUpModel
+@using Helios.Host.Library
+@{
+    ViewData["Title"] = "Manage Library: Set up a folder as an app";
+    ViewData["Nav"] = "admin-library";
+    var found = Model.Found;
+}
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span><a class="btn" asp-page="/Admin/Library/Build">Cancel</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "build" })
+
+<h2 class="state">Set up a folder as an app</h2>
+@if (Model.Error is { } error)
+{
+  <div class="u-margin-bottom-16px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div>
+}
+
+@if (found is { Problem: null })
+{
+  <div class="build-grid">
+  <form class="build-col" method="post" asp-page-handler="Start" asp-route-folder="@Model.Folder" asp-route-edit="@Model.Edit">
+    <div class="setup-grid">
+
+      <div class="span2"><label for="files">App folder</label>
+        <div class="pick"><input id="files" name="FilesPath" value="@found.Root" readonly placeholder="No folder chosen"><a class="btn" asp-page="/Admin/Library/ChooseFolder" asp-route-return="setuppage" asp-route-setup="@found.Root" asp-route-path="@System.IO.Path.GetDirectoryName(found.Root)">Choose folder</a></div>
+        <p class="hint">The app's own files, on this host. Nothing is copied: the app runs from this folder.</p></div>
+
+      <div class="span2 test-result warn" role="status"><span class="dot warn"></span><div>
+        @if (found.HasBuildJson) { <text><b>This folder already has a <code>build.json</code>.</b> Setting it up again writes the file again from the answers below.</text> }
+        else { <text><b>This folder has no <code>build.json</code>,</b> the small file that tells Helios what the app is.</text> }
+        Helios looked inside and filled in what it could. Check the answers and it writes the file for you.
+        <br><span class="found-chips"><span class="chip">@found.Files.ToString("N0") files, @Model.Size(found.Bytes)</span>
+          @if (Model.Entry is { Length: > 0 }) { <span class="chip">Opens <code>@Model.Entry</code></span> }
+          @foreach (var w in found.Wasm.Take(3)) { <span class="chip">Runs <code>@w.Path</code> (@w.Bits-bit)</span> }
+          @if (found.Notices.Count > 0) { <span class="chip">Notices <code>@found.Notices[0]</code></span> }</span>
+        @if (found.Links > 0 || found.Hidden > 0) { <br><small class="hint">@(found.Links > 0 ? $"{found.Links} link(s) in the folder are not used. " : "")@(found.Hidden > 0 ? $"{found.Hidden} hidden file(s) are included in the check." : "")</small> }
+        @if (found.OutsideHosts.Count > 0)
+        {
+          <br><small class="hint">Its page asks <code>@string.Join("</code>, <code>", found.OutsideHosts)</code> for @found.OutsideFiles.Count file@(found.OutsideFiles.Count == 1 ? "" : "s") (scripts, styles or other files). Helios blocks outside addresses, so the page may look plainer.</small>
+        }</div></div>
+
+      <div><label for="name">Name</label><input id="name" name="Name" value="@Model.Name" maxlength="160" required></div>
+      <div><label for="ver">Version</label><input id="ver" name="Version" value="@Model.Version" maxlength="40" required>
+        <p class="hint">Anything that tells one copy from another; a date works.</p></div>
+
+      <div><label for="pub">Made by</label><input id="pub" name="Publisher" value="@Model.Publisher" maxlength="160"></div>
+      <div><label for="src">Link to the source</label><input id="src" name="SourceUrl" value="@Model.SourceUrl" placeholder="https://"></div>
+
+      <div class="span2"><label for="lic">License</label><input id="lic" name="License" value="@Model.License" maxlength="200" required>
+        <p class="hint">A standard name such as MIT or GPL-3.0-or-later; join several with AND. Software you own with no public license: <b>LicenseRef-Proprietary</b>.</p></div>
+      <div class="span2"><label for="terms">Link to the license terms</label><input id="terms" name="TermsUrl" value="@Model.TermsUrl" placeholder="https://"></div>
+
+      <details class="span2"><summary>What it opens and runs, and its notices <span class="hint">(Helios found these; usually fine as they are)</span></summary>
+        <div class="setup-grid u-margin-top-14px">
+          <div><label for="entry">Page to open</label><select id="entry" name="Entry">@foreach (var entry in found.Pages) { <option value="@entry" selected="@(entry == Model.Entry)">@entry</option> }</select></div>
+          <div><label for="wasm">WebAssembly file</label><select id="wasm" name="Wasm">
+            @if (found.Wasm.Count == 0) { <option value="">none: the page loads its engine from outside</option> }
+            @foreach (var w in found.Wasm) { <option value="@w.Path" selected="@(w.Path == Model.Wasm)">@SetUpModel.WasmLabel(w)</option> }</select></div>
+          <div class="span2"><label for="notes">Notices file</label><select id="notes" name="Notices">
+            @foreach (var n in found.Notices) { <option value="@n" selected="@(n == Model.Notices)">@n (found in the folder)</option> }
+            <option value="start" selected="@(Model.Notices == "start")">Start one for me</option>
+            <option value="" selected="@(string.IsNullOrEmpty(Model.Notices))">None (only for software with no public license)</option></select>
+            <p class="hint">Names the project and its licenses. <b>Start one for me</b> writes a short file from the answers above, which you can edit.</p></div>
+        </div>
+      </details>
+
+      <details class="span2"><summary>Network hosts and start-up arguments <span class="hint">(most apps need neither)</span></summary>
+        <div class="setup-grid u-margin-top-14px">
+          <div><label for="net">Outside addresses the app may contact</label><input id="net" name="Network" value="@Model.Network" placeholder="none"></div>
+          <div><label for="args">Start-up arguments</label><input id="args" name="Arguments" value="@Model.Arguments" placeholder="none"></div>
+        </div>
+      </details>
+
+      <label class="consent span2"><input type="checkbox" name="Write" value="true" checked="@Model.Write" required><span>Helios may add <b>build.json</b> to this folder (and <b>NOTICES.txt</b>, if I chose Start one for me). It changes nothing else.</span></label>
+      <div class="span2"><button class="btn primary" type="submit">Write build.json and review</button></div>
+    </div>
+  </form>
+  </div>
+}
+else if (Model.Error is null)
+{
+  <p class="hint">Choose a folder on the <a asp-page="/Admin/Library/Build">Build tab</a>.</p>
+}

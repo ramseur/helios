@@ -1,0 +1,69 @@
+@page
+@model Helios.Host.Pages.Admin.AppPortsModel
+@{
+    ViewData["Title"] = "App ports";
+    ViewData["Nav"] = "admin-secure";
+}
+
+<div class="topbar"><h1>App ports</h1></div>
+<p><a asp-page="/Admin/Secure" asp-fragment="ports">Back to Security</a></p>
+
+<p class="section-note wide">A browser keeps an app's saves and files per <strong>origin</strong>: the address <em>and the port</em>. If every app is served from the same port, they share one origin and can read each other's saves. Give each app its own port and each is its own origin. Apps still can't reach your sign-in, which stays on a different address.</p>
+
+@if (Model.Error is { } error) { <div class="u-max-width-760px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div> }
+
+<h2 class="state">App address</h2>
+<section class="u-max-width-760px-margin-bottom-16px panel">
+  <dl class="facts">
+    <dt>You are signing in at</dt><dd class="path">@Model.PortalAddress</dd>
+    <dt>Apps are opened at</dt><dd class="path">@(Model.AppHost is { } host ? host + (Model.Saved.Enabled ? ", on each app's own port" : ", on the same port") : "not set: this address has no separate name for apps")</dd>
+  </dl>
+  <p class="u-margin-10px-0-0-max-width-72ch hint">Each app opens on its own port, so apps can't reach each other. Helios also keeps them away from your sign-in by itself: over HTTPS, when this computer has a public IPv6 address on the certificate, apps use that address while you sign in at the other; otherwise they share the address you sign in at, and Helios ties your sign-in to your browser so an app can't read it or plant one of its own. On <code>localhost</code> Helios uses <code>127.0.0.1</code> for apps. <code>Helios:AppHost</code> can still name a second host for apps.</p>
+</section>
+
+<h2 class="state">Ports</h2>
+<section class="u-max-width-760px-margin-bottom-16px panel">
+  @if (Model.Saved.Enabled)
+  {
+    <p class="u-margin-0"><span class="dot ok"></span> Apps open on their own ports. @Model.Used of @(Model.Saved.Http?.Count ?? Model.Saved.Https?.Count) are in use.</p>
+  }
+  else
+  {
+    <p class="u-margin-0"><span class="dot warn"></span> Separate ports are turned off. Every app is served from one address and <strong>shares browser storage</strong> with the others. Fine for apps you all trust; set ports to separate them.</p>
+  }
+</section>
+
+@if (Model.Saved.Http?.ToString() != Model.Listening?.ToString())
+{
+  <div class="u-max-width-760px-margin-bottom-16px test-result bad" role="status"><span class="dot warn"></span><div>The saved http range is <strong>@(Model.Saved.Http?.ToString() ?? "none")</strong>, but Helios opened <strong>@(Model.Listening?.ToString() ?? "none")</strong> when it started. Restart Helios to open the saved ports.</div></div>
+}
+
+<form method="post" asp-page-handler="Save" class="u-max-width-760px panel">
+  <div class="field">
+    <label for="HttpPorts">Ports for plain http</label>
+    <input id="HttpPorts" name="HttpPorts" type="text" value="@Model.HttpPorts" placeholder="5200-5219" autocomplete="off" class="u-width-100pc">
+    <span class="hint">One port per app, so the number of ports is the number of apps. Helios opens these itself when it starts, on the address it listens on, and skips any port something else is using.</span>
+  </div>
+  <div class="field">
+    <label for="HttpsPorts">Ports for https (optional)</label>
+    <input id="HttpsPorts" name="HttpsPorts" type="text" value="@Model.HttpsPorts" placeholder="6200-6219" autocomplete="off" class="u-width-100pc">
+    <span class="hint">Used when people reach Helios over https. Helios opens these and secures them itself with the installed certificate (while one is installed), with no restart. It starts with 6200-6219.</span>
+  </div>
+  <p class="hint"><strong>Helios opens the http ports when it starts</strong>, so a changed http range needs a restart. It starts with 5200-5219; clear the box and save to turn separate ports off. The https ports open and close while Helios runs. An app whose port isn't reachable just won't start. Each app keeps its port once it has opened, because its saves live there. If you shrink the range, an app left outside it moves to a free port the next time it opens and starts with empty saves.</p>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+
+@if (Model.Saved.Enabled)
+{
+  <h2 class="u-margin-top-24px state">Check the ports</h2>
+  <section class="u-max-width-760px panel">
+    <p class="u-margin-top-0 section-note">Tries each saved port from this computer and says which have something listening. It can't see a firewall that blocks <em>other</em> devices, or a proxy in front of Helios, because the test never leaves this computer.</p>
+    <form method="post" asp-page-handler="Check"><button class="btn" type="submit">Check ports</button></form>
+    @foreach (var line in Model.Checked)
+    {
+      <p class="u-margin-12px-0-0"><span class="dot @(line.Listening == line.Total ? "ok" : "warn")"></span> <strong>@line.Scheme</strong> on <code>@line.Host</code>: @line.Listening of @line.Total listening.
+        @if (line.NotListening.Length > 0) { <text> <strong>Not listening:</strong> <code>@line.NotListening</code>. An app set to one of these won't open until it is set up.</text> }
+      </p>
+    }
+  </section>
+}

@@ -1,0 +1,19 @@
+Helios - start here
+===================
+
+1. Unzip the folder somewhere you can keep it (Helios keeps its accounts and settings in a
+   "data" folder next to Helios.exe).
+2. Double-click Helios.exe and leave the window open.
+3. Open http://localhost:5000 in a browser. The first visit creates the admin account.
+4. Manage Library > Providers: check that the built-in WebAssembly engine is listed.
+5. Manage Library > Folders: choose the folder where your apps live. Then add them.
+
+Apps that carry their own WebAssembly build open in your browser, on your own computer. A test app, Helios Check,
+is installed for you: open it from Apps to see that everything works.
+
+Providers you add are kept in the "data/providers" folder next to Helios.exe (each
+version in its own folder; Manage Library > Providers shows the exact path). The "providers" folder
+next to Helios.exe only holds the small description file for each program.
+
+Helios includes no games, firmware or keys. Read README.txt for the details, RELEASE-NOTES.txt
+for what this version does and does not do yet, and LEGAL.md before you use it.

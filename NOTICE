@@ -1,0 +1,41 @@
+Helios
+Copyright 2026 The Helios contributors
+
+This product is licensed under the Business Source License 1.1. See the LICENSE file. Production use
+is allowed except Commercial Use (selling it or code from it, or charging the people who use it); on the Change Date, 2030-12-03, this
+version becomes available under the Apache License, Version 2.0.
+
+Helios does not include or redistribute any provider, app, game, firmware, BIOS image, or key.
+Providers (third-party software that runs apps) and the apps people open are separate works with their
+own licenses and notices. Helios includes none of a provider's code: it downloads the published release as
+is, and serves or runs it separately. Each provider's and app's license applies to it for its own use; all of
+Helios's own code is under the license above, whatever providers and apps are installed. Apps that an admin
+builds from source on their host (a feature that is coming) keep the license of their project; Helios shows
+that license, a link to the exact source, and the notices the build needs to everyone who opens the app.
+See LEGAL.md for the terms of use.
+
+Third-party software included in a Helios build
+-----------------------------------------------
+The standard Windows release package is self-contained: it includes the .NET runtime and ASP.NET Core
+(MIT, Microsoft), with their license and their own third-party notices in the "licenses/dotnet" folder
+(the notices cover libraries inside the runtime such as zlib and Brotli). A build made to run on a runtime
+you install yourself does not include them.
+
+Helios ships these packages with the app. Each is used under its own license:
+
+  Markdig                                          BSD-2-Clause   Markdown rendering for the Legal Notice page
+  Certes                                           MIT            Gets HTTPS certificates from Let's Encrypt
+  Newtonsoft.Json (used by Certes)                 MIT            JSON for Certes
+  Portable.BouncyCastle (used by Certes)           Bouncy Castle  Cryptography for Certes (MIT-style licence,
+                                                                  https://www.bouncycastle.org/csharp/licence.html)
+  Microsoft.EntityFrameworkCore (+ Abstractions,
+    Relational, Sqlite.Core)                       MIT            Database access
+  Microsoft.Data.Sqlite.Core                       MIT            SQLite driver
+  Microsoft.Extensions.DependencyModel             MIT            Used by Entity Framework Core
+  SQLitePCLRaw (core, provider, bundle, lib)       Apache-2.0     Loads SQLite
+  SQLite (native library in SQLitePCLRaw.lib)      Public domain  The database engine
+
+Build and test tools (xUnit, the Entity Framework command-line tool, and similar) are not part of
+what Helios ships. This list was checked on 2026-11-22 against the 14 packages that a published Helios
+contains (read from the published folder's dependency file and each package's own metadata); check it
+again when dependencies are updated.

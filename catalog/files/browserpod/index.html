@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrowserPod</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #0f1318; color: #e8ecf1; font: 16px system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding: 12px 16px; background: #1a2028; }
+  h1 { margin: 0; font-size: 20px; }
+  a { color: #8cc4ff; }
+  button, select { font: inherit; border-radius: 6px; }
+  button { background: #2b6cb0; color: #fff; border: 0; padding: 8px 16px; cursor: pointer; }
+  button[disabled] { opacity: .5; cursor: default; }
+  button.plain { background: #2a323d; }
+  select { background: #0f1318; color: #e8ecf1; border: 1px solid #3a4452; padding: 7px 10px; }
+  #status { color: #9aa6b2; }
+  .credit { margin-left: auto; font-weight: 600; }
+  .sr { position: absolute; left: -9999px; }
+  #choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 16px; }
+  .card { background: #161c24; border: 1px solid #2b3440; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .card h2 { margin: 0; font-size: 18px; }
+  .card p { margin: 0; color: #b5c0cc; line-height: 1.5; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: auto; }
+  #terminal-view, #ide-view { flex: 1; display: none; flex-direction: column; min-height: 0; }
+  body[data-mode="terminal"] #terminal-view, body[data-mode="ide"] #ide-view { display: flex; }
+  body[data-mode] #choose { display: none; }
+  #console { flex: 1; min-height: 240px; margin: 12px 16px 0; background: #000; border: 1px solid #333; border-radius: 6px; }
+  #ide-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px 0; }
+  #ide-bar button[aria-pressed="false"] { background: #2a323d; }
+  #ide-bar .hint { color: #9aa6b2; font-size: 14px; }
+  #ide-frame { flex: 1; min-height: 480px; margin: 12px 16px 0; background: #000; border: 1px solid #333; border-radius: 6px; width: calc(100% - 32px); }
+  .note { margin: 10px 16px 14px; color: #9aa6b2; font-size: 14px; line-height: 1.5; }
+</style>
+<script>
+  addEventListener('securitypolicyviolation', function (e) {
+    var s = document.getElementById('status');
+    if (s) s.textContent = 'Helios blocked something this app needs (' + e.violatedDirective + '). Ask an admin to check the app\'s outside access.';
+  });
+</script>
+</head>
+<body>
+<header>
+  <h1>BrowserPod</h1>
+  <button id="back" type="button" class="plain" hidden>Choose again</button>
+  <span id="status" role="status">Choose Terminal, IDE or AI workloads. Nothing is loaded from outside until you do.</span>
+  <span class="credit">Powered by <a href="https://browserpod.io" target="_blank" rel="noopener">BrowserPod</a></span>
+</header>
+
+<section id="choose">
+  <div class="card">
+    <h2>Terminal</h2>
+    <p>A bash terminal with Node.js 22, git and npm, running in a sandbox in this browser tab. Type <code>node -e "console.log(2**64)"</code>, run scripts, install packages.</p>
+    <div class="row"><button id="open-terminal" type="button">Open the terminal</button></div>
+  </div>
+  <div class="card">
+    <h2>IDE</h2>
+    <p>An editor, file list, terminal and live preview for web apps and Java, from <b>BrowserCode</b>, made by the makers of BrowserPod and shown here from their site, <code>browsercode.io</code>. You pick the template inside it.</p>
+    <div class="row"><button id="open-ide" type="button">Open the IDE</button></div>
+  </div>
+  <div class="card">
+    <h2>AI workloads</h2>
+    <p>An AI coding agent in a sandbox in this tab, also from BrowserCode: Claude Code, Codex CLI or Pi. An agent asks you to sign in or give a key inside its frame.</p>
+    <div class="row">
+      <label for="agent-kind" class="sr">Which agent</label>
+      <select id="agent-kind">
+        <option value="agent=claude">Claude Code</option>
+        <option value="agent=codex">Codex CLI</option>
+        <option value="agent=pi">Pi</option>
+      </select>
+      <button id="open-agents" type="button">Open AI workloads</button>
+    </div>
+  </div>
+</section>
+
+<section id="terminal-view"><div id="console"></div></section>
+<section id="ide-view"></section>
+
+<p class="note" id="note-terminal" hidden>
+  The terminal loads BrowserPod's runtime and a Node.js disk image <b>from BrowserPod's own servers</b> (<code>rt.browserpod.io</code> and <code>disks.browserpod.io</code>, run by Leaning Technologies), into this browser.
+  Their servers see your IP address and the address of this page when you do; they say they send no telemetry and nothing about what you run
+  (<a href="https://browserpod.io/runtime-privacy" target="_blank" rel="noopener">runtime privacy policy</a>).
+  Helios does not host or copy those files. Whatever you run here runs in your browser, not on the Helios computer.
+  BrowserPod is free to use under its <a href="https://browserpod.io/license" target="_blank" rel="noopener">Community Licence</a>.
+</p>
+<p class="note" id="note-ide" hidden>
+  The IDE and the AI agents are <b>BrowserCode</b>, a separate site run by Leaning Technologies at <code>browsercode.io</code>, shown inside this page. It is not part of Helios and Helios does not host or change it.
+  Opening it loads that site and BrowserPod's runtime from their servers, which see your IP address and the address of this page; its previews and agents use BrowserPod's network service, and an agent may ask you to sign in or give a key inside the frame.
+  BrowserCode may count visits with its own analytics (Plausible), which Helios does not control.
+  Switch between the IDE and the agents with the buttons above the frame: BrowserCode only allows its agent pages on its own site, so the Agents button inside the IDE shows a blank page here, while these buttons open its embedded agent view, which can be framed.
+  Your files stay in this browser. See BrowserCode's own
+  <a href="https://browsercode.io/privacy" target="_blank" rel="noopener">privacy policy</a>. BrowserCode is open source under the Apache License 2.0.
+</p>
+
+<script type="module">
+  var status = document.getElementById('status');
+  var back = document.getElementById('back');
+  var buttons = [document.getElementById('open-terminal'), document.getElementById('open-ide'), document.getElementById('open-agents')];
+
+  function enter(mode, message) {
+    document.body.setAttribute('data-mode', mode);
+    back.hidden = false;
+    status.textContent = message;
+    document.getElementById('note-' + mode).hidden = false;
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
+  }
+
+  // A fresh start is a fresh page: it also lets go of any pod that was running.
+  back.addEventListener('click', function () { location.reload(); });
+
+  document.getElementById('open-terminal').addEventListener('click', async function () {
+    enter('terminal', 'Loading BrowserPod from its own servers.');
+    try {
+      var lib = await import('./lib/browserpod/index.js');
+      var BrowserPod = lib.BrowserPod;
+      if (!BrowserPod) throw new Error('the runtime did not load from BrowserPod\'s servers');
+      status.textContent = 'Starting Node.js. The first start can take a little while.';
+      var pod = await BrowserPod.boot({ network: await BrowserPod.createFetchNetwork({ fetch: BrowserPod.opinionatedFetch }) });
+      var box = document.getElementById('console');
+      var terminal = await pod.createDefaultTerminal(box);
+      box.addEventListener('click', function () { var t = box.querySelector('textarea'); if (t) t.focus(); });
+      await pod.run('node', ['-v'], { terminal: terminal });
+      status.textContent = 'Node.js is running. Click in the black box and type, for example: node -e "console.log(2**64)"';
+      document.body.setAttribute('data-pod', 'running');
+      await pod.run('bash', [], { terminal: terminal });
+      status.textContent = 'The shell ended. Choose again to start another.';
+    } catch (e) {
+      status.textContent = 'Could not start: ' + (e && e.message ? e.message : e);
+    }
+  });
+
+  // What the frame shows is named by a kind: "page=ide" is BrowserCode's own playground, where the person picks a template inside it;
+  // "agent=..." is its embedded view of one agent, which (unlike its agent pages) may be framed on another site.
+  function ideUrl(kind) {
+    return kind.indexOf('page=') === 0 ? 'https://browsercode.io/' + kind.slice(5) : 'https://browsercode.io/embed?' + kind;
+  }
+
+  var SWITCH = [['page=ide', 'IDE'], ['agent=claude', 'Claude Code'], ['agent=codex', 'Codex CLI'], ['agent=pi', 'Pi']];
+
+  function openFrame(kind, label) {
+    var current = { kind: kind, label: label };
+    enter('ide', 'Opening BrowserCode (' + label + ') from browsercode.io.');
+
+    var view = document.getElementById('ide-view');
+    var bar = document.createElement('div');
+    bar.id = 'ide-bar';
+    var frame = document.createElement('iframe');
+    frame.id = 'ide-frame';
+    frame.title = 'BrowserCode';
+    frame.setAttribute('allow', 'cross-origin-isolated');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.addEventListener('load', function () {
+      status.textContent = 'BrowserCode is open (' + current.label + '). It is a separate site shown in this frame.';
+      document.body.setAttribute('data-ide', 'loaded');
+    });
+
+    function show(next, nextLabel) {
+      current = { kind: next, label: nextLabel };
+      status.textContent = 'Opening BrowserCode (' + nextLabel + ') from browsercode.io.';
+      var all = bar.querySelectorAll('button');
+      for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i].getAttribute('data-kind') === next ? 'true' : 'false');
+      frame.src = ideUrl(next);
+    }
+
+    for (var i = 0; i < SWITCH.length; i++) {
+      (function (k, l) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('data-kind', k);
+        button.setAttribute('aria-pressed', 'false');
+        button.textContent = l;
+        button.addEventListener('click', function () { show(k, l); });
+        bar.appendChild(button);
+      })(SWITCH[i][0], SWITCH[i][1]);
+    }
+    var hint = document.createElement('span');
+    hint.className = 'hint';
+    hint.textContent = 'Switch here: inside the IDE, its Agents button shows a blank page in this frame.';
+    bar.appendChild(hint);
+
+    view.appendChild(bar);
+    view.appendChild(frame);
+    show(kind, label);
+  }
+
+  document.getElementById('open-ide').addEventListener('click', function () { openFrame('page=ide', 'IDE'); });
+  document.getElementById('open-agents').addEventListener('click', function () {
+    var select = document.getElementById('agent-kind');
+    openFrame(select.value, select.selectedOptions[0].textContent);
+  });
+</script>
+</body>
+</html>

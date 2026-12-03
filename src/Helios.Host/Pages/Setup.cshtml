@@ -1,0 +1,54 @@
+@page
+@model SetupModel
+@{
+    Layout = "_Bare";
+    ViewData["Title"] = "Set up Helios";
+}
+
+<form class="dialog" method="post" novalidate>
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <a class="u-margin-top-18px brand"><span class="mark"></span><span>Helios</span></a>
+  <h1>Welcome. Let's set up your host.</h1>
+  <p class="lead">Helios is a sign-in portal. Your apps run in your own browser, using third-party providers you install here. You bring the apps you own or license; we bring the portal.</p>
+
+  @if (Model.NeedsCode)
+  {
+    <div class="field">
+      <label asp-for="Input.SetupCode">Setup code</label>
+      <input asp-for="Input.SetupCode" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required>
+      <span class="hint">Helios wrote a one-time code to <code>setup-code.txt</code> in its data folder when it started. Open that file on the PC where Helios runs and type the code here. This stops a stranger from becoming the admin first.</span>
+    </div>
+  }
+  <div class="field">
+    <label asp-for="Input.UserName">Admin username</label>
+    <input asp-for="Input.UserName" autocomplete="username" placeholder="e.g. admin" required>
+  </div>
+  <div class="field">
+    <label asp-for="Input.Password">Password</label>
+    <input asp-for="Input.Password" type="password" autocomplete="new-password" minlength="12" required>
+    <span class="hint">At least 12 characters. You can add a passkey later.</span>
+  </div>
+  <div class="field">
+    <label asp-for="Input.ConfirmPassword">Password again</label>
+    <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" minlength="12" required>
+    <span class="hint">Type it a second time so a typo doesn't lock you out. Helios has no password reset by email.</span>
+  </div>
+
+  <div class="terms">
+    <strong>Before you continue</strong>
+    <ul>
+      <li>Helios includes no third-party providers, firmware, BIOS images, apps, games, or keys.</li>
+      <li>Ownership can't be verified, so you are responsible for what you add and run, and Helios asks each person to say they own or license an app.</li>
+      <li>Providers are separate third-party projects with their own licenses.</li>
+    </ul>
+  </div>
+
+  <label class="consent">
+    <input asp-for="Input.AcceptTerms" type="checkbox">
+    <span>I have read and agree to the <a asp-page="/Legal" target="_blank" rel="noopener">Legal Notice</a>, and I own or license the apps I will run with Helios.</span>
+  </label>
+
+  <div asp-validation-summary="All" class="formerr"></div>
+  <button class="btn primary" type="submit">Create host</button>
+  <p class="u-margin-top-12px hint">You must accept the Legal Notice to continue. Your acceptance is stored on this host with the date and notice version.</p>
+</form>

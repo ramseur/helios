@@ -1,0 +1,14 @@
+/* Only for these mockups, never the real app: the dashed design notes and section labels. Everything else comes from src/Helios.Host/wwwroot/css/site.css. */
+.annot { border: 1px dashed var(--sun); border-radius: var(--radius-sm); padding: 10px 14px; margin: 0 0 18px; color: var(--text-dim); font-size: 13px; background: color-mix(in srgb, var(--sun) 6%, transparent); }
+.annot b { color: var(--sun); }
+h2.state { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); margin: 34px 0 12px; }
+/* A row in a mock table that shows one state of a row above: the left column says when it looks like this. */
+.dock-table tr.state td { padding: 12px 10px 12px 0; border-top: 1px solid var(--line); }
+.dock-table tr.state td:first-child { color: var(--text); font-weight: 600; }
+
+/* App settings panels (Now playing, Settings for an app): every row title in the storage table is bold and full strength, like the field titles above it. When built, move to site.css. */
+.settings-panel .dock-table td:first-child { color: var(--text); font-weight: 600; width: 220px; }
+
+/* The Library catalog: larger cards, one grid for open, recent and unopened apps. When built, move to site.css. */
+.library-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.section-head .tabs + .tabs { margin-left: 12px; }

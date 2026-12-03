@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Admin - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a aria-current="page" href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    
+<div class="topbar"><h1>Admin</h1></div>
+
+<section class="tiles" aria-label="Admin tools">
+  <a class="tile" href="admin-users.html">
+    <h3>Users</h3><b>2</b>
+    <p>everyone has accepted the Legal Notice</p>
+  </a>
+  <a class="tile" href="manage-providers.html">
+    <h3>Providers</h3><b>1</b>
+    <p>installed: Emscripten 7.0.1</p>
+  </a>
+  <a class="tile" href="manage-apps.html">
+    <h3>Manage Library</h3><b>6</b>
+    <p>apps, each with its own folder</p>
+  </a>
+  <a class="tile" href="admin-secure.html">
+    <h3>Security</h3><b>On</b>
+    <p>HTTPS certificate installed</p>
+  </a>
+  <a class="tile" href="audit-log.html">
+    <h3>Audit log</h3><b>86</b>
+    <p>entries, kept for 90 days</p>
+  </a>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>This host</h2><span>Read-only</span></div>
+  <div class="panel">
+    <dl class="facts">
+      <dt>Helios version</dt><dd>1.0.0</dd>
+      <dt>Platform</dt><dd>win-x64</dd>
+      <dt>Legal Notice version</dt><dd>2026-11-22</dd>
+      <dt>Sign-in address</dt><dd class="path">https://helios-pc:5443</dd>
+      <dt>App address</dt><dd class="path">https://192.168.1.20:5444 <span class="chip"><span class="dot ok"></span>A different host</span></dd>
+      <dt>Data folder</dt><dd class="path">D:\Helios\data</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Back up</h2></div>
+  <div class="panel">
+    <p>Download a copy of Helios's own data: accounts, library, installed provider records, statements, and test results. Keep it private, because it contains everyone's hashed passwords.</p>
+    <p class="hint" style="margin-top:6px">It doesn't include your app files (Helios never copies them), installed providers (after a restore, Helios offers to download them again), or sign-in keys. Instructions for restoring are inside the zip.</p>
+    <form action="admin-overview.html" method="get" style="margin-top:14px"><button class="btn" type="submit">Download a backup</button></form>
+  </div>
+</section>
+
+<section class="section" id="downloads">
+  <div class="section-head"><h2>Saved downloads</h2></div>
+  <div class="panel">
+    <p>Big apps open faster when their downloads are kept. Two places hold them: this computer keeps compressed copies of apps' files so they travel smaller, and each person's browser can keep an app's big files on their own device so opening the app again downloads nothing.</p>
+    <dl class="facts">
+      <dt>Compressed copies on this computer</dt><dd>3 files, 2.1 GB, limit 4.0 GB</dd>
+    </dl>
+    <p class="hint u-margin-top-6px">They are made again as apps ask for files, and the oldest go first when the limit is reached. Clearing them frees disk space and nothing else.</p>
+    <form action="admin-overview.html" method="get" class="u-margin-top-14px"><button class="btn" type="submit">Clear the compressed copies</button></form>
+  </div>
+  <form class="panel u-margin-top-14px" action="admin-overview.html" method="get">
+    <div class="field"><label><input type="checkbox" name="keepInBrowsers" value="true" checked> Let people's browsers keep apps' big downloads on their own devices</label>
+      <span class="hint">On by default. An app's program file and the blocks of a big data file can take as much room as the app is big on every device that plays it, so a big game can use gigabytes. Each person sees what an app has kept and can clear it on the Launch page, under Status. Turning this off keeps nothing for the next app opened; every launch then downloads afresh. What a browser already holds stays until the person clears it.</span></div>
+    <button class="btn primary" type="submit">Save</button>
+  </form>
+</section>
+
+  </main>
+</div>
+
+</body>
+</html>

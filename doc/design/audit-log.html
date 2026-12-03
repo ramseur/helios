@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Audit log - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a aria-current="page" href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><h1>Audit log</h1><span class="spacer"></span><button class="btn" type="button" title="Who stated that they own or license which app, and who accepted the Legal Notice. Kept after an app or a person is removed, and never expires.">Export statements and acceptances</button><button class="btn" type="button" style="margin-left:8px">Export as CSV</button></div>
+    <p class="section-note">A record of what people did on this host, and of warnings, errors and major events Helios noticed itself (area System). It is for the admin and is never shared. Entries cannot be edited or removed, only expire (see Keeping entries below).</p>
+
+    <nav class="subtabs" aria-label="Audit log views">
+      <a href="#" aria-current="page">Everything</a>
+      <a href="#" title="Warnings and problems: failed sign-ins, failed installs and builds, and anything Helios itself reported as a warning or an error">Needs attention<span class="count">3 in the last 24 hours</span></a>
+    </nav>
+
+    <form class="filters" onsubmit="return false">
+      <div class="field"><label for="cat">What</label><select id="cat"><option>Everything</option><option>Sign-ins</option><option>Users</option><option>Library</option><option>Providers</option><option>Apps</option><option>System</option><option>Legal</option><option>Settings</option></select></div>
+      <div class="field"><label for="who">Who</label><select id="who"><option>Everyone</option><option>admin</option><option>sam</option></select></div>
+      <div class="field"><label for="from">From</label><input id="from" type="date" value="2026-11-02"></div>
+      <div class="field"><label for="to">To</label><input id="to" type="date" value="2026-11-03"></div>
+      <div class="field grow"><label for="q">Search</label><input id="q" type="search" placeholder="An app, a user name, a provider"></div>
+      <button class="btn primary" type="submit">Filter</button>
+    </form>
+
+    <h2 class="state">State: with entries</h2>
+    <table class="table audit">
+      <thead><tr><th>When</th><th>Who</th><th>Area</th><th>What happened</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr class="day"><td colspan="5">Today</td></tr>
+        <tr><td>14:40</td><td>Helios</td><td><span class="chip">System</span></td><td><span class="chip"><span class="dot bad"></span>The build failed: the compiler stopped with an error</span></td><td class="hint-cell">SourceBuildService &middot; InvalidOperationException: emcc exited with code 1</td></tr>
+        <tr><td>14:36</td><td>Helios</td><td><span class="chip">System</span></td><td><span class="chip"><span class="dot warn"></span>Happened 14 more times: The app address could not be opened</span></td><td class="hint-cell">Since 14:21; the log file has each one.</td></tr>
+        <tr><td>14:32</td><td>admin</td><td><span class="chip">Apps</span></td><td><span class="chip"><span class="dot ok"></span>Opened an app</span></td><td class="hint-cell">Warzone 2100, WebAssembly wasm64 build</td></tr>
+        <tr><td>14:31</td><td>sam</td><td><span class="chip">Sign-ins</span></td><td><span class="chip"><span class="dot ok"></span>Signed in</span></td><td class="hint-cell">From 192.168.1.20</td></tr>
+        <tr><td>14:20</td><td>admin</td><td><span class="chip">Library</span></td><td><span class="chip"><span class="dot ok"></span>Added an app</span></td><td class="hint-cell">Warzone 2100: folder D:\Helios apps\Warzone 2100, runs with WebAssembly; stated the right to host it</td></tr>
+        <tr><td>14:15</td><td>admin</td><td><span class="chip">Settings</span></td><td><span class="chip"><span class="dot ok"></span>Changed the app ports</span></td><td class="hint-cell">HTTP: 5200; HTTPS: none</td></tr>
+        <tr><td>14:12</td><td>admin</td><td><span class="chip">Providers</span></td><td><span class="chip"><span class="dot ok"></span>Changed a provider's settings</span></td><td class="hint-cell">WebAssembly: hidden in the Runs with list</td></tr>
+        <tr><td>14:05</td><td>admin</td><td><span class="chip">Apps</span></td><td><span class="chip"><span class="dot ok"></span>Ended a session</span></td><td class="hint-cell">N64Wasm: ended by the person</td></tr>
+        <tr><td>14:05</td><td>admin</td><td><span class="chip">Library</span></td><td><span class="chip"><span class="dot warn"></span>An app check failed</span></td><td class="hint-cell">N64Wasm: a file in its own build no longer matches the approved fingerprint</td></tr>
+        <tr><td>13:59</td><td>admin</td><td><span class="chip">Providers</span></td><td><span class="chip"><span class="dot ok"></span>Started a framework download</span></td><td class="hint-cell">Emscripten 7.0.1</td></tr>
+        <tr><td>13:58</td><td>admin</td><td><span class="chip">Providers</span></td><td><span class="chip"><span class="dot ok"></span>Installed a provider</span></td><td class="hint-cell">Example Emu 1.4, checksum matched GitHub's</td></tr>
+        <tr><td>13:40</td><td>admin</td><td><span class="chip">Providers</span></td><td><span class="chip"><span class="dot warn"></span>Approved an install with no publisher checksum</span></td><td class="hint-cell">Orbit Player 2.0 from downloads.example.org, fingerprint 7be2…09d4 saved</td></tr>
+        <tr><td>13:30</td><td>admin</td><td><span class="chip">Apps</span></td><td><span class="chip"><span class="dot ok"></span>Opened an app</span></td><td class="hint-cell">N64Wasm, WebAssembly wasm32 build</td></tr>
+        <tr><td>13:12</td><td>(unknown)</td><td><span class="chip">Sign-ins</span></td><td><span class="chip"><span class="dot bad"></span>Failed sign-in</span></td><td class="hint-cell">User name "sam", 3 attempts in 1 minute, from 192.168.1.20</td></tr>
+        <tr><td>12:55</td><td>sam</td><td><span class="chip">Legal</span></td><td><span class="chip"><span class="dot ok"></span>Accepted the Legal Notice</span></td><td class="hint-cell">Version 2026-11-22</td></tr>
+        <tr><td>12:50</td><td>admin</td><td><span class="chip">Users</span></td><td><span class="chip"><span class="dot ok"></span>Added a user</span></td><td class="hint-cell">sam (member), starter password set</td></tr>
+        <tr><td>12:45</td><td>admin</td><td><span class="chip">Library</span></td><td><span class="chip"><span class="dot ok"></span>Added an app</span></td><td class="hint-cell">TabStationToo: folder D:\Helios apps\TabStationToo, runs with WebAssembly; stated the right to host it</td></tr>
+        <tr><td>09:00</td><td>Helios</td><td><span class="chip">System</span></td><td><span class="chip"><span class="dot ok"></span>Helios started</span></td><td class="hint-cell">version 1.0.0</td></tr>
+        <tr class="day"><td colspan="5">Nov 2</td></tr>
+        <tr><td>21:40</td><td>sam</td><td><span class="chip">Apps</span></td><td><span class="chip"><span class="dot ok"></span>Stated they own or license an app</span></td><td class="hint-cell">Warzone 2100, Legal Notice 2026-11-22</td></tr>
+        <tr><td>09:03</td><td>admin</td><td><span class="chip">Legal</span></td><td><span class="chip"><span class="dot ok"></span>Accepted the Legal Notice</span></td><td class="hint-cell">Version 2026-11-22 (first setup)</td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span class="hint">Showing 12 of 86 entries</span><span class="spacer"></span><button class="btn small" type="button" disabled>Newer</button> <button class="btn small" type="button">Older</button></div>
+
+    <h2 class="state">State: nothing matches</h2>
+    <div class="panel" style="text-align:center;padding:30px 20px;max-width:760px">
+      <h3>No entries match</h3>
+      <p class="hint" style="margin:8px auto 14px;max-width:52ch">Try a wider date range, or choose Everything and Everyone.</p>
+      <button class="btn" type="button">Clear filters</button>
+    </div>
+
+    <div class="cols" style="margin-top:34px">
+      <section class="panel">
+        <h3>What is recorded</h3>
+        <ul class="rules" style="margin-top:8px">
+          <li><b>Sign-ins:</b> successful and failed sign-ins, and sign-outs.</li>
+          <li><b>Users:</b> added, removed, role changed, password changed.</li>
+          <li><b>Legal:</b> each person accepting the Legal Notice, and which version.</li>
+          <li><b>Library:</b> apps added, changed or removed (with their folder, what runs them and the admin's statement that they may host them), and build checks.</li>
+          <li><b>Providers:</b> installs and framework downloads, switching versions, settings, and any install approved without a publisher checksum.</li>
+          <li><b>Settings:</b> certificate, app ports, redirect, HSTS and proxy changes, and how long entries are kept.</li>
+          <li><b>System:</b> warnings and errors Helios noticed itself (a build or install that failed, an app address that could not be opened, a database or disk problem) and major events such as Helios starting and stopping. The same problem is written once, then summed up ("happened 14 more times"), and at most 20 are written a minute. The same lines, with technical detail, are in the <b>logs</b> folder of the data folder (one file a day, kept 30 days). Launch addresses, passwords and long secrets are removed before anything is written.</li>
+          <li><b>Apps:</b> who opened or ended which app, who stated they own or license it, and statements revoked or withdrawn. An app that ends because its tab was closed is not recorded: the host cannot see that.</li>
+        </ul>
+        <h3 style="margin-top:16px">What is never recorded</h3>
+        <ul class="rules" style="margin-top:8px">
+          <li>Passwords or anything typed into a password box.</li>
+          <li>The contents of any app, game, or firmware file.</li>
+          <li>What happens inside a running app (no screen, audio, or controller recording; apps run in your browser, not on Helios).</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h3>Keeping entries</h3>
+        <p class="hint" style="margin-top:6px">Entries are kept for a set time, then removed automatically. Nobody can delete an entry earlier, not even an admin, so the log can be trusted.</p>
+        <form onsubmit="return false" style="margin-top:12px">
+          <div class="field" style="max-width:260px"><label for="keep">Keep entries for</label><select id="keep"><option>30 days</option><option selected>90 days (default)</option><option>1 year</option><option>Forever</option></select></div>
+          <button class="btn primary" type="submit">Save</button>
+        </form>
+        <p class="hint" style="margin-top:14px">Stored in the same data folder as everything else, so it is included when you back that folder up. Nothing is sent anywhere.</p>
+      </section>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

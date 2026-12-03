@@ -1,0 +1,40 @@
+@page
+@model Helios.Host.Pages.Admin.Library.Providers.IndexModel
+@{
+    ViewData["Title"] = "Manage Library: Providers";
+    ViewData["Nav"] = "admin-library";
+}
+
+<div class="topbar">
+  <h1>Manage Library</h1><span class="spacer"></span>
+  @if (Model.Rows.Any())
+  {
+    <form method="post" asp-page-handler="Check"><button class="btn" type="submit" title="Looks up the newest version on each program's official release page">Check for updates</button></form>
+  }
+</div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "providers" })
+<h2 class="state">Providers</h2>
+<p class="section-note">A provider is a third party that runs your apps. WebAssembly runs apps in each person's browser, never on this host. A framework such as Emscripten builds apps from source and supplies libraries that engines use, but is never a place to run them. Anything you install runs separately from Helios and keeps its own license.</p>
+
+<div class="list">
+  @foreach (var builtIn in BuiltInProviders.All)
+  {
+    var offered = Model.Offered.GetValueOrDefault(builtIn.Id, true);
+    <article class="panel item">
+      <div>
+        <h3>@builtIn.Name <span class="chip">Built in</span> @if (offered) { <span class="chip"><span class="dot ok"></span>Available</span> } else { <span class="chip"><span class="dot warn"></span>Hidden from the Runs with list</span> }</h3>
+        <p>@builtIn.Description</p>
+        <div class="kv">
+          @foreach (var feature in builtIn.Features) { <span class="chip">@feature</span> }
+        </div>
+        <p class="u-margin-top-10px-max-width-72ch hint">Updates come with Helios. A downloadable provider (for example a shared engine built for the web) is added from GitHub or a download link instead.</p>
+      </div>
+      <div class="actions"><a class="btn small" asp-page="/Admin/Library/Providers/Configure" asp-route-id="@builtIn.Id">Configure</a></div>
+    </article>
+  }
+
+  @foreach (var row in Model.Rows)
+  {
+    <partial name="_ProviderCard" model="new ProviderCardModel(row, Manage: true, Update: Model.NoticeFor(row.Provider.Manifest.Id), Space: Model.Space.GetValueOrDefault(row.Provider.Manifest.Id), Offered: Model.Offered.GetValueOrDefault(row.Provider.Manifest.Id, true))" />
+  }
+</div>

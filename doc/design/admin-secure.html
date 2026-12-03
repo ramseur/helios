@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Security - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a aria-current="page" href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Security</h1></div>
+<p class="section-note wide">HTTPS (SSL) is what lets phones, TVs, consoles and other PCs use Helios safely, and what gives apps their fastest features there (threads and shared memory, WebGPU, saved downloads, controllers). On this PC, <code>localhost</code> always works without it.</p>
+
+<p class="annot"><b>Design (2026-11-25), built 2026-11-25.</b> One page instead of five cards and a second tab. It answers, in order: <i>where do other devices open Helios, and does it work</i> (Status); <i>how will people reach Helios</i> (one choice, public IP first); <i>which ports apps use</i> (App ports, on view); and everything else under <i>Advanced</i>. No step asks for a restart (HTTPS opens from the start). Below, the page is drawn in three states.</p>
+
+<h2 class="state">State: working, public IP address</h2>
+<section class="panel">
+  <p class="hint" style="margin:0 0 4px">Other devices open Helios at</p>
+  <p style="font-size:22px;font-weight:700;margin:0 0 12px" class="path">https://203.0.113.5:5443</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+    <button class="btn" type="button">Copy the address</button>
+    <a class="btn" href="device-check.html">Check a device</a>
+    <form action="admin-secure.html" method="get"><button class="btn" type="submit">Renew now</button></form>
+    <a class="btn" href="#reach">Change how people reach Helios</a>
+  </div>
+  <dl class="facts">
+    <dt>Reached by</dt><dd>This network's public IP address</dd>
+    <dt>Certificate</dt><dd>From Let's Encrypt, for 203.0.113.5 and 2600:1f18:4a::5 <span class="chip"><span class="dot ok"></span>Trusted by every device</span></dd>
+    <dt>Valid until</dt><dd>2026-12-01 18:20 (certificates for an IP address last about six days)</dd>
+    <dt>Next renewal</dt><dd>Around 2026-11-28 18:20, by itself. Every renewal is in the <a href="audit-log.html">Audit log</a></dd>
+    <dt>Apps open at</dt><dd>2600:1f18:4a::5, each on its own port: https 6200-6219, http 5200-5219 (4 of 20 in use) <span class="chip"><span class="dot ok"></span>Separate from your sign-in</span></dd>
+    <dt>On this PC</dt><dd class="path">http://localhost:5171 always works</dd>
+  </dl>
+</section>
+<p class="annot"><b>Apps open at</b> says which way apps are kept apart from the sign-in: their own IPv6 address when this PC has a public one (as here), otherwise <i>the same address, each on its own port</i> with a chip "Kept apart by ports". <b>Check a device</b> opens a page to load on the phone or TV itself (<a href="device-check.html">device-check.html</a>).</p>
+
+<h2 class="state">State: something needs attention</h2>
+<div class="test-result bad" role="status"><span class="dot bad"></span><div><b>Renewing the certificate has failed 3 times since 2026-11-28 18:20.</b> Let's Encrypt said: connection refused on port 80. Check that port 80 on your router still forwards to this PC's port 5080. The certificate expires 2026-12-01 18:20; after that, browsers on other devices will warn. <form action="admin-secure.html" method="get" style="display:inline"><button class="btn small" type="submit">Renew now</button></form></div></div>
+<p class="annot">The same warning is in the Audit log under <b>Needs attention</b> and on the Admin overview, twice a day until it is fixed. Signed-in people are told only if the certificate actually lapses.</p>
+
+<h2 class="state" id="reach">State: choosing how people reach Helios (first time, or Change)</h2>
+<section class="panel">
+  <h3 style="margin-top:0">How will people reach Helios?</h3>
+  <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px">
+    <label class="panel" style="display:block;cursor:pointer"><input type="radio" name="reach"> <b>Only on this PC</b><br><span class="hint">Open <code>http://localhost:5171</code>. Nothing to set up. Other devices can open pages, but apps there lose threads, WebGPU and saved downloads.</span></label>
+    <label class="panel" style="display:block;cursor:pointer;border-color:var(--sun)"><input type="radio" name="reach" checked> <b>Over the internet, with this network's public IP address</b> <span class="chip"><span class="dot ok"></span>Recommended</span><br><span class="hint">Trusted by every device, TVs and consoles too, with nothing to install and no domain to buy. Let's Encrypt issues it; it lasts about six days and Helios renews it by itself.</span></label>
+    <label class="panel" style="display:block;cursor:pointer"><input type="radio" name="reach"> <b>With my own domain name</b><br><span class="hint">The same, for a domain you own that points at this network (for example <code>helios.example.com</code>). The certificate lasts 90 days.</span></label>
+    <label class="panel" style="display:block;cursor:pointer"><input type="radio" name="reach"> <b>On my home network only, not the internet</b><br><span class="hint">Helios makes a small certificate authority of its own; you install it once on each device. Devices that cannot install one (most TVs and consoles) will not work this way.</span></label>
+  </fieldset>
+  <p class="hint">Your own certificate file, or a reverse proxy in front of Helios: see Advanced below.</p>
+
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h3>Set up the public IP address</h3>
+  <form action="admin-secure.html" method="get" class="setup-steps">
+    <section class="setup-step">
+      <span class="setup-num">1</span>
+      <div class="setup-body">
+        <h4>This network's public IP address</h4>
+        <div class="setup-cols">
+          <div class="field"><label for="ip">Public IP address</label><input id="ip" value="203.0.113.5" autocomplete="off">
+            <span class="hint">Your router's status page shows it (often called WAN or Internet address). Helios does not ask an outside service for it. A private address such as 192.168.1.20 will not work.</span></div>
+          <div class="field"><label>This PC's public IPv6 address</label><code class="setup-value">2600:1f18:4a::5</code>
+            <span class="hint">Found on this PC. Apps will open there, each on its own host.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-step">
+      <span class="setup-num">2</span>
+      <div class="setup-body">
+        <h4>On your router, forward these ports to this PC <code>192.168.1.20</code></h4>
+        <table class="table">
+          <thead><tr><th>Router port</th><th>To this PC</th><th>What it is for</th></tr></thead>
+          <tbody>
+            <tr><td>80</td><td>5080</td><td>Let's Encrypt's check, every few days. It answers nothing else</td></tr>
+            <tr><td>5443</td><td>5443</td><td>Helios itself</td></tr>
+            <tr><td style="white-space:nowrap">6200-6219</td><td style="white-space:nowrap">6200-6219</td><td>Apps, one port each</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Devices at home that open the public address need a router that loops the connection back (most do). Keep the ports closed if you only use Helios on this PC.</p>
+      </div>
+    </section>
+
+    <section class="setup-step">
+      <span class="setup-num">3</span>
+      <div class="setup-body">
+        <h4>Get the certificate</h4>
+        <div class="setup-cols">
+          <div class="field"><label for="email">Email (optional)</label><input id="email" type="email"><span class="hint">Let's Encrypt writes here if renewal ever fails.</span></div>
+          <div>
+            <div class="field"><label><input type="checkbox" checked> I agree to the <a href="https://letsencrypt.org/repository/">Let's Encrypt Subscriber Agreement</a></label></div>
+            <div class="field"><label><input type="checkbox" checked> Try Let's Encrypt's test servers first</label><span class="hint">Recommended the first time: it proves the port forwarding works. The test certificate is not trusted, and none of the real limits are used.</span></div>
+          </div>
+        </div>
+        <button class="btn primary" type="submit">Get certificate</button>
+      </div>
+    </section>
+  </form>
+</section>
+<p class="annot">Choosing <b>Only on this PC</b> turns off redirect and HSTS and stops renewals. <b>With my own domain name</b> shows the same three steps with a domain field instead of step 1 and no IPv6 line (both names, the portal's and <code>apps.</code> the domain, go on one certificate: backlog). Step 1 shows <i>No public IPv6 address on this PC: apps will share the address above, each on its own port</i> when none is found. <b>On my home network only</b> shows the home certificate steps from Advanced. After <b>Get certificate</b> succeeds with the test servers, the page says so and offers <b>Get the real certificate</b>.</p>
+
+<h2 class="state">App ports</h2>
+<p class="section-note">Each app opens on its own port, so apps cannot read each other's saves. Helios opens and secures these ports itself; there is nothing to set up for HTTPS. One port per app, so the number of ports is the number of apps.</p>
+<form class="panel" action="admin-secure.html" method="get">
+  <div class="field"><label for="hp">Ports for plain http</label><input id="hp" value="5200-5219" style="max-width:200px"></div>
+  <div class="field"><label for="sp">Ports for https</label><input id="sp" value="6200-6219" style="max-width:200px"><span class="hint">One port per app. Changing a range takes a restart, because Helios opens ports only when it starts.</span></div>
+  <p class="hint" style="margin:0 0 12px"><span class="dot ok"></span> 4 of 20 in use. Every port is listening.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">Save</button><button class="btn" type="button">Check ports</button></div>
+</form>
+
+<details class="alt-path" style="margin-top:28px">
+<summary><b>Advanced</b>: your own certificate, the home network certificate, redirect and HSTS, reverse proxies</summary>
+
+<h2 class="state">Install a certificate</h2>
+<p class="section-note">Upload a certificate you already have: a <code>.pfx</code> or <code>.p12</code> file with its password, or a PEM certificate (<code>.pem</code>, <code>.crt</code>) together with its private key file (<code>.key</code>, <code>.pem</code>). The certificate must be in date and name the address people will use, and the address apps open at. Helios keeps its own protected copy and never shows the private key.</p>
+<form class="panel" action="admin-secure.html" method="get">
+  <div class="field"><label for="c">Certificate file</label><input id="c" type="file"></div>
+  <div class="field"><label for="k">Private key file (only for a PEM certificate)</label><input id="k" type="file"></div>
+  <div class="field"><label for="p">Password (only for a .pfx or .p12)</label><input id="p" type="password"></div>
+  <button class="btn primary" type="submit">Install certificate</button>
+  <p class="hint" style="margin:10px 0 0">Run Helios as a normal user, and keep the secure port closed on your router unless you want to use Helios away from home. An uploaded certificate is yours to renew.</p>
+</form>
+
+<h2 class="state">Home network certificate (no domain needed)</h2>
+<p class="section-note">For phones, tablets and PCs on your own network when Helios is not reachable from the internet. Helios makes a small certificate authority of its own, limited to private addresses and local names (even a stolen key could not vouch for a public website), and a certificate for this PC. Install the authority once on each device; devices that cannot install one (most TVs and consoles) will not trust it.</p>
+<section class="panel">
+  <dl class="facts">
+    <dt>Authority</dt><dd>Not made yet</dd>
+  </dl>
+  <form action="admin-secure.html" method="get" style="margin-top:12px">
+    <div class="field"><label for="hn">Names and addresses of this PC (one per line)</label><textarea id="hn" rows="3" style="width:100%">helios-pc
+192.168.1.20</textarea></div>
+    <button class="btn" type="submit">Create the authority and certificate</button>
+  </form>
+  <p class="hint" style="margin:10px 0 0">Then download the authority certificate and follow the steps for Windows, Mac, iPhone and iPad, Android, and Firefox shown here.</p>
+</section>
+
+<h2 class="state">Redirect, HSTS and reverse proxy</h2>
+<form class="panel" action="admin-secure.html" method="get">
+  <div class="field"><label><input type="checkbox" checked> Send plain <code>http://</code> visits from other devices to the secure address. A visit to <code>localhost</code> on this PC is never redirected, so you cannot lock yourself out.</label></div>
+  <div class="field"><label><input type="checkbox"> Tell browsers to use only HTTPS for this address for six months (HSTS). Only for a certificate every device trusts (Let's Encrypt or your own); not for the home network certificate, because a device without the authority could then not open Helios at all.</label></div>
+  <div class="field"><label for="px">Reverse proxies to trust (optional)</label><textarea id="px" rows="2" style="width:100%" placeholder="127.0.0.1"></textarea>
+    <span class="hint">Only if you put Caddy, nginx or another proxy in front of Helios. Helios then believes the visitor address and HTTPS use that proxy reports; headers from any other address are ignored. The proxy must pass the original <code>Host</code> header along.</span></div>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+
+<h2 class="state">Why this matters</h2>
+<p class="section-note wide">Over plain <code>http://</code> on your network, passwords and the sign-in cookie travel unprotected. Browsers also give apps their fastest features (threads and shared memory, WebGPU, saving large downloads in the browser) and read a controller only on a secure connection: <code>https://</code>, or <code>localhost</code> on the PC that runs Helios. Ordinary keyboard input works either way.</p>
+</details>
+<p class="annot" style="margin-top:12px">Advanced is folded by default. App ports stays on view (above), and the Status box names the ranges; the separate App ports tab is gone (<a href="admin-app-ports.html">admin-app-ports.html</a> is now the details page behind Check ports). <b>Helios securing the https app ports itself</b> and <b>HTTPS from the start</b> are built (plan steps 2 and 3). Built a little differently: the four ways are links, not radio buttons (the page has no script for it), and the home network certificate moves up into the steps when chosen. <b>Backlog:</b> a QR code for Check a device.</p>
+
+</main>
+</div>
+
+</body>
+</html>

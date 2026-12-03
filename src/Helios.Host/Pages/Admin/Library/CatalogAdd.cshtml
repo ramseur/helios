@@ -1,0 +1,112 @@
+@page
+@model Helios.Host.Pages.Admin.Library.CatalogAddModel
+@using Helios.Host.Library
+@{
+    var item = Model.Item!;
+    var job = Model.Job!;
+    var manifest = Model.Found?.Report.Manifest;
+    ViewData["Title"] = "Manage Library: Add " + item.AppName;
+    ViewData["Nav"] = "admin-library";
+    var hosts = item.Hosts.Order().ToList();
+}
+
+<div class="topbar"><h1>@item.AppName</h1> <span class="chip u-margin-left-10px">@item.Category</span><span class="spacer"></span><a class="btn" asp-page="/Admin/Library/Catalog">Back to Catalog</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "catalog" })
+
+@if (job.IsRunning) { <meta http-equiv="refresh" content="2"> }
+
+<section class="panel u-max-width-760px">
+  <p class="u-margin-0">@item.Tagline @item.Helios.Files!.Count files, @CatalogAddModel.Size(item.DownloadBytes). Helios downloads every file itself from @foreach (var h in hosts) { <code>@h</code><text> </text> }and checks each against a checksum shipped with Helios <strong>before</strong> anything is added. Nothing is added until you approve it.</p>
+  <p class="hint u-margin-10px-0-0">The files go in a folder of Helios's own, <code>@Model.TargetFolder</code>, and the app runs from there. Needs about @CatalogAddModel.Size(CatalogDownloads.RoomNeeded(item)) free while adding@(Model.FreeBytes is { } free ? $" ({CatalogAddModel.Size(free)} free)" : "").</p>
+</section>
+
+@if (Model.Error is { } error)
+{
+  <div class="u-max-width-760px u-margin-top-14px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div>
+}
+
+<h2 class="state">Download</h2>
+<section class="panel u-max-width-760px" aria-live="polite">
+  @switch (job.Phase)
+  {
+    case CatalogPhase.Downloading:
+      <div class="kv"><span class="chip"><span class="dot warn"></span>Downloading</span><span class="chip">@job.FilesDone of @job.FilesTotal files</span></div>
+      <p class="u-margin-10px-0-0">@job.Message</p>
+      <div class="u-margin-top-10px"><progress max="@Math.Max(job.BytesTotal, 1)" value="@job.BytesDone" class="u-width-100pc"></progress></div>
+      <p class="hint u-margin-6px-0-0">@CatalogAddModel.Size(job.BytesDone) of @CatalogAddModel.Size(job.BytesTotal)</p>
+      <form method="post" asp-page-handler="Cancel" asp-route-id="@item.Id" class="u-margin-top-12px"><button class="btn" type="submit">Cancel</button></form>
+      break;
+    case CatalogPhase.Checked:
+      <div class="kv"><span class="chip"><span class="dot ok"></span>Checked: waiting for your approval</span></div>
+      <p class="u-margin-10px-0-0">Every file matches the checksum shipped with Helios. Approve to add it.</p>
+      <ul class="hint u-margin-10px-0-0 u-padding-left-18px">
+        @foreach (var file in job.Verified.Take(3))
+        {
+          <li><code>@file.Path</code>, @CatalogAddModel.Size(file.Size), SHA-256 <code>@file.Sha256[..12]…</code> matches</li>
+        }
+        @if (job.Verified.Count > 3) { <li>and @(job.Verified.Count - 3) more file@(job.Verified.Count - 3 == 1 ? "" : "s"), all matching</li> }
+      </ul>
+      break;
+    case CatalogPhase.Failed:
+      <div class="kv"><span class="chip"><span class="dot bad"></span>Failed</span></div>
+      <p class="u-margin-10px-0-0">@job.Message</p>
+      <div class="u-margin-top-12px u-display-flex-gap-10px">
+        <form method="post" asp-page="/Admin/Library/Catalog" asp-page-handler="Add" asp-route-id="@item.Id"><button class="btn primary" type="submit">Try again</button></form>
+        <a class="btn" asp-page="/Admin/Library/Catalog">Back to Catalog</a>
+      </div>
+      break;
+    default:
+      <div class="kv"><span class="chip"><span class="dot warn"></span>Cancelled</span></div>
+      <p class="u-margin-10px-0-0">@job.Message</p>
+      <div class="u-margin-top-12px u-display-flex-gap-10px">
+        <form method="post" asp-page="/Admin/Library/Catalog" asp-page-handler="Add" asp-route-id="@item.Id"><button class="btn primary" type="submit">Download again</button></form>
+        <a class="btn" asp-page="/Admin/Library/Catalog">Back to Catalog</a>
+      </div>
+      break;
+  }
+</section>
+
+@if (job.Phase == CatalogPhase.Checked && manifest is not null)
+{
+  <h2 class="state">What Helios found</h2>
+  <section class="panel u-max-width-760px">
+    <form method="post" asp-page-handler="Approve" asp-route-id="@item.Id">
+      <div class="test-result ok" role="status"><span class="dot ok"></span><div>
+        <b>Build found:</b> @manifest.Name @manifest.Version, @string.Join(" + ", manifest.Builds.Select(b => b.Target)), @manifest.Files.Count files, license @manifest.License.Id. Network hosts: @(manifest.Network.Count == 0 ? "none" : string.Join(", ", manifest.Network)).
+        @if (Model.Folder is { OutsideHosts.Count: > 0 } folder)
+        {
+          <br><small class="hint">Its page asks <code>@string.Join("</code>, <code>", folder.OutsideHosts)</code> for @folder.OutsideFiles.Count file@(folder.OutsideFiles.Count == 1 ? "" : "s"). Helios blocks outside addresses, so the page will look plainer than it does on the makers' own site.</small>
+        }
+        <br><small class="hint">Fingerprint <code class="u-word-break-break-all">@Model.Found!.ApprovalFingerprint</code></small></div></div>
+      @if (item.Helios.Conditions is { Length: > 0 } conditions)
+      {
+        <h3 class="u-margin-top-14px u-font-size-16px">Licence and credit</h3>
+        <div class="u-max-width-70ch">
+          @foreach (var paragraph in conditions.Split((char)10, StringSplitOptions.RemoveEmptyEntries)) { <p class="hint">@paragraph</p> }
+          @if (item.Helios.TermsUrl is { } terms) { <p class="hint"><a href="@terms" rel="noopener noreferrer" target="_blank">Licence terms</a></p> }
+        </div>
+      }
+      @if (item.Helios.Needs is { Count: > 0 } needs)
+      {
+        <h3 class="u-margin-top-14px u-font-size-16px">This app asks for outside access</h3>
+        <p class="hint u-max-width-70ch">Its page reaches outside Helios for what is listed. Helios blocks every outside address unless you allow that kind of access for this app. Untick anything you do not want to allow; the app may not work without it. You can change these later on the app's Edit page.</p>
+        <ul class="u-padding-left-18px">
+          @foreach (var need in needs.Select(n => Helios.Domain.OutsideOptions.Find(n)!))
+          {
+            <li class="u-margin-top-8px"><label class="consent"><input type="checkbox" name="Outside[@need.Id]" value="on" checked="@Model.OutsideNow.IsOn(need.Id)"><span><b>@need.Title.</b> @if (need.Strong) { <span class="bad-text">Stronger than the others.</span> <text> </text> }@need.Description</span></label></li>
+          }
+        </ul>
+      }
+      <div class="field u-max-width-240px u-margin-top-14px"><label for="cat">Category</label>
+        <select id="cat" name="Category">
+          @foreach (var c in Model.Categories) { <option value="@c" selected="@string.Equals(c, Model.Category, StringComparison.OrdinalIgnoreCase)">@c</option> }
+        </select></div>
+      <label class="consent u-margin-top-14px">
+        <input type="checkbox" name="Operator" value="true" required>
+        <span>@(item.Helios.Needs is { Count: > 0 } ? "I approve this build, with this fingerprint and the outside access ticked above, and I have the right to host this app and to serve it to the people who use this Helios." : "I approve this build, with this fingerprint, and I have the right to host this app and to serve it to the people who use this Helios.")</span>
+      </label>
+      <p class="hint u-margin-10px-0-0 u-max-width-70ch">Each person is asked to state that they own or license an app before first opening it. Helios records these statements; it can't check them, and they are not proof.</p>
+      <div class="u-margin-top-16px u-display-flex-gap-10px"><button class="btn primary" type="submit">Approve and add</button><button class="btn" type="submit" asp-page-handler="Discard" asp-route-id="@item.Id" formnovalidate>Discard</button></div>
+    </form>
+  </section>
+}

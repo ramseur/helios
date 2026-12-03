@@ -1,0 +1,41 @@
+@page
+@model Helios.Host.Pages.Admin.Library.StatementsModel
+@{
+    var app = Model.App!;
+    ViewData["Title"] = "Statements: " + app.Item.Name;
+    ViewData["Nav"] = "admin-library";
+}
+
+<div class="topbar"><h1>Statements: @app.Item.Name</h1><span class="spacer"></span><a class="btn" asp-page="/Admin/Library/Index">Back</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "apps" })
+
+<section class="u-max-width-820px panel">
+  <p>Each person states once per app that they own or license it. Helios records the statement; it can't check it. Revoking one asks that person again before they next open the app.</p>
+  <table class="u-margin-top-14px table">
+  <thead><tr><th>Person</th><th>Stated</th><th>Legal Notice</th><th class="num">Actions</th></tr></thead>
+  <tbody>
+    @foreach (var person in Model.People)
+    {
+      <tr>
+        <td class="who">@person.UserName</td>
+        @if (person.Statement is { } s)
+        {
+          <td>@s.StatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+          <td>@s.NoticeVersion</td>
+          <td class="num"><form method="post" asp-page-handler="Revoke" asp-route-id="@Model.Id" asp-route-statementId="@s.Id" class="u-display-inline"><button class="btn small danger" type="submit">Revoke</button></form></td>
+        }
+        else
+        {
+          <td class="hint">Not stated yet</td><td></td><td></td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>
+
+
+@if (app.Item.OperatorStatedAt is { } at)
+{
+    <p class="u-margin-top-12px hint">When this app was added or last saved, @(Model.OperatorName ?? "an admin who has since left") stated they have the right to host it and serve it to the people on this Helios (@at.ToLocalTime().ToString("MMM d, HH:mm")).</p>
+}
+</section>

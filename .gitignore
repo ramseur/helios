@@ -1,0 +1,38 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+release/
+*.user
+*.suo
+.vs/
+
+# IDE and OS
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+
+# Local data and secrets
+*.db
+*.sqlite
+*.log
+.env
+appsettings.Local.json
+
+# Spike material: downloads, game files, and logs stay out of the repo
+spikes/**/*.zip
+spikes/**/*.tar.gz
+spikes/**/*.exe
+spikes/**/*.bin
+spikes/**/*.log
+
+# Game and system files must never be committed
+*.pkg
+*.iso
+*.rap
+*.zar
+eboot.bin
+
+# Host data folder (SQLite database) when run from the repo root
+data/

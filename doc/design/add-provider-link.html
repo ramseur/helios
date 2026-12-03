@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Add a provider - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+<p class="section-note" style="background:var(--panel,#f4f4f4);padding:8px 12px;border-radius:8px;max-width:760px"><b>Backlog (not built yet).</b> Adding a provider from a GitHub project or a download link. It is designed first and built after the MVP.</p>
+
+<div class="topbar"><h1>Add a provider</h1><span class="spacer"></span><a class="btn" href="manage-providers.html">Cancel</a></div>
+<section class="panel" style="max-width:760px">
+  <p class="hint" style="margin-bottom:6px;max-width:68ch">A provider is a third party that runs apps. Helios downloads its published release from the address you give, checks it, and shows you what it found. Nothing is installed or run until you confirm. Helios uses none of the provider's code: the release is a separate work and keeps its own license, and all of Helios stays under Helios's license.</p>
+<nav class="subtabs" aria-label="Where the provider comes from">
+  <a href="add-provider.html">A GitHub project</a>
+  <a aria-current="page" href="add-provider-link.html">A download link</a>
+</nav>
+
+  <form action="add-provider-confirm.html" method="get" style="margin-top:16px">
+    <p class="hint" style="margin:0 0 14px;max-width:68ch">For a project that publishes its files on its own website. Helios can't see new versions there, so you say which version this is, and update by pasting a new link.</p>
+    <div class="field"><label for="url">Download link</label><input id="url" name="Url" placeholder="https://" autocomplete="off" required><span class="hint">Must start with <code>https://</code>. Helios downloads only from this address and follows redirects only within the same site.</span></div>
+    <div class="field"><label for="sha">The publisher's SHA-256 (optional)</label><input id="sha" name="Sha256" placeholder="64 hexadecimal characters" autocomplete="off"><span class="hint">If the project's website shows a checksum, paste it and Helios checks the file against it. If you leave it empty, you will be asked to approve the file's fingerprint instead.</span></div>
+    <div class="field" style="max-width:420px"><label for="pname">Name</label><input id="pname" name="Name" placeholder="Provider name" maxlength="80" required></div>
+    <div class="field" style="max-width:240px"><label for="ver">Version</label><input id="ver" name="Version" placeholder="1.0" maxlength="40" required></div>
+    <div class="field" style="max-width:240px"><label for="kind">Runs apps as</label><select id="kind" name="Kind"><option selected>WebAssembly</option></select><span class="hint">The only kind for now.</span></div>
+    <p class="hint" style="margin:6px 0 14px;max-width:70ch">Before you continue, check that this is the project's official page, or the page its own website points to for downloads. Copycat projects with the same names exist and some carry malware. Helios never asks you to turn off antivirus.</p>
+    <button class="btn primary" type="submit">Download and check</button>
+  </form>
+</section>
+
+  </main>
+</div>
+
+</body>
+</html>

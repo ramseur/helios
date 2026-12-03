@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: My settings - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    
+<div class="topbar"><h1>My settings</h1></div>
+
+<section class="section" style="margin-top:0">
+  <div class="section-head"><h2>Account</h2><span>Read-only</span></div>
+  <div class="panel">
+    <dl class="facts">
+      <dt>User name</dt><dd>admin</dd>
+      <dt>Role</dt><dd>Admin</dd>
+      <dt>Legal Notice</dt>
+      <dd>
+Accepted version 2026-11-22 on Nov 22, 2026      </dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Security</h2></div>
+  <div class="list">
+    <article class="panel item">
+      <div><h3>Password</h3><p>Changing it signs you out of Helios on your other devices.</p></div>
+      <div class="actions"><a class="btn small" href="change-password.html">Change password</a></div>
+    </article>
+    <article class="panel item">
+      <div><h3>Sign out everywhere</h3><p>End your session on every device at once, including this one. Apps you have open stop, because they can no longer load files from Helios.</p></div>
+      <form class="actions" action="login.html" method="get"><button class="btn small" type="submit">Sign out everywhere</button></form>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>My statements</h2><span>Apps you said you own or license</span></div>
+  <div class="panel">
+    <table class="table">
+      <thead><tr><th>App</th><th>Stated</th><th>Legal Notice</th><th class="num">Actions</th></tr></thead>
+      <tbody>
+        <tr><td class="who">Warzone 2100</td><td>Nov 21, 14:32</td><td>2026-11-22</td><td class="num"><form onsubmit="return false" method="post" action="#" style="display:inline"><button class="btn small" type="submit">Withdraw</button></form></td></tr>
+        <tr><td class="who">N64Wasm</td><td>Nov 20, 09:41</td><td>2026-11-22</td><td class="num"><form onsubmit="return false" method="post" action="#" style="display:inline"><button class="btn small" type="submit">Withdraw</button></form></td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:10px;max-width:70ch">Helios records each statement but can't check it. Withdrawing one makes Helios ask you again before you next open that app. An admin can also see and revoke your statements.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Preferences</h2></div>
+  <div class="panel">
+    <form onsubmit="return false" method="post" action="#">
+      <div class="field" style="max-width:360px"><label for="theme">Look</label>
+        <select id="theme" name="theme">
+          <option value="">Match my device</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select></div>
+      <div class="field" style="max-width:360px"><label for="leave">When I go back to the Library</label>
+        <select id="leave" name="leave">
+          <option value="keep" selected>Keep the app running</option>
+          <option value="pause">Pause the app</option>
+          <option value="end">End the app</option>
+        </select><span class="hint">What happens to an app when you leave it for the Library.</span></div>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+    <p class="annot"><b>Backlog.</b> <b>When I go back to the Library</b> is not built: it belongs with several apps at once and Pause (today, leaving keeps the session open on the host and the page unloads the app). Look is built.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Storage on this computer</h2><span>Kept in this browser, not on the host</span></div>
+  <div class="panel">
+    <p class="annot"><b>Backlog.</b> Not built. Each app is its own address, so one page cannot read every app's storage; what each app keeps is shown and cleared per app instead, in its <b>Settings</b> in the Library and under Status on its page. A total across apps and Export of saved progress wait for Saves step 1 (plan W9).</p>
+    <dl class="facts">
+      <dt>Cached app files</dt><dd>3.1 GB, so apps start faster next time <form onsubmit="return false" method="post" action="#" style="display:inline;margin-left:10px"><button class="btn small" type="submit">Clear cached files</button></form></dd>
+      <dt>Saved progress</dt><dd>2 apps, 18 MB <span class="hint">(kept only in this browser)</span> <form onsubmit="return false" method="post" action="#" style="display:inline;margin-left:10px"><button class="btn small" type="submit">Export</button></form> <form onsubmit="return false" method="post" action="#" style="display:inline;margin-left:6px"><button class="btn small danger" type="submit">Delete</button></form></dd>
+    </dl>
+    <p class="hint" style="margin-top:10px;max-width:70ch">Clearing cached files only means apps download what they need again. Saved progress is not backed up anywhere: clearing your browser's data, or using another browser or computer, starts fresh. Export it first if you want to keep it.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Privacy</h2></div>
+  <div class="panel">
+    <ul class="rules" style="margin-top:0">
+      <li>Apps run in your own browser, on your own computer. Helios does not run them on the host, stream them, or watch what you do inside them.</li>
+      <li><b>What Helios records about you</b>, for the admin's audit log: when you sign in or out, change your password, state that you own or license an app, and open, pause, resume or end an app. It records nothing you do inside an app.</li>
+      <li>When you open an app, Helios sends the provider and the app's files from the host to your browser, and nowhere else. Your browser keeps some of them so the next start is faster (see Storage on this computer).</li>
+      <li>Apps and providers are third-party programs. They run in a sandbox at a separate address, so they can't see your sign-in or Helios's pages, and they can contact only the websites their description lists (most list none). What an app does with what you give it is up to that app and its license.</li>
+      <li>Anything an app saves stays in this browser, not on the host and not under your account, and it is not backed up. People who share one browser profile share an app's saves, so use your own profile or device. Unless an admin has given each app its own port, apps on this host can read each other's saves. Your sign-in is never visible to an app.</li>
+      <li>There is no telemetry and no analytics, and Helios pages load nothing from other sites. Helios makes outbound connections only when an admin asks it to download or check a provider, from the GitHub project or download link they gave. Nothing about you or your apps is sent.</li>
+      <li>Helios stores accounts (passwords as hashes, never the password), the app list, your statements, test results, and the audit log, all in the data folder on this host.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <form onsubmit="return false" method="post" action="#"><button class="btn" type="submit">Sign out</button></form>
+</section>
+
+  </main>
+</div>
+
+</body>
+</html>

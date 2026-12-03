@@ -1,0 +1,153 @@
+@page
+@model Helios.Host.Pages.Admin.Library.BuildModel
+@using Helios.Host.Library
+@{
+    ViewData["Title"] = "Manage Library: Build";
+    ViewData["Nav"] = "admin-library";
+    var job = Model.Job;
+    var pack = Model.Pack;
+}
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "build" })
+
+@if (job?.IsRunning == true || pack?.IsRunning == true) { <meta http-equiv="refresh" content="3"> }
+
+@if (pack is not null)
+{
+  <div class="build-grid">
+  <section class="build-col">
+    <h2 class="state">Set up a folder as an app</h2>
+    <section class="panel" aria-live="polite">
+      <div class="kv">
+        @switch (pack.Phase)
+        {
+          case PackPhase.Running: <span class="chip"><span class="dot warn"></span>Setting up</span> break;
+          case PackPhase.Done: <span class="chip"><span class="dot ok"></span>Set up</span> break;
+          case PackPhase.Failed: <span class="chip"><span class="dot bad"></span>Failed</span> break;
+          default: <span class="chip"><span class="dot warn"></span>Stopped</span> break;
+        }
+        <span class="chip"><code>@pack.Form.Folder</code></span>
+        <span class="chip">@(pack.IsRunning ? "Running for " : "Ran for ")@Model.Elapsed(pack.StartedAt)</span>
+      </div>
+      <p class="u-margin-12px-0-0 u-font-size-16px"><b>@pack.Message</b>@if (pack.IsRunning) { <text> A big app takes a minute or more. You can leave this page; it carries on, and it is here when you come back.</text> }</p>
+      <div class="table-wrap u-margin-top-14px">
+        <table class="table">
+          <tbody>
+            <tr><td><b>Read the folder</b><br><small class="hint">@(pack.Files > 0 ? $"{pack.Files:N0} files, {KeptEstimate.Text(pack.Bytes)}." : "Looking at what is in it.")</small></td><td class="u-width-140px"><span class="chip">@(pack.Step > 1 || !pack.IsRunning ? "Done" : "Running")</span></td></tr>
+            <tr><td><b>Checksum every file</b><br><small class="hint">So Helios can tell later if anything in the folder changes.</small>
+              @if (pack.BytesTotal > 0)
+              {
+                <div class="u-margin-top-8px"><progress max="@pack.BytesTotal" value="@pack.BytesDone" class="u-width-100pc"></progress></div>
+                <small class="hint">@KeptEstimate.Text(pack.BytesDone) of @KeptEstimate.Text(pack.BytesTotal)</small>
+              }</td><td><span class="chip">@(pack.Phase == PackPhase.Done ? "Done" : pack.Step == 2 && pack.IsRunning ? "Running" : pack.Step < 2 ? "Waiting" : "Stopped")</span></td></tr>
+            <tr><td><b>Write build.json</b><br><small class="hint">One file, added to the folder only when every checksum is done.</small></td><td><span class="chip">@(pack.Phase == PackPhase.Done ? "Done" : "Waiting")</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="u-margin-top-16px u-display-flex-gap-10px">
+        @if (pack.IsRunning) { <form method="post" asp-page-handler="StopPack"><button class="btn" type="submit">Stop</button></form> }
+        else
+        {
+          <form method="post" asp-page-handler="RetryPack"><button class="btn primary" type="submit">Try again</button></form>
+          <a class="btn" asp-page="/Admin/Library/SetUp" asp-route-folder="@pack.Form.Folder" asp-route-again="true" asp-route-edit="@pack.Form.EditId">Change the answers</a>
+          <form method="post" asp-page-handler="DismissPack"><button class="btn" type="submit">Close</button></form>
+        }
+      </div>
+    </section>
+  </section>
+  </div>
+}
+
+@if (job is not null)
+{
+  <div class="build-grid">
+  <section class="build-col">
+    <h2 class="state">Build</h2>
+    <section class="panel" aria-live="polite">
+      <div class="kv">
+        @switch (job.Phase)
+        {
+          case BuildPhase.Running: <span class="chip"><span class="dot warn"></span>Building</span> break;
+          case BuildPhase.Done: <span class="chip"><span class="dot ok"></span>Built</span> break;
+          case BuildPhase.Failed: <span class="chip"><span class="dot bad"></span>Failed</span> break;
+          default: <span class="chip"><span class="dot warn"></span>Cancelled</span> break;
+        }
+        <span class="chip"><code>@job.Project</code></span>
+        <span class="chip">@(job.IsRunning ? "Running for " : "Ran for ")@Model.Elapsed(job.StartedAt, job.EndedAt)</span>
+      </div>
+      <p class="u-margin-12px-0-0 u-font-size-16px"><b>@job.Message</b>@if (job.IsRunning) { <text> This can take a few minutes. You can leave this page; the build carries on, and it is here when you come back.</text> }</p>
+
+      <div class="table-wrap u-margin-top-14px">
+        <table class="table">
+          <tbody>
+            @foreach (var (number, name, detail) in new[] { (1, "Copy the project", "Into a folder of Helios's own. Your original is not changed."), (2, "Compile with Emscripten", "Helios assembles the compiler command from helios-build.json."), (3, "Check and pack the result", "Every file is listed with a checksum, ready to review.") })
+            {
+              <tr><td><b>@name</b><br><small class="hint">@detail</small></td><td class="u-width-140px">@Html.Raw(Model.StepChip(job, number))</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (Model.LatestOutput(job) is { Count: > 0 } output)
+      {
+        <h3 class="u-margin-18px-0-6px u-font-size-16px">@(job.IsRunning ? "The compiler's latest output" : "The end of the compiler's output")</h3>
+        <pre class="u-margin-0-max-height-240px-over-8a04">@string.Join(System.Environment.NewLine, output)</pre>
+        <p class="u-margin-8px-0-0 hint">@(job.Result?.LogPath is { } logPath ? $"The whole output is in {logPath}." : "The whole output is kept in a log file when the build ends.")</p>
+      }
+
+      @if (job.Phase == BuildPhase.Done && job.Result is { BundleFolder: { } bundle } result)
+      {
+        <p class="u-margin-10px-0-0 hint">The app is in <code>@bundle</code>; its source is kept in <code>@result.SourceFolder</code>. Fingerprint <code>@result.Fingerprint?[..12]</code>.</p>
+      }
+
+      <div class="u-margin-top-16px u-display-flex-gap-10px">
+        @if (job.IsRunning) { <form method="post" asp-page-handler="Cancel"><button class="btn" type="submit">Cancel the build</button></form> }
+        else if (job.Phase == BuildPhase.Done && job.Result is { BundleFolder: { } folder })
+        {
+          <a class="btn primary" asp-page="/Admin/Library/Add" asp-route-folder="@folder" asp-route-name="@System.IO.Path.GetFileName(job.Project.TrimEnd(System.IO.Path.DirectorySeparatorChar, '/'))">Add it as an app</a>
+        }
+        @if (!job.IsRunning && Model.NotReady is null)
+        {
+          <form method="post" asp-page-handler="Start"><input type="hidden" name="ProjectFolder" value="@job.Project"><button class="btn" type="submit">Build again</button></form>
+        }
+      </div>
+    </section>
+  </section>
+  </div>
+}
+
+<div class="build-grid">
+<section class="build-col">
+<h2 class="state">Set up a folder as an app</h2>
+<p class="section-note">You have the finished web app: a folder of files with a page to open and a WebAssembly file, for example a web build downloaded from its makers. Helios looks inside, asks a few short questions and writes the file it needs. Nothing is compiled.</p>
+
+<form method="get" asp-page="/Admin/Library/SetUp">
+  <label for="SetupFolder">App folder</label>
+  <div class="pick"><input id="SetupFolder" name="folder" type="text" value="@Model.SetupFolder" readonly placeholder="No folder chosen"><a class="btn" data-choose-folder asp-page="/Admin/Library/ChooseFolder" asp-route-return="setup" asp-route-setup="@Model.SetupFolder" asp-route-project="@Model.ProjectFolder" asp-route-path="@Model.SetupStart">Choose folder</a></div>
+  <p class="hint">The folder that holds the app's files, on this host. Helios only reads it until you tick that it may add one file.</p>
+  <p class="hint"><b>Where it runs from:</b> this folder, where it is. Nothing is copied. Helios serves its files to each person's browser from here, read-only, so if you move or delete the folder the app stops.</p>
+  <div class="u-display-flex-gap-10px-margin-top-14px"><button class="btn primary" type="submit" disabled="@string.IsNullOrWhiteSpace(Model.SetupFolder)">Set up this folder</button></div>
+</form>
+</section>
+<section class="build-col">
+<h2 class="state" id="source">Build from source</h2>
+<p class="section-note">Builds a C or C++ project you <strong>own or are licensed to build and serve</strong> into a WebAssembly app, with Emscripten. The project needs a <code>helios-build.json</code> that says what to compile; Helios assembles the compiler command itself from it and accepts only files inside the project. The build runs in a folder of its own and the exact source is kept beside the result. <strong>This is not a sandbox</strong>: the compiler runs as the account Helios runs as, so build only code you trust.</p>
+
+@if (Model.NotReady is { } notReady)
+{
+  <section class="panel"><p class="u-margin-0">@notReady <a asp-page="/Admin/Library/Providers/Index">Go to Providers</a></p></section>
+}
+else
+{
+  <form method="post" asp-page-handler="Start">
+    <label for="ProjectFolder">Project folder</label>
+    <div class="pick"><input id="ProjectFolder" name="ProjectFolder" type="text" value="@Model.ProjectFolder" readonly placeholder="No folder chosen"><a class="btn" data-choose-folder asp-page="/Admin/Library/ChooseFolder" asp-route-return="project" asp-route-setup="@Model.SetupFolder" asp-route-project="@Model.ProjectFolder" asp-route-path="@Model.ProjectStart">Choose folder</a></div>
+    <p class="hint">The folder that holds <code>helios-build.json</code>, on this host. Helios copies it; the original is never changed.</p>
+    <p class="hint"><b>Where it runs from:</b> Helios builds in a folder of its own, and the finished app runs from there, not from your project. Your project is not changed, and its source is kept beside the result.</p>
+    <div class="u-display-flex-gap-10px-margin-top-14px"><button class="btn primary" type="submit" disabled="@(job?.IsRunning == true || string.IsNullOrWhiteSpace(Model.ProjectFolder))">Build</button>@if (job?.IsRunning == true) { <span class="hint">A build is running.</span> }</div>
+  </form>
+}
+</section>
+</div>
+

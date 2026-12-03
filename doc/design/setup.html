@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Set up Helios - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<main class="center">
+  
+<form action="index.html" method="get">
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <a class="brand" style="margin-top:18px"><span class="mark"></span><span>Helios</span></a>
+  <h1>Welcome. Let's set up your host.</h1>
+  <p class="lead">Helios is a sign-in portal. Your apps run in your own browser, using third-party providers you install here. You bring the apps you own or license; we bring the portal.</p>
+
+  <div class="field">
+    <label for="Input_SetupCode">Setup code</label>
+    <input autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required type="text" id="Input_SetupCode" name="Input.SetupCode" value="">
+    <span class="hint">Helios wrote a one-time code to <code>setup-code.txt</code> in its data folder when it started. Open that file on the PC where Helios runs and type the code here. This stops a stranger from becoming the admin first.</span>
+  </div>
+  <div class="field">
+    <label for="Input_UserName">Admin username</label>
+    <input autocomplete="username" placeholder="e.g. admin" required type="text" id="Input_UserName" name="Input.UserName" value="">
+  </div>
+  <div class="field">
+    <label for="Input_Password">Password</label>
+    <input type="password" autocomplete="new-password" minlength="12" required id="Input_Password" name="Input.Password">
+    <span class="hint">At least 12 characters. You can add a passkey later.</span>
+  </div>
+  <div class="field">
+    <label for="Input_ConfirmPassword">Password again</label>
+    <input type="password" autocomplete="new-password" minlength="12" required id="Input_ConfirmPassword" name="Input.ConfirmPassword">
+    <span class="hint">Type it a second time so a typo doesn't lock you out. Helios has no password reset by email.</span>
+  </div>
+
+  <div class="terms">
+    <strong>Before you continue</strong>
+    <ul>
+      <li>Helios includes no third-party providers, firmware, BIOS images, apps, games, or keys.</li>
+      <li>Ownership can't be verified, so you are responsible for what you add and run, and Helios asks each person to say they own or license an app.</li>
+      <li>Providers are separate third-party projects with their own licenses.</li>
+    </ul>
+  </div>
+
+  <label class="consent">
+    <input type="checkbox" data-val="true" data-val-required="The AcceptTerms field is required." id="Input_AcceptTerms" name="Input.AcceptTerms" value="true">
+    <span>I have read and agree to the <a target="_blank" rel="noopener" href="legal.html">Legal Notice</a>, and I own or license the apps I will run with Helios.</span>
+  </label>
+
+  <div class="formerr validation-summary-valid" data-valmsg-summary="true"><ul><li style="display:none"></li>
+</ul></div>
+  <button class="btn primary" type="submit">Create host</button>
+  <p class="hint" style="margin-top:12px">You must accept the Legal Notice to continue. Your acceptance is stored on this host with the date and notice version.</p>
+<input name="Input.AcceptTerms" type="hidden" value="false"></form>
+
+</main>
+
+</body>
+</html>

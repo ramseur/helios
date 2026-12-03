@@ -1,0 +1,50 @@
+{
+  "id": "emscripten",
+  "displayName": "Emscripten",
+  "contractVersion": 1,
+  "role": "framework",
+  "platforms": ["win-x64"],
+  "systems": [],
+  "license": "MIT AND NCSA",
+  "defaultCategory": "App",
+  "legalNotice": "The compiler that turns C and C++ projects you own or are licensed to build into WebAssembly, and the libraries those apps run on. It runs on this host only while a build runs, and it is not a way to run apps. Its installer also downloads LLVM (Apache-2.0 with LLVM exceptions), Node and Python, each under its own license.",
+  "framework": {
+    "version": "7.0.1",
+    "approxSizeBytes": 2175000000,
+    "homepage": "https://emscripten.org",
+    "install": {
+      "sdkName": "7.0.1",
+      "emsdk": {
+        "name": "emsdk-7.0.1.zip",
+        "url": "https://github.com/emscripten-core/emsdk/archive/refs/tags/7.0.1.zip",
+        "size": 213828,
+        "sha256": "9fb476308f259ca7018a952cb7d70c1f5f7663d1c9eb9389e44fa3c7eb3ae1e6"
+      },
+      "archives": {
+        "win-x64": [
+          {
+            "name": "node-v24.19.0-win-x64.zip",
+            "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/node-v24.19.0-win-x64.zip",
+            "size": 37304352,
+            "sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73"
+          },
+          {
+            "name": "python-3.13.3-0-win-amd64.zip",
+            "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/python-3.13.3-0-win-amd64.zip",
+            "size": 29736374,
+            "sha256": "6fe7a540c6b8b185780467cf7495e884ee62316ec4abb19e1c735b8a77c62465",
+            "bootstrapInto": "python/3.13.3_64bit",
+            "bootstrapTool": "python-3.13.3-64bit"
+          },
+          {
+            "name": "9146b21a8350e85c9934cf570f7a6ceb7470623b-wasm-binaries.zip",
+            "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/win/9146b21a8350e85c9934cf570f7a6ceb7470623b/wasm-binaries.zip",
+            "size": 708455295,
+            "sha256": "5a8913d76bd0f36ca575864236fc5049cd25a7cbe5d4d730b9814f50f8755a81"
+          }
+        ]
+      }
+    }
+  },
+  "source": { "type": "emsdk", "repo": "emscripten-core/emsdk", "assetPattern": "" }
+}

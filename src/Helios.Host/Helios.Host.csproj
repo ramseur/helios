@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Memory (plan W15, step 5). The web SDK turns on the server garbage collector, which keeps a heap per core and a lot of memory back for speed; Helios serves a handful of
+         people from one small machine, where that is memory it does not need. The workstation collector with background collections gave the same requests a second and
+         latency in the load test (ten people in two apps: no difference above the run-to-run noise) at about 40% less private memory (about 140 MB against about 85 MB).
+         ConserveMemory trades a little more collecting for a smaller heap. A host with many players can switch back with DOTNET_gcServer=1 (see the README). -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Renders LEGAL.md on the Legal Notice page. -->
+    <PackageReference Include="Markdig" />
+    <!-- Gets and renews HTTPS certificates from Let's Encrypt (Admin > Security > Automatic). -->
+    <PackageReference Include="Certes" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Design-time only: lets `dotnet ef` use this project as the startup project. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Helios.Apps\Helios.Apps.csproj" />
+    <ProjectReference Include="..\Helios.Domain\Helios.Domain.csproj" />
+    <ProjectReference Include="..\Helios.Data\Helios.Data.csproj" />
+    <ProjectReference Include="..\Helios.Providers.Abstractions\Helios.Providers.Abstractions.csproj" />
+    <ProjectReference Include="..\Helios.Providers.Runtime\Helios.Providers.Runtime.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Legal Notice page shows the repository's LEGAL.md, so ship it beside the app. -->
+    <None Include="..\..\LEGAL.md" Link="LEGAL.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Provider manifests (data about each provider) ship beside the app, in a providers folder Helios reads at start-up. -->
+    <Content Include="..\..\providers\**\*" Link="providers\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- The Catalog: the apps Helios offers to download, each with the address, size and SHA-256 of every file. -->
+    <Content Include="..\..\catalog\catalog.json" Link="catalog\catalog.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- The Helios Check test app, built from samples/helios-check with Build from source, ships beside Helios (see samples/helios-check/README.md). -->
+    <Content Include="..\..\samples\helios-check\dist\**\*" Link="samples\helios-check\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\NOTICE" Link="NOTICE" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

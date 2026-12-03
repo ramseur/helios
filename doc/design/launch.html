@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Open an app - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+<style>
+/* The mock's tabs work without a script: radio buttons carry the choice, labels look like the tab buttons. */
+.mock-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.mock-tabs .dock-tabs label { padding: 6px 12px; color: var(--text-dim); font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; }
+.mock-tabs > .pane { display: none; }
+#m-app:checked ~ .dock-tabs label[for="m-app"], #m-status:checked ~ .dock-tabs label[for="m-status"], #m-help:checked ~ .dock-tabs label[for="m-help"] { color: var(--text); border-bottom-color: var(--ok); }
+#m-app:checked ~ #p-app, #m-status:checked ~ #p-status, #m-help:checked ~ #p-help { display: block; }
+</style>
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a aria-current="page" href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="launch" id="launch">
+  <div class="launch-bar">
+    <h1 class="launch-title">Warzone 2100</h1><span class="chip">Game</span>
+    <span class="spacer"></span>
+    <a class="btn small" href="launch.html" title="Hide the side menu so the app gets more room">Wide</a>
+    <a class="btn small primary" href="launch.html" title="Show only the app, full screen. Esc leaves full screen.">Fullscreen</a>
+    <a class="btn small" href="index.html" title="Go back to the Library. The app stays open.">Leave</a>
+    <form onsubmit="return false" method="post" action="#" style="display:inline"><button class="btn small danger" type="submit" title="Close the app and end this session">End</button></form>
+  </div>
+
+  <!-- 1. THE SCREEN comes first and gets the room -->
+  <div class="launch-stage">
+    <div style="position:absolute;inset:0;background:#0e1016;color:#9aa3b2;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px">
+      <div><b style="color:#dfe4ee;font-size:1.1rem">The app appears here</b><br><span class="hint">It runs in this box, on this computer, from its own address.</span></div>
+    </div>
+    <!-- Only when the app is set to start in full screen (Settings in the Library): browsers allow full screen only after a click, so this button is over the app until it is pressed. -->
+    <button type="button" class="btn primary press-full">Press to go full screen</button>
+  </div>
+
+  <!-- The slim line is for HOT STATS: what a person wants to see at a glance and then act on if they wish (frames, and the total browser storage the app keeps; memory is backlogged until its figure can be trusted, large-apps.md section 9 A11). Details below is for everything else.
+       2. INFORMATION comes second: one slim line under the screen, which is on the first screen. It is closed, as in the real page (the app wins);
+          open it to see Details, a scroll below the app. It opens by itself only when something is wrong. This page uses the browser's own <details>
+          and radio buttons, so it needs no script. -->
+  <details class="launch-dock" id="dock">
+    <summary class="dock-bar" style="list-style:none">
+      <span class="dot ok" aria-hidden="true"></span>
+      <span id="dock-text">Running &middot; 60 fps &middot; 3.2 GB of 180 GB app data stored</span>
+      <span class="spacer"></span>
+      <span class="dock-more">Details</span>
+    </summary>
+    <div class="dock-panel mock-tabs">
+      <input type="radio" name="mock-tab" id="m-app" checked>
+      <input type="radio" name="mock-tab" id="m-status">
+      <input type="radio" name="mock-tab" id="m-help">
+      <div class="dock-tabs" role="tablist" aria-label="Details">
+        <label for="m-app">App</label>
+        <label for="m-status">Status</label>
+        <label for="m-help">Help</label>
+      </div>
+
+      <div class="pane" id="p-app">
+        <h3 class="dock-h">Reported by the app</h3>
+        <table class="dock-table">
+          <tr><td>Frames per second</td><td>60.0</td></tr>
+          <tr><td>Frames drawn</td><td>151203</td></tr>
+          <tr><td>Memory heap</td><td>1.2 GB</td></tr>
+          <tr><td>Level</td><td>3 of 12</td></tr>
+          <tr><td>Keys held</td><td>ArrowRight</td></tr>
+          <tr><td>Last key</td><td>Space (Space)</td></tr>
+          <tr><td>Mouse locked (mouse look)</td><td>yes (Esc to let go)</td></tr>
+          <tr><td>Controllers</td><td>Xbox Wireless Controller: buttons none</td></tr>
+        </table>
+        <p class="hint">An app can send these (<code>doc/bundles.md</code>). If it sends nothing, this says so.</p>
+        <h3 class="dock-h">About this app</h3>
+        <table class="dock-table">
+          <tr><td>Runs with</td><td>WebAssembly</td></tr>
+          <tr><td>Name and version</td><td>Warzone 2100 web-2026-11-29</td></tr>
+          <tr><td>Made by</td><td>Warzone 2100 Project</td></tr>
+          <tr><td>License</td><td>GPL-2.0-or-later and 4 more &middot; <a href="launch.html">License terms</a> &middot; <a href="launch.html">Source</a> &middot; <a href="launch.html">Notices</a></td></tr>
+          <tr><td>Build fingerprint</td><td><code>937b68fa6eed</code> (what an admin approved)</td></tr>
+        </table>
+      </div>
+
+      <div class="pane" id="p-status">
+        <div class="fps-limit">
+          <h3 class="dock-h">Frame limit</h3>
+          <label class="fps-any"><input type="checkbox" checked> Match my screen</label>
+          <div class="fps-slider"><input type="range" min="30" max="120" step="1" value="60" disabled aria-label="Frame limit in frames per second"> <output>60</output> fps</div>
+          <p class="hint">The app draws as often as your screen refreshes (about 120 times a second). Turn off Match my screen to hold it to a limit from 30 to 120; it looks smoothest when the limit divides the rate of your screen (30 on a 60 Hz screen, 60 on a 120 Hz one). Apps that time their own drawing without the browser frame timer are not limited.</p>
+          <div class="fps-actions">
+            <button type="button" class="btn small" title="Apps you have not set a limit for will use this one">Use this for every app</button>
+            <button type="button" class="btn small">Use my default again</button>
+            <span class="hint">Saved for this app only.</span>
+          </div>
+        </div>
+        <table class="dock-table">
+          <tr><td>Running for</td><td>0:42:10</td></tr>
+          <tr><td>App page loaded after</td><td>1.4 s</td></tr>
+          <tr><td>App said it was running after</td><td>2.1 s</td></tr>
+          <tr><td>Frame rate of this page</td><td>60 per second</td></tr>
+          <tr><td>Total</td><td>3.2 GB of 180 GB. The 180 GB is what the browser allows right now; it changes as the disk fills or empties. It is Cache and App data added together, kept in your browser's own site data for this app's address, not in a folder you can open. <button type="button" class="btn">Erase everything</button></td></tr>
+          <tr><td>Cache</td><td>2.9 GB. The app's program and big files that Helios saved, so the next start downloads less. Nothing you made is in it, so it is safe to clear. <button type="button" class="btn">Clear 2.9 GB</button></td></tr>
+          <tr><td>App data</td><td>0.3 GB. Saved games, settings, and anything the app downloaded or made for itself. Only the app knows what is inside, and erasing it removes your progress. It cannot be undone. <button type="button" class="btn danger">Erase 0.3 GB</button></td></tr>
+          <tr><td>Keep it</td><td><span class="warn">No, the browser may clear it when the disk is short. </span><button type="button" class="btn">Ask the browser to keep it</button></td></tr>
+          <tr><td>Secure context</td><td><span class="ok">Yes</span> &middot; localhost counts even without HTTPS</td></tr>
+          <tr><td>Connection</td><td><span class="warn">http: (not encrypted)</span></td></tr>
+          <tr><td>Cross-origin isolated</td><td><span class="ok">Yes</span> &middot; needed for threads</td></tr>
+          <tr><td>Threads (shared memory)</td><td><span class="ok">Yes</span></td></tr>
+          <tr><td>SIMD</td><td><span class="ok">Yes</span></td></tr>
+          <tr><td>Large memory (Memory64)</td><td><span class="ok">Yes</span></td></tr>
+          <tr><td>WebGL 2</td><td><span class="ok">Yes</span></td></tr>
+          <tr><td>WebGPU</td><td><span class="ok">Yes</span></td></tr>
+          <tr><td>Controllers</td><td>1 connected</td></tr>
+        </table>
+        <p class="hint">Measured by this page in your browser, the same for every app.</p>
+        <p class="hint">Pressing <em>Clear</em> just clears the cache: it loses nothing you made, so it does not ask. Pressing <em>Erase everything</em> does not erase at once, because saved games and settings go too. The row asks first, in the row itself:</p>
+        <table class="dock-table">
+          <tr><td>Total</td><td><span class="warn">This erases everything this app has stored in this browser, its saved games and settings as well as what was kept for faster starts. It cannot be undone. </span><button type="button" class="btn danger">Yes, erase everything</button> <button type="button" class="btn">Cancel</button></td></tr>
+        </table>
+        <p class="hint">Afterwards the rows say what is left and which part it is. After <em>Erase everything</em>: <em>Erased. Nothing is stored now. Restarting the app so it starts fresh...</em>, and the app restarts, because it still holds the old data in memory. After <em>Clear</em>: <em>Cleared 2.9 GB. Total is now 0.3 GB: the rest is App data, which Clear does not touch.</em>, and the app does not restart. When most of the storage is the app's own (for example an app with Cache 13 MB and App data 1.7 GB), the button reads <em>Clear 13 MB</em> and the rows say the other 1.7 GB is App data, so a total that stays large is never a surprise. The buttons are not offered on the portal's own address, and when an admin has turned the app ports off the question adds that every app on the address shares this storage, so the others lose theirs too.</p>
+      </div>
+
+      <div class="pane" id="p-help">
+        <ul class="dock-help">
+          <li><strong>Blank or stuck?</strong> Press <em>Restart</em> below. If it happens again, <em>End</em> and open it again.</li>
+          <li><strong>Keys or mouse not working?</strong> Click the app once so it has the keyboard. If the mouse seems stuck inside it, press Esc.</li>
+          <li><strong>No sound?</strong> Browsers wait for a click before an app may play sound.</li>
+          <li><strong>Controller not seen?</strong> Press a button on it while the app is in front.</li>
+          <li><strong>Slow?</strong> Close other heavy tabs. Check the frame rate in the bar under the screen, and try Fullscreen.</li>
+          <li><strong>Features missing?</strong> Threads and some other features need a secure connection: use this host's address with HTTPS, or open it on the host PC at <code>localhost</code>.</li>
+          <li><strong>Browsers.</strong> Helios has been tried in Chrome and Edge. The feature check also runs in Firefox; Safari, phones and tablets are not tested yet.</li>
+        </ul>
+        <div class="dock-actions"><a class="btn small" href="launch.html">Restart the app</a> <a class="btn small" href="launch.html">Copy details for an admin</a></div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<h2 class="state" style="margin-top:32px">Before an app starts</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;max-width:1000px">
+  <section class="panel">
+    <h3 style="margin:0 0 8px">BrowserPod (test) downloads before it starts</h3>
+    <p style="margin:0">It downloads content from an outside address. <span class="hint">The app has not said how big it is.</span> It is kept in this browser, counts in the app's storage, and Erase removes it.</p>
+    <div style="display:flex;gap:10px;margin-top:14px"><a class="btn primary" href="launch.html">Download and start</a><a class="btn" href="index.html">Cancel</a></div>
+  </section>
+  <section class="panel">
+    <h3 style="margin:0 0 8px">N64Wasm can't start</h3>
+    <p style="margin:0">You switched off <b>outside scripts and styles</b> in this app's Settings, and it needs them.</p>
+    <div style="display:flex;gap:10px;margin-top:14px"><a class="btn primary" href="launch.html">Turn it on and start</a><a class="btn" href="index.html#settings-tabstationtoo">Open Settings</a><a class="btn" href="index.html">Leave</a></div>
+  </section>
+</div>
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-29).</b> These two panels take the place of the app's screen. <b>The download panel</b> appears when the admin set "Download when it starts" to <i>Ask the person</i>: it says where from and, when the app declares it, how big (a metered connection matters), and the person can stop. <b>The blocked panel</b> appears when the person switched off an option the app needs; the first button turns it back on. When the <i>admin</i> set an option to Off, the app is not offered and has no panel.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+@page
+@model LaunchModel
+@{
+    var app = Model.App!;
+    ViewData["Title"] = app.Item.Name;
+    ViewData["Nav"] = "library";
+    static bool IsHttps(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps;
+}
+@section Scripts {
+  @if (Model.Error is null) { <script src="@ViewContext.HttpContext.AssetUrl("js/features.js")"></script>
+    <script src="@ViewContext.HttpContext.AssetUrl("js/prefs.js")"></script>
+    <script src="@ViewContext.HttpContext.AssetUrl("js/launch.js")"></script> }
+}
+
+@if (Model.Error is { } error)
+{
+  <div class="topbar"><h1>@app.Item.Name</h1><span class="chip">@app.Item.Category</span><span class="spacer"></span>
+    <a class="btn" asp-page="/Index">Leave</a>
+    <form method="post" asp-page="/Index" asp-page-handler="End" asp-route-sessionId="@Model.Session" class="u-display-inline"><button class="btn danger" type="submit">End</button></form>
+  </div>
+  <div class="u-max-width-760px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div>
+  @if (Model.CanTryAnyway)
+  {
+    <p class="u-margin-top-14px"><a class="btn" asp-page="/Launch" asp-route-anyway="true">Open it anyway</a></p>
+  }
+}
+else
+{
+  <div class="launch" id="launch" data-app-origin="@Model.AppOrigin" data-app-shared="@(Model.SharedAddress ? "true" : "false")" data-app-fallback="@Model.FallbackOrigin" data-started="@Model.StartedAt" data-insecure="@(Model.Insecure ? "true" : "false")" data-anyway="@(Model.Anyway ? "true" : "false")" data-app-id="@app.Item.Id" data-app-name="@app.Item.Name" data-builds="@Model.BuildsJson">
+    <div class="launch-bar">
+      <h1 class="launch-title">@app.Item.Name</h1><span class="chip">@app.Item.Category</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn small" id="btn-wide" aria-pressed="false" title="Hide the side menu so the app gets more room">Wide</button>
+      <button type="button" class="btn small primary" id="btn-fullscreen" hidden title="Show only the app, full screen. Esc leaves full screen.">Fullscreen</button>
+      <a class="btn small" asp-page="/Index" title="Go back to the Library. The app stays open.">Leave</a>
+      <form method="post" asp-page="/Index" asp-page-handler="End" asp-route-sessionId="@Model.Session" class="u-display-inline"><button class="btn small danger" type="submit" title="Close the app and end this session">End</button></form>
+    </div>
+
+    <div class="launch-stage" id="stage">
+      <iframe id="app-frame" title="@app.Item.Name" data-src="@Model.FrameUrl" data-src-fallback="@Model.FallbackFrameUrl"
+              sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+              allow="cross-origin-isolated; fullscreen; gamepad"
+              referrerpolicy="no-referrer"></iframe>
+      <button type="button" class="btn primary press-full" id="press-full" hidden>Press to go full screen</button>
+      <div class="launch-overlay" id="overlay" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="overlay-text">Starting @app.Item.Name...</p>
+        <button type="button" class="btn small" id="btn-open-anyway" hidden>Open it anyway</button>
+        <div class="overlay-actions" id="overlay-actions" hidden>
+          <button type="button" class="btn small primary" id="btn-restart">Restart</button>
+          <button type="button" class="btn small" id="btn-overlay-details">Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="launch-dock" id="dock">
+      <button type="button" class="dock-bar" id="dock-toggle" aria-expanded="false" aria-controls="dock-panel">
+        <span class="dot warn" id="dock-dot" aria-hidden="true"></span>
+        <span id="dock-text" aria-live="polite">Starting...</span>
+        <span class="spacer"></span>
+        <span class="dock-more" id="dock-more">Details</span>
+      </button>
+
+      <div class="dock-panel" id="dock-panel" hidden>
+        <p class="issue" id="issue" role="alert" hidden></p>
+        <div class="dock-tabs" role="tablist" aria-label="Details">
+          <button type="button" role="tab" id="tab-btn-app" aria-controls="tab-app" aria-selected="true">App</button>
+          <button type="button" role="tab" id="tab-btn-status" aria-controls="tab-status" aria-selected="false" tabindex="-1">Status</button>
+          <button type="button" role="tab" id="tab-btn-help" aria-controls="tab-help" aria-selected="false" tabindex="-1">Help</button>
+        </div>
+
+        <div role="tabpanel" id="tab-app" aria-labelledby="tab-btn-app">
+          <h3 class="dock-h">Reported by the app</h3>
+          <table class="dock-table" id="live-rows"></table>
+          <p class="hint" id="live-none">This app doesn't report live details. (Apps can: see <code>doc/bundles.md</code>.)</p>
+          <h3 class="dock-h">About this app</h3>
+          <table class="dock-table">
+            <tr><td>Runs with</td><td>@app.RunsWithName</td></tr>
+            @if (Model.Info is { } info)
+            {
+              <tr><td>Name and version</td><td>@info.Name @info.Version</td></tr>
+              @if (!string.IsNullOrEmpty(info.Publisher)) { <tr><td>Made by</td><td>@info.Publisher</td></tr> }
+              <tr><td>License</td><td>@info.License
+                @if (IsHttps(info.TermsUrl)) { <text> · <a href="@info.TermsUrl" target="_blank" rel="noopener noreferrer">License terms</a></text> }
+                @if (IsHttps(info.SourceUrl)) { <text> · <a href="@info.SourceUrl" target="_blank" rel="noopener noreferrer">Source</a></text> }
+                @if (Model.NoticesUrl is { } notices) { <text> · <a href="@notices" target="_blank" rel="noopener noreferrer">Notices</a></text> }
+              </td></tr>
+            }
+            @if (Model.BuildFingerprint is { Length: >= 12 } fingerprint) { <tr><td>Build fingerprint</td><td><code>@fingerprint[..12]</code> (what an admin approved)</td></tr> }
+          </table>
+        </div>
+
+        <div role="tabpanel" id="tab-status" aria-labelledby="tab-btn-status" hidden>
+          <div class="fps-limit" id="fps-limit">
+            <h3 class="dock-h">Frame limit</h3>
+            <label class="fps-any"><input type="checkbox" id="fps-any" checked> Match my screen</label>
+            <div class="fps-slider"><input type="range" id="fps-range" min="30" max="120" step="1" value="60" disabled aria-label="Frame limit in frames per second" aria-describedby="fps-note"> <output id="fps-out" for="fps-range">60</output> fps</div>
+            <p class="hint" id="fps-note"></p>
+            <div class="fps-actions">
+              <button type="button" class="btn small" id="fps-default" hidden title="Apps you have not set a limit for will use this one">Use this for every app</button>
+              <button type="button" class="btn small" id="fps-reset" hidden>Use my default again</button>
+              <span class="hint" id="fps-scope"></span>
+            </div>
+          </div>
+          <table class="dock-table" id="status-rows"></table>
+          <p class="hint">Measured by this page in your browser. Threads, SIMD and large memory depend on the browser; <code>localhost</code> counts as a secure context even without HTTPS.</p>
+        </div>
+
+        <div role="tabpanel" id="tab-help" aria-labelledby="tab-btn-help" hidden>
+          <ul class="dock-help">
+            <li><strong>Blank or stuck?</strong> Press <em>Restart</em> below. If it happens again, <em>End</em> and open it again.</li>
+            <li><strong>Keys or mouse not working?</strong> Click the app once so it has the keyboard. If the mouse seems stuck inside it, press Esc.</li>
+            <li><strong>No sound?</strong> Browsers wait for a click before an app may play sound.</li>
+            <li><strong>Controller not seen?</strong> Press a button on it while the app is in front.</li>
+            <li><strong>Slow?</strong> Close other heavy tabs. Check the frame rate in the bar under the screen, and try Fullscreen.</li>
+            <li><strong>Features missing?</strong> Threads and some other features need a secure connection: use this host's address with HTTPS, or open it on the host PC at <code>localhost</code>.</li>
+            <li><strong>Browsers.</strong> Helios has been tried in Chrome and Edge. The feature check also runs in Firefox; Safari, phones and tablets are not tested yet.</li>
+          </ul>
+          <div class="dock-actions">
+            <button type="button" class="btn small" id="btn-restart-2">Restart the app</button>
+            <button type="button" class="btn small" id="btn-copy">Copy details for an admin</button>
+            <span class="hint" id="copy-note" role="status"></span>
+          </div>
+          <textarea id="copy-box" class="copy-box" readonly hidden aria-label="Details to copy"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+}

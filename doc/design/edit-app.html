@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Edit an app - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a aria-current="page" href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Edit Warzone 2100</h1><span class="spacer"></span><a class="btn" href="manage-apps.html">Cancel</a></div>
+<nav class="subtabs" aria-label="Manage Library sections">
+  <a aria-current="page" href="manage-apps.html">Apps<span class="count">3</span></a>
+  <a href="catalog.html">Catalog<span class="count">4</span></a>
+  <a href="build-app.html">Build</a>
+  <a href="manage-providers.html">Providers<span class="count">3</span></a>
+  <a href="manage-categories.html">Categories<span class="count">3</span></a>
+</nav>
+
+<div class="build-grid">
+<form class="build-col" action="manage-apps.html" method="get">
+  <div class="setup-grid">
+
+    <div class="span2 test-result ok" role="status" style="margin:0"><span class="dot ok"></span><div>
+      <b>Approved.</b> Its build (fingerprint <code>937b68fa6eed</code>) was approved on Nov 29. The right to host it was stated on Nov 29. Its data folder, if it has one, is part of that approval.</div></div>
+
+    <div><label for="name">Name</label><input id="name" name="Name" value="Warzone 2100" maxlength="160" required></div>
+    <div><label for="cat">Category</label><select id="cat" name="Category"><option value="App">App</option><option value="Game" selected="selected">Game</option><option value="Emulator">Emulator</option></select></div>
+
+    <div class="span2"><label for="files">App folder</label>
+      <div class="pick"><input id="files" name="FilesPath" value="D:\Helios apps\Warzone 2100" readonly placeholder="No folder chosen"><a class="btn" href="choose-folder.html">Choose folder</a></div>
+      <p class="hint">The app's own files, on this host. The app runs from this folder; Helios serves its files to each person's browser read-only, and never copies them.</p></div>
+    <div class="span2"><label for="data">Data folder <small class="hint">(optional)</small></label>
+      <div class="pick"><input id="data" name="DataPath" value="" readonly placeholder="None: the app carries its own data"><a class="btn" href="choose-folder.html">Choose folder</a></div>
+      <p class="hint">For an app whose data is kept apart from the app, such as an engine that reads files you already own. Served read-only next to the app's own files, checked once, never copied or changed.</p></div>
+
+    <div class="span2"><h2 class="fs-title">Engine</h2>
+      <p class="hint">What runs the app: its own WebAssembly build in the app folder, or a provider you pick.</p>
+      <label class="consent" style="margin-top:10px"><input type="checkbox" name="UseAppFolder" value="true" checked><span>Use app folder (it contains the app's own build: a <code>build.json</code> with its files)</span></label></div>
+    <div><label for="prov">Or pick a provider</label><select id="prov" name="Provider" disabled><option selected>WebAssembly</option></select>
+      <p class="hint">Ignored while Use app folder is ticked.</p></div>
+
+    <div class="span2"><h2 class="fs-title">About the build</h2>
+      <p class="hint">Read from <code>build.json</code> in the app folder. Helios wrote it when this folder was set up, so it can be changed here. <b>Saving a change here writes build.json again, and the app stays off until you approve the new fingerprint.</b></p></div>
+
+    <div><label for="ver">Version</label><input id="ver" name="Version" value="web-2026-11-29" maxlength="40" required></div>
+    <div><label for="pub">Made by</label><input id="pub" name="Publisher" value="Warzone 2100 Project" maxlength="160"></div>
+
+    <div class="span2"><label for="lic">License</label><input id="lic" name="License" value="GPL-2.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0 AND OFL-1.1 AND BSL-1.0" maxlength="200" required></div>
+    <div><label for="terms">Link to the license terms</label><input id="terms" name="TermsUrl" value="https://github.com/Warzone2100/warzone2100/blob/master/COPYING" placeholder="https://"></div>
+    <div><label for="src">Link to the source</label><input id="src" name="SourceUrl" value="https://github.com/Warzone2100/warzone2100" placeholder="https://"></div>
+
+    <div><label for="entry">Page to open</label><select id="entry" name="Entry"><option selected>app/index.html</option></select>
+      <p class="hint">The page each person's browser starts the app from. Chosen from the pages in the folder.</p></div>
+    <div><label for="wasm">WebAssembly file</label><select id="wasm" name="Build"><option selected>app/warzone2100.wasm (32-bit)</option></select>
+      <p class="hint">If the folder has both a 32-bit and a 64-bit build, both are used.</p></div>
+
+    <div class="span2"><label for="notes">Notices file</label><select id="notes" name="Notices"><option selected>app/NOTICES.txt</option><option>None (only for software with no public license)</option></select></div>
+
+    <div><label for="net">Network hosts</label><input id="net" name="Network" value="" placeholder="none">
+      <p class="hint">Outside addresses the app may contact. Usually none.</p></div>
+    <div><label for="args">Start-up arguments</label><input id="args" name="Arguments" value="" placeholder="none">
+      <p class="hint">Only for an engine started with options.</p></div>
+
+    <div class="span2"><h2 class="fs-title">Outside access</h2>
+      <p class="hint"><b>Built 2026-11-30 (admin side).</b> Every row works except <b>Ask the person</b> (it comes with each person's own Settings), <b>Downloads</b> and the <b>Device features</b> rows, which are drawn but switched off with a Coming soon label.</p>
+      <p class="hint">The same table as on the Add page. Warzone 2100 asks for no outside access, so every option is Off. Changing one stops the app until the new fingerprint is approved.</p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Option</th><th>What it allows</th><th>For this app</th></tr></thead>
+        <tbody>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Content from outside addresses</td></tr>
+        <tr>
+          <td><b>Outside scripts</b></td>
+          <td>Load scripts from outside addresses.</td>
+          <td style="width:230px"><select name="scripts" aria-label="scripts"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside styles</b></td>
+          <td>Load style sheets from outside addresses.</td>
+          <td style="width:230px"><select name="styles" aria-label="styles"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside fonts</b></td>
+          <td>Load fonts from outside addresses.</td>
+          <td style="width:230px"><select name="fonts" aria-label="fonts"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside images</b></td>
+          <td>Load pictures from outside addresses.</td>
+          <td style="width:230px"><select name="images" aria-label="images"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside audio and video</b></td>
+          <td>Load sound and video from outside addresses.</td>
+          <td style="width:230px"><select name="media" aria-label="media"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside workers</b></td>
+          <td>Run background workers loaded from outside addresses.</td>
+          <td style="width:230px"><select name="workers" aria-label="workers"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside frames</b></td>
+          <td>Show pages from outside addresses inside the app.</td>
+          <td style="width:230px"><select name="frames" aria-label="frames"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside files without a resource policy</b></td>
+          <td>Use outside files that do not say they may be used by other sites (the browser's credentialless mode).</td>
+          <td style="width:230px"><select name="corp" aria-label="corp"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Connections and downloads</td></tr>
+        <tr>
+          <td><b>Connections</b></td>
+          <td>Connect to outside addresses while it runs, over https.</td>
+          <td style="width:230px"><select name="connect" aria-label="connect"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>WebSockets</b></td>
+          <td>Open WebSocket connections (wss) to outside addresses.</td>
+          <td style="width:230px"><select name="websocket" aria-label="websocket"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Downloads</b></td>
+          <td>Download large content while it runs. The person is told before a large download begins and can stop it; it is kept in their browser, counted in the app's storage, and cleared by Erase.</td>
+          <td style="width:230px"><select name="download" aria-label="download"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Sending forms</b></td>
+          <td>Submit forms to outside addresses.</td>
+          <td style="width:230px"><select name="forms" aria-label="forms"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Running code</td></tr>
+        <tr>
+          <td><b>Run text as code</b></td>
+          <td><span class="bad-text">Stronger than the others.</span> Let the app build code from text (<b>eval</b>). Anything it fetches could then run as part of it. Only an admin can turn it on.</td>
+          <td style="width:230px"><select name="eval" aria-label="eval"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Build with no WebAssembly file</b></td>
+          <td>Accept a build that has no WebAssembly file of its own because it loads its engine from outside.</td>
+          <td style="width:230px"><select name="nowasm" aria-label="nowasm"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Device features</td></tr>
+        <tr>
+          <td><b>Camera and microphone</b></td>
+          <td>Ask the person for their camera or microphone.</td>
+          <td style="width:230px"><select name="camera" aria-label="camera"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Location</b></td>
+          <td>Ask the person for their location.</td>
+          <td style="width:230px"><select name="location" aria-label="location"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        <tr>
+          <td><b>USB and other devices</b></td>
+          <td>Connect to USB and similar devices.</td>
+          <td style="width:230px"><select name="usb" aria-label="usb"><option value="off" selected="selected">Off</option><option value="ask">Ask the person</option><option value="on">On for this app</option></select></td>
+        </tr>
+        </tbody>
+      </table></div></div>
+
+    <label class="consent span2" style="margin-top:6px">
+      <input type="checkbox" name="Operator" value="true" checked required>
+      <span>I have the right to host this app and to serve it to the people who use this Helios. <span class="hint">Each person is asked to state that they own or license an app before first opening it; Helios records these statements, it can't check them, and they are not proof.</span></span>
+    </label>
+    <div class="span2"><button class="btn primary" type="submit">Save changes</button></div>
+  </div>
+</form>
+</div>
+
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-29): Edit an app.</b> The page uses the full width, like the Build tab's pages. <b>About the build</b> shows what is in the app's <code>build.json</code> (version, who made it, license and its links, the page to open, the WebAssembly file, notices, network hosts, start-up arguments). <b>It is editable only when Helios wrote that file</b> (the app was set up from a folder); an app from the Catalog, a build made here, or one that came with its own <code>build.json</code> from its makers shows the same fields read-only, with a line saying where the file came from and that a change means a new build. Changing a field and saving writes <code>build.json</code> again (hashing the files, with the same progress bar), then the review shows the new fingerprint for approval, as for any new build. The words <i>Engine</i>, <i>Data folder</i> and the folder pickers are unchanged. The values drawn are the real ones for the Warzone 2100 web build; the folder path is an example. When the app folder cannot be found the page opens with a red notice at the top, "App folder not found", as before.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

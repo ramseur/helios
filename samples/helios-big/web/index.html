@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helios Big</title>
+<style>
+  body { margin: 0; padding: 16px; font: 15px/1.45 system-ui, sans-serif; background: #101418; color: #e6edf3; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  p { margin: 4px 0 12px; color: #9fb0c0; max-width: 70ch; }
+  button { font: inherit; padding: 8px 14px; margin: 0 8px 8px 0; border-radius: 6px; border: 1px solid #3b4a5a; background: #1c2630; color: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  canvas { display: block; width: 100%; max-width: 640px; height: 56px; background: #0b0f13; border-radius: 6px; margin: 4px 0 12px; }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; }
+  td { padding: 3px 10px 3px 0; border-bottom: 1px solid #222d38; vertical-align: top; }
+  td:first-child { color: #9fb0c0; width: 42%; }
+  .bad { color: #ff8a80; } .good { color: #8ee0a0; }
+</style>
+</head>
+<body>
+<h1>Helios Big</h1>
+<p>Times the same small program built as wasm32 and as wasm64 (Memory64), and reads a large data file in chunks from Helios, checking every byte. The bar below keeps moving so dropped frames show.</p>
+<button id="cold">Run again, forgetting kept files first</button><button id="warm">Run again, using files kept in this browser</button>
+<canvas id="bar" width="640" height="56"></canvas>
+<table id="out"></table>
+
+<script type="module">
+import { HeliosCache } from './helios-cache.js';
+
+const DATA = 'data/world.bin';
+const SEQUENTIAL_MB = 512, READ_MB = 32, RANDOM_READS = 100, RANDOM_BYTES = 65536;
+const $ = id => document.getElementById(id);
+const rows = [];
+let lastPost = 0, running = false;
+
+// ---- frames: every animation frame while a phase is open is timed, so a phase that blocks the page shows as a long frame
+const gaps = {};
+let phase = null, last = 0;
+const bar = $('bar').getContext('2d');
+requestAnimationFrame(function tick(t) {
+  if (last && phase) (gaps[phase] ??= []).push(t - last);
+  last = t;
+  bar.fillStyle = '#0b0f13'; bar.fillRect(0, 0, 640, 56);
+  bar.fillStyle = '#3fb950'; bar.fillRect((t / 4) % 600, 18, 40, 20);
+  requestAnimationFrame(tick);
+});
+const frames = name => {
+  const a = gaps[name] || [];
+  if (!a.length) return 'no frames drawn';
+  const mean = a.reduce((x, y) => x + y, 0) / a.length;
+  return `${(1000 / mean).toFixed(0)} fps, worst frame ${Math.max(...a).toFixed(0)} ms`;
+};
+
+// ---- the table, and the same numbers sent to Helios's App tab
+function show(label, value, tone) {
+  const i = rows.findIndex(r => r[0] === label);
+  if (i >= 0) rows[i] = [label, value, tone]; else rows.push([label, value, tone]);
+  const out = $('out');
+  out.textContent = '';
+  for (const [l, v, t] of rows) {
+    const tr = out.insertRow();
+    tr.insertCell().textContent = l;
+    const c = tr.insertCell(); c.textContent = v; if (t) c.className = t;
+  }
+  post(false);
+}
+function post(final) {
+  const now = performance.now();
+  if (!final && now - lastPost < 300) return;
+  lastPost = now;
+  parent.postMessage({ helios: 1, type: 'stats', summary: rows.length ? `${rows.length} results` : 'ready',
+    values: rows.slice(0, 24).map(([l, v]) => ({ label: l.slice(0, 40), value: String(v).slice(0, 80) })) }, '*');
+}
+const ms = t => `${t.toFixed(t < 100 ? 1 : 0)} ms`;
+const pause = () => new Promise(r => setTimeout(r, 30));
+
+// ---- the two builds
+const hasMemory64 = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 5, 3, 1, 4, 0]));
+async function load(name, factoryName) {
+  const t0 = performance.now();
+  await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = name + '.js'; s.onload = ok; s.onerror = () => fail(new Error(name + '.js did not load')); document.head.appendChild(s); });
+  const t1 = performance.now();
+  const m = await window[factoryName]({ locateFile: f => f });
+  const size = Number((await fetch(name + '.wasm', { method: 'HEAD' })).headers.get('Content-Length') || 0);
+  return { m, scriptMs: t1 - t0, startMs: performance.now() - t1, size };
+}
+const best = async (n, fn) => { let b = Infinity; for (let i = 0; i < n; i++) { const t = performance.now(); fn(); b = Math.min(b, performance.now() - t); await pause(); } return b; };
+
+async function measureBuild(tag, build, cache) {
+  const m = build.m;
+  show(`${tag} loaded`, `${ms(build.scriptMs + build.startMs)} (${(build.size / 1024).toFixed(0)} KB, ${m._pointer_bits()}-bit pointers)`);
+  phase = tag + ' compute'; await pause();
+  const compute = await best(3, () => m._bench_compute(400_000_000));
+  show(`${tag} 400M-step loop`, ms(compute));
+  const walk = await best(2, () => m._bench_memory(256, 1));
+  show(`${tag} 256 MB scattered walk`, ms(walk));
+  phase = null;
+
+  // verify 256 MB of real file bytes with this build (the first 4 MB of the file, checked 64 times)
+  const bytes = await cache.read(DATA, 0, 4 * 1024 * 1024);
+  const at = Number(m._io_buffer(bytes.length));
+  m.HEAPU8.set(bytes, at);
+  const verify = await best(2, () => { for (let i = 0; i < 64; i++) if (m._verify_io(0, bytes.length) !== 0) throw new Error('data does not match'); });
+  show(`${tag} check 256 MB of data`, ms(verify));
+
+  // memory: ask for more than a 32-bit program can ever have
+  const ask = tag === 'wasm64' ? 4608 : 4096;
+  const t = performance.now();
+  const got = m._reserve_mb(ask, 0);
+  const took = performance.now() - t;
+  const heap = m._heap_mb();
+  show(`${tag} memory asked / got`, `${ask} / ${got} MB in ${ms(took)}, heap ${heap.toFixed(0)} MB`, got >= ask ? 'good' : 'bad');
+  m._release_all();
+  return { compute, walk, verify };
+}
+
+// ---- reading the data file in chunks through Helios's range requests, kept in the browser by helios-cache.js
+async function readPhase(cache, m, label, offsetsAndLengths) {
+  let wrong = 0, bytes = 0, verifyMs = 0;
+  const io = 4 * 1024 * 1024;
+  const t0 = performance.now();
+  for (const [offset, length] of offsetsAndLengths) {
+    const data = await cache.read(DATA, offset, length);
+    bytes += length;
+    const v0 = performance.now();
+    const at = Number(m._io_buffer(io));
+    for (let p = 0; p < length; p += io) {
+      const part = data.subarray(p, Math.min(p + io, length));
+      m.HEAPU8.set(part, at);
+      wrong += m._verify_io(offset + p, part.length);
+    }
+    verifyMs += performance.now() - v0;
+  }
+  const total = performance.now() - t0, fetching = total - verifyMs;
+  return { bytes, total, fetching, wrong, rate: bytes / 1048576 / (fetching / 1000) };
+}
+
+async function run(forget) {
+  if (running) return;
+  running = true; $('cold').disabled = $('warm').disabled = true;
+  rows.length = 0; for (const k of Object.keys(gaps)) delete gaps[k];
+  try {
+    show('Run', forget ? 'cold (kept files forgotten first)' : 'warm (files kept from before are used)');
+    show('Addressing', hasMemory64 ? 'wasm64 and wasm32 can both run here' : 'this browser has no Memory64: wasm32 only', hasMemory64 ? 'good' : 'bad');
+    const cache = new HeliosCache();
+    const size = await cache.size(DATA);
+    show('Data file', `${(size / 1073741824).toFixed(2)} GB, read in ${READ_MB} MB reads over 4 MB blocks`);
+    if (forget) await cache.forget(DATA);
+
+    const results = {};
+    let first = null;
+    if (hasMemory64) { const b = await load('big64', 'HeliosBig64'); first = b.m; results.wasm64 = await measureBuild('wasm64', b, cache); }
+    const b32 = await load('big32', 'HeliosBig32');
+    first ??= b32.m;
+    results.wasm32 = await measureBuild('wasm32', b32, cache);
+    if (results.wasm64) show('wasm64 vs wasm32', `loop ${(results.wasm32.compute / results.wasm64.compute).toFixed(2)}x, walk ${(results.wasm32.walk / results.wasm64.walk).toFixed(2)}x, check ${(results.wasm32.verify / results.wasm64.verify).toFixed(2)}x (above 1 = wasm64 faster)`);
+
+    // sequential: the first SEQUENTIAL_MB of the file in READ_MB reads
+    const step = READ_MB * 1048576, seq = [];
+    for (let o = 0; o < Math.min(size, SEQUENTIAL_MB * 1048576); o += step) seq.push([o, Math.min(step, size - o)]);
+    phase = 'sequential'; await pause();
+    const a = await readPhase(cache, first, 'sequential', seq);
+    phase = null;
+    show('Sequential read', `${(a.bytes / 1048576).toFixed(0)} MB at ${a.rate.toFixed(0)} MB/s (${ms(a.fetching)} reading, ${ms(a.total - a.fetching)} checking), wrong bytes: ${a.wrong}`, a.wrong ? 'bad' : 'good');
+    show('Frames during sequential read', frames('sequential'));
+
+    // random: small reads scattered over the whole file, each one needing a block it has not seen
+    let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    const lat = []; let wrong = 0;
+    phase = 'random'; await pause();
+    for (let i = 0; i < RANDOM_READS; i++) {
+      const offset = Math.floor(rnd() * (size - RANDOM_BYTES) / 4096) * 4096;
+      const t = performance.now();
+      const data = await cache.read(DATA, offset, RANDOM_BYTES);
+      lat.push(performance.now() - t);
+      first.HEAPU8.set(data, Number(first._io_buffer(4 * 1048576)));
+      wrong += first._verify_io(offset, data.length);
+    }
+    phase = null;
+    lat.sort((x, y) => x - y);
+    show('Random 64 KB reads', `${RANDOM_READS} reads: median ${ms(lat[RANDOM_READS >> 1])}, 95th ${ms(lat[Math.floor(RANDOM_READS * .95)])}, slowest ${ms(lat.at(-1))}, wrong bytes: ${wrong}`, wrong ? 'bad' : 'good');
+    show('Frames during random reads', frames('random'));
+
+    // the same sequential read again, now from the browser's kept copy
+    phase = 'again'; await pause();
+    const w = await readPhase(new HeliosCache(), first, 'again', seq);
+    phase = null;
+    show('Same read, from the kept copy', `${(w.bytes / 1048576).toFixed(0)} MB at ${w.rate.toFixed(0)} MB/s, wrong bytes: ${w.wrong}`, w.wrong ? 'bad' : 'good');
+    show('Frames during compute', `wasm64: ${frames('wasm64 compute')}; wasm32: ${frames('wasm32 compute')}`);
+    const est = navigator.storage?.estimate ? await navigator.storage.estimate() : null;
+    show('Browser storage now', est ? `${(est.usage / 1048576).toFixed(0)} MB used of ${(est.quota / 1073741824).toFixed(0)} GB` : 'not available');
+    show('Finished', 'yes', 'good');
+  } catch (e) {
+    show('Stopped', String(e && e.message || e), 'bad');
+  } finally {
+    running = false; $('cold').disabled = $('warm').disabled = false;
+    post(true); setTimeout(() => post(true), 500); setTimeout(() => post(true), 1500); // Helios keeps at most four updates a second, so the last ones are sent again
+  }
+}
+$('cold').onclick = () => run(true);
+$('warm').onclick = () => run(false);
+parent.postMessage({ helios: 1, type: 'ready' }, '*');
+post(true);
+run(false); // starts by itself: the first launch finds nothing kept (cold), a later launch finds the files kept by the earlier one (warm)
+</script>
+</body>
+</html>

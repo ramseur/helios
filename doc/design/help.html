@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Help - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a aria-current="page" href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Help</h1></div>
+<p class="section-note wide">Helios runs apps and games in your own browser, on your own computer. This page explains everything Helios does today, in the order you will meet it. It is the same for everyone; the part for the people who look after Helios is only shown to admins.</p>
+
+<p class="annot"><b>Design (2026-11-26, laid out again 2026-11-26), built at <code>/Help</code>.</b> One page for every signed-in person, linked as <b>Help</b> in the side menu under Library (the menu change is drawn on every page of this design). <b>Layout:</b> the contents list stays beside the page while it scrolls; every section is one box on its own row, and a box is set as a label column and a text column, so the text fills the width without lines too long to read. Tables and the privacy and not-there-yet lists sit in the same boxes. On a narrow window the contents list moves above the boxes and the label sits over its text. Plain words, no script. It describes only what is built; things that are planned are listed once, at the end, under <i>Not there yet</i>. The design shows the admin view: the <i>If you look after Helios</i> box is shown only to admins, so a member sees the page without it. The device check is a separate page because it must work on a device that is not signed in and needs its own isolation headers; this page links to it. When a feature is added or changed, the matching section here and on the real page change in the same commit.</p>
+
+<div class="help-page">
+
+<nav class="help-nav" aria-label="On this page">
+  <p class="help-nav-title">On this page</p>
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#library">The Library, and your statement</a></li>
+    <li><a href="#playing">Playing an app</a></li>
+    <li><a href="#now">Open and recent apps</a></li>
+    <li><a href="#bar">The bar under the app, and Details</a></li>
+    <li><a href="#frames">Frame rate and the frame limit</a></li>
+    <li><a href="#memory">Memory and saved games</a></li>
+    <li><a href="#device">Is my device ready?</a></li>
+    <li><a href="#browsers">Browsers and devices</a></li>
+    <li><a href="#fixes">When something goes wrong</a></li>
+    <li><a href="#privacy">Your privacy</a></li>
+    <li><a href="#admins">If you look after Helios</a></li>
+    <li><a href="#later">Not there yet</a></li>
+  </ol>
+</nav>
+
+<div class="help-main">
+
+<section class="panel help-card" id="start" aria-labelledby="h-start">
+  <h2 id="h-start">Getting started</h2>
+  <p class="help-lead">Helios is a website you sign in to. Nothing is shown to anyone who is not signed in. The apps do not run on the Helios computer and are not streamed as video: your browser downloads them and runs them itself, so how well an app runs depends on your own computer and browser.</p>
+  <dl class="help-rows">
+    <dt>First sign-in</dt>
+    <dd>Use the user name and starter password the person who runs Helios gave you. Helios asks you to read and accept the <a href="legal.html">Legal notice</a>, then to choose your own password (at least 12 characters).</dd>
+    <dt>Your account</dt>
+    <dd>Open your name at the bottom of the side menu. <a href="my-settings.html">My settings</a> shows your account, the Legal notice version you accepted, your statements (see below), <b>Change password</b> and <b>Sign out everywhere</b> (ends your session on every device at once, including this one). <a href="change-password.html">Change password</a> signs you out of your other devices. <b>Sign out</b> ends this session only.</dd>
+    <dt>Forgot your password?</dt>
+    <dd>There is no reset by email. Ask the person who runs Helios; they give you a new starter password and you choose a new one at your next sign-in.</dd>
+    <dt>The one rule</dt>
+    <dd>Only run what you own or license. The Legal notice says why. Helios cannot check it, so it asks you, and you are responsible for your answer.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="library" aria-labelledby="h-library">
+  <h2 id="h-library">The Library, and your statement</h2>
+  <p class="help-lead">The <a href="index.html">Library</a> is every app you can open, as cards. Use <b>Search library</b> to find one by name, and <b>All</b>, <b>App</b>, <b>Game</b> (and any other category your Helios has) to narrow the list.</p>
+  <dl class="help-rows">
+    <dt>On a card</dt>
+    <dd><span class="chip"><span class="dot ok"></span>Approved</span> means you can open it. <span class="chip"><span class="dot warn"></span>Needs your statement</span> means Helios has not yet asked you about it.</dd>
+    <dt>First time you open an app</dt>
+    <dd>Helios shows a short page: tick that you own or license the app and press <b>Confirm and open</b>. You are asked once for each app. Helios records your statement (who, which app, when) and an admin can see it, and revoke it. It never shows it as proof, because it cannot prove anything.</dd>
+    <dt>Take it back</dt>
+    <dd>In <a href="my-settings.html">My settings</a>, under <b>My statements</b>, <b>Withdraw</b> removes a statement; Helios then asks again before you next open that app.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="playing" aria-labelledby="h-playing">
+  <h2 id="h-playing">Playing an app</h2>
+  <p class="help-lead">Click a card to open the app. The app fills the window under a thin top bar: its name, <b>Wide</b> (hides the side menu for more room), <b>Fullscreen</b> (the app alone; press Esc to leave), <b>Leave</b> and <b>End</b>. An app never starts fullscreen by itself.</p>
+  <dl class="help-rows">
+    <dt>Starting</dt>
+    <dd>You see <i>Starting...</i> while it loads. A big app can take a while to download the first time. If it has not started after 15 seconds, Helios says so and opens Details with a <b>Restart</b> button.</dd>
+    <dt>Keyboard and mouse</dt>
+    <dd>Click the app once so it has the keyboard. An app takes your mouse (hiding the pointer for mouse look) only when you press a button in the app that asks for it; press Esc to get it back.</dd>
+    <dt>Controllers</dt>
+    <dd>Press a button on the controller while the app is in front, and Helios and the app can see it. Controllers need a secure connection (see <a href="#device">Is my device ready?</a>).</dd>
+    <dt>Sound</dt>
+    <dd>Browsers keep apps silent until you have clicked in them once.</dd>
+    <dt>Leave or End</dt>
+    <dd><b>Leave</b> goes back to the Library and keeps the app open. <b>End</b> closes it and stops its files. Closing the browser tab also stops it, so an app that saves its own progress should be left or ended properly.</dd>
+    <dt>A different address</dt>
+    <dd>Helios runs each app on its own address or port, so an app cannot reach your sign-in or another app's saves. That is on purpose.</dd>
+    <dt>If your browser cannot run it</dt>
+    <dd>For example the app needs large memory or threads your browser lacks. Helios says what is missing instead of showing a blank screen, and offers <b>Open it anyway</b> if you want to try.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="now" aria-labelledby="h-now">
+  <h2 id="h-now">Open and recent apps</h2>
+  <p class="help-lead">Your <a href="index.html">Library</a> is also your workspace: each app's card says where that app is, and the apps that are open or were opened recently come first. For now one app runs at a time: opening another one closes the first.</p>
+  <dl class="help-rows">
+    <dt>On each card</dt>
+    <dd>An open app shows <span class="chip"><span class="dot ok"></span>Running</span>, since when, and <b>End</b> and <b>Settings</b>. An app you used before shows when you last played it, and <b>Settings</b>. An app you have not opened yet says so. Running apps come first, then the most recent.</dd>
+    <dt>Settings</dt>
+    <dd>Each app has a <b>Settings</b> button. <b>How it starts</b> is Normal, Wide (the side menu is hidden so the app gets more room) or Full screen, and the <b>Frame limit</b> is the same one as under Details. They are kept for that app only, in this browser; <b>Use this for every app</b> makes the choice your default and <b>Use my default again</b> forgets the app's own. They are used the next time the app's page opens, and pressing Wide or Normal on the app's page saves it the same way. Browsers only allow full screen after a click, so a <b>Press to go full screen</b> button appears over the app. At the bottom, <b>What the app keeps in this browser</b> shows the same storage rows as the app's Status tab: <b>Total</b> (with <b>Erase everything</b>), <b>Cache</b> (with <b>Clear</b>), <b>App data</b> and <b>Keep it</b> (with <b>Ask the browser to keep it</b>), read from the app's own address without starting it; <b>Erase everything</b> asks first, because saved games and settings go too, and warns that the app restarts where it is open; <b>Clear</b> only clears the cache, loses nothing you made, and does not ask.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="bar" aria-labelledby="h-bar">
+  <h2 id="h-bar">The bar under the app, and Details</h2>
+  <p class="help-lead">Under the app is one line with a coloured dot: green when it is running, amber for a warning (a low frame rate, an insecure connection, or opened anyway), red for a problem the app reported. A running app shows something like <b>Running · 60 fps · 3.2 GB stored</b>: the frames it draws and the total browser storage it keeps, the two things worth a glance. Press <b>Details</b> to open a panel below the app. It opens by itself only when something is wrong. It has three tabs:</p>
+  <dl class="help-rows">
+    <dt>App</dt>
+    <dd>Whatever the app reports about itself (its own one-line summary first, then frame rate, memory, keys held and so on, if it reports anything), then its license, a link to the license terms, a link to its source, its notices and its build fingerprint. Every app shows these, so you can see what you are running and under what license.</dd>
+    <dt>Status</dt>
+    <dd>What your browser and this host can do, measured on the spot: how long the app has run and took to start, the frame rate, the browser storage it uses, and yes or no for WebAssembly, a secure context, an encrypted connection, threads, SIMD, large memory, WebGL 2, WebGPU and controllers.</dd>
+    <dt>Help</dt>
+    <dd>Quick fixes, <b>Restart the app</b>, and <b>Copy details for an admin</b>, which copies what you see so you can paste it to the person who runs Helios.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="frames" aria-labelledby="h-frames">
+  <h2 id="h-frames">Frame rate and the frame limit</h2>
+  <p class="help-lead">The bar always shows how many frames a second the app is drawing, even if the app says nothing. An app can never draw more often than your screen refreshes (60 on a 60 Hz screen, 120 on a 120 Hz one).</p>
+  <dl class="help-rows">
+    <dt>Frame limit</dt>
+    <dd>Under Details &gt; Status, or in the app's Settings in the Library. <b>Match my screen</b> is the default. To save power or heat, or to hold a game to a steady rate, turn it off and choose 30 to 120 frames a second. A limit that divides your screen's rate looks smoothest (30 on a 60 Hz screen).</dd>
+    <dt>Saved per app</dt>
+    <dd>The limit is remembered for the app you set it in, in this browser. <b>Use this for every app</b> makes it your default; <b>Use my default again</b> forgets this app's own limit.</dd>
+    <dt>What it cannot do</dt>
+    <dd>It cannot raise the rate above your screen's, and it does not limit an app that draws without the browser's frame timer; the page says so when that is the case.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="memory" aria-labelledby="h-memory">
+  <h2 id="h-memory">Memory and saved games</h2>
+  <dl class="help-rows">
+    <dt>Memory in use</dt>
+    <dd>Not shown for now. The browser's own estimate did not match what Chrome's Task Manager showed for the app, so Helios leaves it out until it is understood. An app may still report its own "heap memory" under Details &gt; App. A big game can use several gigabytes; close other heavy tabs if your computer slows down.</dd>
+    <dt>Where saves live</dt>
+    <dd>An app's saved games and downloaded files stay <b>in your browser</b>, on your own computer. They are not on the Helios computer, not under your Helios account, and not backed up. Another browser or computer starts empty, and clearing your browser's site data erases them.</dd>
+    <dt>Share a browser, share saves</dt>
+    <dd>People who use the same browser profile share each app's saves. Give each person their own profile or device.</dd>
+    <dt>Storage</dt>
+    <dd>Status shows the <b>Total</b> storage the app uses in this browser and how much the browser allows, split into <b>Cache</b> and <b>App data</b>. Browsers may clear storage when the disk is short; <b>Keep it</b> says whether the browser has agreed not to, and <b>Ask the browser to keep it</b> asks. Chrome often says no until you have used the app for a while.</dd>
+    <dt>Big downloads kept</dt>
+    <dd>For an app Helios has checked and approved, your browser keeps the app's WebAssembly file (its main program) the first time it loads, and an app that reads a big data file may keep pieces of it too, so the next time you open the app it downloads little or nothing. These copies are on <b>your device</b> and are part of the storage number above, so a big game can use gigabytes; when an app can keep a gigabyte or more, the app's Settings in the Library tell you how much before you open it. On the Launch page under Status, or in the app's <b>Settings</b> in the Library without starting it, <b>Cache</b> shows how much Helios and the app's helper kept for faster starts and has a <b>Clear</b> button that says how much it frees; it never touches your saved games, and the app downloads what it needs again next time. <b>App data</b> is what the app keeps for itself (saved games, settings, anything it made) and has its own <b>Erase</b> button, which asks first because it removes your progress. <b>Total</b> is the two added together and has <b>Erase everything</b>: it removes all of it, your saved games and settings included, after asking you twice, and then restarts the app fresh. It is stored in your browser's own site data for the app's address, not in a folder you can open. The copy is saved in the background, so keep the app open a little while the first time. It is used only on a secure connection (<code>https://</code>, or <code>localhost</code> on this computer). Whoever looks after Helios can switch keeping off for everyone; then nothing is kept for the next app you open.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="device" aria-labelledby="h-device">
+  <h2 id="h-device">Is my device ready?</h2>
+  <p class="help-lead">Browsers give apps their fastest features (threads and shared memory, WebGPU, large memory, keeping big downloads, controllers) only on a <b>secure connection</b>: an address that starts with <code>https://</code>, or <code>localhost</code> on the computer that runs Helios. Opened any other way (for example <code>http://192.168.1.20:5171</code> from a phone), the page loads but those features are off, and some apps will not start.</p>
+  <dl class="help-rows">
+    <dt>The device check</dt>
+    <dd>Open it on the device itself, before you try an app. It needs no sign-in, so it also works on a phone or TV you have not signed in on: type this Helios address followed by <code>/Check</code>. It ends with <b>This device is ready</b>, or one line about the first thing to fix.</dd>
+    <dt>What it tests</dt>
+    <dd>Whether the connection to Helios is secure; whether the apps' address can be reached from this device; WebAssembly, threads, large memory and WebGPU; whether it can keep big downloads; and whether it sees a controller (press a button on one first).</dd>
+  </dl>
+  <p class="help-actions"><a class="btn" href="device-check.html">Check this device now</a></p>
+</section>
+
+<section class="panel help-card" id="browsers" aria-labelledby="h-browsers">
+  <h2 id="h-browsers">Browsers and devices</h2>
+  <p class="help-lead">Helios measures what your browser can do rather than guessing from its name. What has been tried so far:</p>
+  <table class="table help-table">
+    <thead><tr><th>Browser</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome (desktop)</td><td>Tried: the test apps and a real game run, with large memory and threads.</td></tr>
+      <tr><td>Edge (desktop)</td><td>Tried: a large-memory test app runs through Helios.</td></tr>
+      <tr><td>Firefox (desktop)</td><td>The capability checks run; an app has not been run through Helios in it yet.</td></tr>
+      <tr><td>Safari, phones, tablets, TVs</td><td>Not tested. They may work; use the <a href="#device">device check</a> to see. A browser without 64-bit memory needs an app that has a 32-bit build.</td></tr>
+    </tbody>
+  </table>
+  <p class="hint help-note">"Not tested" means nobody has run Helios there, not that it fails. Keyboard and mouse work on any secure or local connection; touch controls are not built.</p>
+</section>
+
+<section class="panel help-card" id="fixes" aria-labelledby="h-fixes">
+  <h2 id="h-fixes">When something goes wrong</h2>
+  <table class="table help-table">
+    <thead><tr><th>What you see</th><th>What to try</th></tr></thead>
+    <tbody>
+      <tr><td>Blank or stuck on <i>Starting...</i></td><td>Press <b>Restart</b> in Details. If it happens again, <b>End</b> and open it again.</td></tr>
+      <tr><td>Keys or mouse do nothing</td><td>Click the app once. If the mouse seems stuck inside it, press Esc.</td></tr>
+      <tr><td>No sound</td><td>Click in the app once; browsers wait for a click before an app may play sound.</td></tr>
+      <tr><td>Controller not seen</td><td>Press a button on it while the app is in front. It needs a secure connection.</td></tr>
+      <tr><td>Slow or choppy</td><td>Close other heavy tabs, check the frame rate in the bar, try Fullscreen, or set a frame limit that divides your screen's rate.</td></tr>
+      <tr><td>"Features missing", or the app will not start</td><td>Open Helios at its <code>https://</code> address (or at <code>localhost</code> on the Helios computer), and run the <a href="#device">device check</a>.</td></tr>
+      <tr><td>"Not started: this browser lacks ..."</td><td>Try a newer Chrome, Edge or Firefox. <b>Open it anyway</b> tries it regardless.</td></tr>
+      <tr><td>"Nothing was listening on this app's port"</td><td>The app's port is not open on the Helios computer. Tell the person who runs Helios; the Security page can check the ports.</td></tr>
+      <tr><td>A browser warning about the certificate</td><td>Do not click through on a device that matters. Tell the person who runs Helios; the certificate may have expired or may not cover the address you typed.</td></tr>
+      <tr><td>Anything else</td><td>Press <b>Copy details for an admin</b> (Details &gt; Help) and paste it into a message to them.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel help-card" id="privacy" aria-labelledby="h-privacy">
+  <h2 id="h-privacy">Your privacy</h2>
+  <ul class="help-points">
+    <li>Helios has no telemetry and no analytics, and its pages load nothing from other sites.</li>
+    <li>Helios records, for the admin's audit log, when you sign in, open, leave or end an app, and when you state that you own or license one. It records nothing you do inside an app.</li>
+    <li>Your Helios sign-in is never visible to an app. Apps run apart from Helios, and can contact only the sites they list (most list none).</li>
+    <li>Your statements and your acceptance of the Legal notice are kept, with names as they were, even after an app or an account is removed.</li>
+    <li><a href="my-settings.html">My settings</a> states all of this again in the same words.</li>
+  </ul>
+</section>
+
+<section class="panel help-card" id="admins" aria-labelledby="h-admins">
+  <h2 id="h-admins">If you look after Helios</h2>
+  <p class="help-lead">Admins see an <b>Admin</b> group in the side menu. In short:</p>
+  <table class="table help-table">
+    <thead><tr><th>Page</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="admin-overview.html">Overview</a></td><td>How Helios is doing, what needs attention, the data folder, and a backup download (the database only, without keys), and <b>Saved downloads</b>: how much compressed data Helios keeps on this computer (with a button to clear it) and a switch that stops browsers keeping apps' downloads.</td></tr>
+      <tr><td><a href="admin-users.html">Users</a></td><td>Add people with a starter password and a role (member or admin; any number of admins), change a role later, remove people, end a person's sessions.</td></tr>
+      <tr><td><a href="manage-apps.html">Manage Library</a></td><td>Five tabs. <b>Apps</b> lists every app and adds one from a folder you choose (Helios checks it, shows its fingerprint and you approve exactly that). <b>Catalog</b> lists apps Helios can fetch from their makers' own sites and add for you, checking every file first. <b><a href="build-app.html">Build</a></b> makes an app from what you have: <b>Set up a folder as an app</b> for finished web app files, or <b>Build from source</b> for a C or C++ project you own or are licensed to build, compiled with Emscripten. <b>Providers</b> (WebAssembly is built in; Emscripten installs as a framework) and <b>Categories</b> are the rest.</td></tr>
+      <tr><td><a href="admin-secure.html">Security</a></td><td>The address other devices type, and how people reach Helios over HTTPS: a free Let's Encrypt certificate for the public IP address (renewed by itself every few days and reported), your own domain, an uploaded certificate or a home-network certificate; the app ports; <b>Check a device</b>; redirect to HTTPS; HSTS; trusted proxies.</td></tr>
+      <tr><td><a href="audit-log.html">Audit log</a></td><td>Who did what, plus Helios's own warnings and errors under <b>Needs attention</b>; filters, a CSV export, and an export of every ownership statement and acceptance, including those of removed people.</td></tr>
+    </tbody>
+  </table>
+  <dl class="help-rows help-after">
+    <dt>Where an app runs from</dt>
+    <dd>Every app has one folder that Helios serves its files from, read-only, to each person's browser. <b>Set up a folder as an app</b> uses your folder where it is and copies nothing (Helios only adds one file, <code>build.json</code>, after you say so). <b>Build from source</b> copies your project into a folder of Helios's own, builds there, and the finished app runs from that folder; your project is not changed. <b>Catalog</b> downloads into a folder of Helios's own and the app runs from there. Moving or deleting an app's folder stops the app.</dd>
+    <dt>Forgotten admin password</dt>
+    <dd>Stop Helios, then on the Helios computer start it with <code>--recover</code>. It writes a starter password for the oldest admin into a file in the data folder and exits. There is no recovery page on the network.</dd>
+    <dt>Backups</dt>
+    <dd>Copy the <code>data</code> folder while Helios is stopped (at least <code>helios.db</code> and <code>keys</code>), or download the backup from Overview. App saves are in each person's browser and are not part of either.</dd>
+    <dt>More</dt>
+    <dd>The README and the <code>doc</code> folder explain setup, HTTPS, building apps, big games and security in full.</dd>
+  </dl>
+</section>
+
+<section class="panel help-card" id="later" aria-labelledby="h-later">
+  <h2 id="h-later">Not there yet</h2>
+  <p class="help-lead">So that nothing here is a surprise, these are planned and <b>not built</b>:</p>
+  <ul class="help-points">
+    <li>Running several apps at once, with Pause and Resume, and a panel of how much memory your computer has left.</li>
+    <li>Saved games on the Helios computer that follow your sign-in, and a Save backup / Restore backup button for the ones in your browser.</li>
+    <li>Adding more providers (engines other than WebAssembly) from a GitHub project or a link.</li>
+    <li>Camera and microphone for apps (apps get neither today), and touch controls.</li>
+  </ul>
+</section>
+
+<p class="help-back"><a href="index.html">Back to the Library</a></p>
+
+</div>
+</div>
+
+  </main>
+</div>
+
+</body>
+</html>

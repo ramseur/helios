@@ -1,0 +1,45 @@
+@model Helios.Host.Pages.AppSettingsModel
+@* One app's settings in the Library, hidden until its Settings button (a link to #settings-<id>) is pressed. app-settings.js fills it in from prefs.js, the same place the Launch page reads. *@
+<section class="section settings-panel" id="settings-@Model.Id" data-app-id="@Model.Id" data-app-name="@Model.Name">
+  <div class="section-head"><h2>Settings for @Model.Name</h2><span>Only for you, kept in this browser</span><a class="btn small" href="#">Done</a></div>
+  <div class="panel">
+    @if (Model.Running)
+    {
+      <p class="hint settings-note">@Model.Name is open. What you choose here is used when you go back to it.</p>
+    }
+    else
+    {
+      <p class="hint settings-note">@Model.Name is not running. What you choose here is used the next time you open it, and none of this starts it.</p>
+    }
+    <div class="field settings-field"><label>How it starts</label>
+      <div class="fps-limit">
+        <label class="fps-any"><input type="radio" name="start-@Model.Id" value="normal" data-role="start"> Normal</label>
+        <label class="fps-any"><input type="radio" name="start-@Model.Id" value="wide" data-role="start"> Wide</label>
+        <label class="fps-any"><input type="radio" name="start-@Model.Id" value="full" data-role="start"> Full screen</label>
+        <div class="fps-actions"><button type="button" class="btn small" data-act="start-default" title="Apps you have not chosen for will start this way">Use this for every app</button> <button type="button" class="btn small" data-act="start-reset">Use my default again</button> <span class="hint" data-role="start-scope"></span></div>
+      </div>
+      <span class="hint">Wide hides the side menu so the app gets more room. Full screen fills your screen; browsers only allow that after a click, so Helios shows a <b>Press to go full screen</b> button over the app when it opens.</span>
+    </div>
+    <div class="field settings-field"><label>Frame limit</label>
+      <div class="fps-limit">
+        <label class="fps-any"><input type="checkbox" data-role="limit-any"> Match my screen</label>
+        <div class="fps-slider"><input type="range" min="30" max="120" step="1" value="60" data-role="limit-range"><output data-role="limit-out">60</output><span>fps</span></div>
+        <div class="fps-actions"><button type="button" class="btn small" data-act="limit-default" title="Apps you have not set a limit for will use this one">Use this for every app</button> <button type="button" class="btn small" data-act="limit-reset">Use my default again</button> <span class="hint" data-role="limit-scope"></span></div>
+      </div>
+      <span class="hint">The app draws as often as your screen refreshes. Turn off Match my screen to hold it to a limit from 30 to 120; it looks smoothest when the limit divides the rate of your screen (30 on a 60 Hz screen, 60 on a 120 Hz one).</span>
+    </div>
+    <div class="field settings-field settings-wide"><label>Outside access <span class="chip">Coming soon</span></label>
+      <span class="hint">Your admin will be able to let an app reach outside Helios, and you will choose here what you allow.</span>
+    </div>
+    <h3 class="settings-sub">What @Model.Name keeps in this browser</h3>
+    <p class="hint settings-note">Read from @(Model.Name)'s own address, without starting the app. <b>Everything here is stored by your browser, on this computer, for @Model.Name only; none of it is kept on the host.</b>@if (Model.KeepsUpTo is { } keeps) { <text> <b>This app can keep up to about @IndexModel.Size(keeps) on this device:</b> the first time you play it, your browser may keep the app's program and data so it starts faster next time.</text> }</p>
+    <p class="hint settings-note">Where it is: your browser keeps it in its own site data for this app's address, so you can also see and remove it there. In Chrome and Edge that is Settings &gt; Privacy and security &gt; Site settings &gt; View permissions and data stored across sites. The size can read higher than what the app downloaded, because the browser counts everything the app's address keeps.</p>
+    <p class="hint settings-note" data-role="store-status"></p>
+    <table class="dock-table" data-role="store-table" hidden>
+      <tr><td>Total</td><td data-role="store-total"></td></tr>
+      <tr><td>Cache</td><td data-role="store-kept"></td></tr>
+      <tr><td>App data</td><td data-role="store-data"></td></tr>
+      <tr><td>Keep it</td><td data-role="store-persist"></td></tr>
+    </table>
+  </div>
+</section>

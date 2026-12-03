@@ -1,0 +1,74 @@
+@page
+@model Helios.Host.Pages.Admin.Library.ChooseFolderModel
+@{
+    ViewData["Title"] = "Choose a folder";
+    ViewData["Nav"] = "admin-library";
+    var listing = Model.Listing;
+}
+
+<div class="topbar"><h1>Choose a folder</h1><span class="spacer"></span><a class="btn" href="@Model.Cancel()">Cancel</a></div>
+<p class="hint form-wide u-margin-bottom-16px">These are the folders on <b>this host</b> (the computer Helios runs on), not on the computer your browser is on. Only folder names are listed; Helios opens nothing here until you choose one and save.</p>
+
+@if (listing.Error is { } error)
+{
+  <div class="form-wide u-margin-bottom-16px test-result bad" role="alert"><span class="dot bad"></span><div>@error</div></div>
+}
+
+<div class="form-wide">
+  <p class="u-margin-0-0-8px">
+    <a href="@Model.Open(null)">This host</a>
+    @foreach (var crumb in listing.Trail)
+    {
+      <text> &rsaquo; </text>
+      if (crumb.Path == listing.Path) { <b>@crumb.Name</b> } else { <a href="@Model.Open(crumb.Path)">@crumb.Name</a> }
+    }
+  </p>
+  <table class="table">
+    <thead><tr><th>@(listing.Path is null ? "Drives on this host" : "Folders in " + listing.Path)</th><th class="u-width-120px">Files inside</th><th class="u-width-120px"></th></tr></thead>
+    <tbody>
+      @if (listing.Path is not null)
+      {
+        <tr><td><a href="@Model.Open(listing.Parent)">&#8593; Up to @(listing.Parent is null ? "this host" : System.IO.Path.GetFileName(listing.Parent) is { Length: > 0 } up ? up : listing.Parent)</a></td><td></td><td></td></tr>
+      }
+      @foreach (var folder in listing.Folders)
+      {
+        <tr>
+          <td><a href="@Model.Open(folder.Path)">@folder.Name</a></td>
+          <td>@(folder.Files is int n ? n.ToString("N0") + (folder.More ? "+" : "") : "")</td>
+          <td><a class="btn small" href="@Model.Open(folder.Path)">Open</a></td>
+        </tr>
+      }
+      @if (listing.Folders.Count == 0)
+      {
+        <tr><td colspan="3" class="hint">@(listing.Path is null ? "No drives were found." : "There are no folders in here.")</td></tr>
+      }
+    </tbody>
+  </table>
+  @if (listing.Truncated)
+  {
+    <p class="hint u-margin-8px-0-0">Only the first @LibraryService.MaxListedFolders folders are listed. Open one of the folders above, or go up and pick a more specific one.</p>
+  }
+  <p class="hint u-margin-8px-0-0">
+    @if (Model.Drives.Count > 0)
+    {
+      <text>Other drives: </text>
+      @foreach (var drive in Model.Drives) { <a href="@Model.Open(drive.Path)">@drive.Name</a><text> &middot; </text> }
+    }
+    Helios's own data folders and system folders are not offered.
+  </p>
+
+  @if (listing.Path is not null)
+  {
+    <div class="u-margin-top-16px">
+      @if (listing.UseError is { } why)
+      {
+        <p class="hint u-margin-0-0-8px">@why</p>
+      }
+      else
+      {
+        <a class="btn primary" href="@Model.Use(listing.Path)">Use @listing.Path</a>
+        <span class="hint">@listing.Files.ToString("N0")@(listing.Files > 10_000 ? "+" : "") files directly in it</span>
+      }
+    </div>
+  }
+</div>

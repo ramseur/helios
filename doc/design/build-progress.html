@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Build in progress - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span></div>
+<nav class="subtabs" aria-label="Manage Library sections">
+  <a href="manage-apps.html">Apps<span class="count">3</span></a>
+  <a href="catalog.html">Catalog<span class="count">4</span></a>
+  <a aria-current="page" href="build-app.html">Build</a>
+  <a  href="manage-providers.html">Providers<span class="count">3</span></a>
+  <a href="manage-categories.html">Categories<span class="count">3</span></a>
+</nav>
+
+<div class="build-grid">
+<section class="build-col">
+  <h2 class="state">Build</h2>
+  <section class="panel" aria-live="polite">
+    <div class="kv">
+      <span class="chip"><span class="dot warn"></span>Building</span>
+      <span class="chip"><code>D:\Projects\my-game</code></span>
+      <span class="chip">Running for 0:42</span>
+    </div>
+    <p style="margin:12px 0 0;font-size:16px"><b>Compiling the project.</b> This can take a few minutes. You can leave this page; the build carries on, and it is here when you come back.</p>
+
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="table">
+        <tbody>
+          <tr><td><b>Copy the project</b><br><small class="hint">Into a folder of Helios's own. Your original is not changed.</small></td><td style="width:140px"><span class="chip">Done</span></td></tr>
+          <tr><td><b>Compile with Emscripten</b><br><small class="hint">Helios assembles the compiler command from <code>helios-build.json</code>.</small></td><td><span class="chip"><span class="dot warn"></span>Running</span></td></tr>
+          <tr><td><b>Check and pack the result</b><br><small class="hint">Every file is listed with a checksum, ready to review.</small></td><td><span class="chip">Waiting</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:18px 0 6px;font-size:16px">The compiler's latest output</h3>
+    <pre style="margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;font-size:13px">[ 61%] Building CXX object src/world.cpp.o
+[ 64%] Building CXX object src/render.cpp.o
+[ 67%] Building CXX object src/audio.cpp.o</pre>
+    <p class="hint" style="margin:8px 0 0">The whole output is kept in a log file when the build ends.</p>
+
+    <div style="margin-top:16px;display:flex;gap:10px"><button class="btn" type="button">Cancel the build</button><a class="btn" href="build-app.html">Back to Build</a></div>
+  </section>
+</section>
+</div>
+
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-29): what happens when Build is pressed.</b> The Build tab stays where it is; this panel appears at the top of it, above the two sections, and the Build buttons are off with the line "A build is running" until it ends (one build at a time). <b>While it runs:</b> what it is doing in three plain steps, the time it has run, the latest lines of the compiler's output (so it is clear it has not stopped), and Cancel. The page refreshes by itself every few seconds. <b>When it finishes:</b> the chip says <b>Built</b>, and the panel shows where the app is and where its source is kept, the first characters of its fingerprint, and one button, <b>Add it as an app</b>, which goes to the review with the name and folder filled in. <b>If it fails:</b> the chip says <b>Failed</b>, the step that failed is marked, the end of the compiler's output is shown (the part that says why), the log file's location, and a Build again button; nothing is added. <b>If it is cancelled:</b> the chip says <b>Cancelled</b> and nothing is kept. <b>If Emscripten is not installed,</b> the Build button is off and the section says so with a link to <a href="manage-providers.html">Providers</a>. The project folder and the compiler lines drawn here are examples; the real lines are whatever the compiler prints. Backlog, not drawn: a list of earlier builds with their logs, and rebuilding from one.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

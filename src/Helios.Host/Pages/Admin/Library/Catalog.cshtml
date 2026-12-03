@@ -1,0 +1,81 @@
+@page
+@model Helios.Host.Pages.Admin.Library.CatalogModel
+@using Helios.Host.Library
+@{
+    ViewData["Title"] = "Manage Library: Catalog";
+    ViewData["Nav"] = "admin-library";
+    var available = Model.Entries.Count(e => e.Status != CatalogStatus.Added);
+    var added = Model.Entries.Count - available;
+}
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "catalog" })
+
+<h2 class="state">Catalog</h2>
+<p class="section-note">Apps Helios can fetch from their makers' own sites. Helios downloads every file itself and checks each one against a checksum that ships with Helios, then shows you exactly what it found. <strong>Nothing is added until you approve it</strong>, and each person who opens an app still states that they own or license it. The list comes with Helios and changes when Helios is updated.</p>
+
+@if (Model.Entries.Count == 0)
+{
+  <div class="u-text-align-center-padding-30px-20px panel"><h3>The Catalog is empty</h3><p class="hint">Nothing is offered on this host right now.</p></div>
+}
+else
+{
+  <div class="catalog-bar" role="search" id="catalog-bar">
+    <label class="search"><span class="sr-only">Search the catalog</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="catalog-search" placeholder="Search the catalog">
+    </label>
+    <div class="tabs" role="group" aria-label="Filter by category">
+      <button class="tab" type="button" aria-pressed="true" data-category="">All <span class="count">@Model.Entries.Count</span></button>
+      @foreach (var category in Model.Categories)
+      {
+        <button class="tab" type="button" aria-pressed="false" data-category="@category">@category <span class="count">@Model.Entries.Count(e => string.Equals(e.Item.Category, category, StringComparison.OrdinalIgnoreCase))</span></button>
+      }
+    </div>
+    <label class="cat-status"><span class="sr-only">Show</span>
+      <select aria-label="Show" id="catalog-show"><option value="available" selected>Available</option><option value="added">Added</option><option value="all">All</option></select>
+    </label>
+    <span class="hint cat-count">@available available, @added added</span>
+  </div>
+
+  <table class="table cat-table">
+    <thead><tr><th>App</th><th>What it is</th><th class="num">Size</th><th>License</th><th>Status</th><th></th></tr></thead>
+    <tbody id="catalog-rows">
+      @foreach (var entry in Model.Entries)
+      {
+        var item = entry.Item;
+        var licenseParts = item.License.Split(" AND ");
+        <tr class="cat-row" data-text="@(item.Title + " " + item.Tagline)" data-category="@item.Category" data-status="@(entry.Status == CatalogStatus.Added ? "added" : "available")">
+          <td><b>@item.Title</b> <span class="chip">@item.Category</span></td>
+          <td class="cat-line">@item.Tagline</td>
+          <td class="num">@CatalogModel.Size(item.DownloadBytes)</td>
+          <td title="@item.License">@(licenseParts.Length > 1 ? licenseParts[0] + " and " + (licenseParts.Length - 1) + " more" : item.License)</td>
+          <td>
+            @if (entry.Status == CatalogStatus.Added) { <span class="chip"><span class="dot ok"></span>Added</span> }
+            else if (entry.Status == CatalogStatus.Blocked) { <span class="chip" title="@entry.Reason"><span class="dot warn"></span>@entry.Reason</span> }
+            else if (entry.InProgress) { <span class="chip"><span class="dot warn"></span>Being added</span> }
+            else { <span class="chip"><span class="dot ok"></span>Available</span> }
+          </td>
+          <td class="num">
+            @if (entry.Status == CatalogStatus.Added) { <a class="btn small" asp-page="/Admin/Library/Index">View</a> }
+            else if (entry.Status == CatalogStatus.Blocked) { <button class="btn small" type="button" disabled>Add</button> }
+            else if (item.IsLocal)
+            {
+              <form method="post" asp-page-handler="AddSample" class="u-display-inline" title="Adding it approves fingerprint @Model.Sample?.Fingerprint[..12]"><button class="btn small primary" type="submit">Add</button></form>
+            }
+            else if (entry.InProgress) { <a class="btn small primary" asp-page="/Admin/Library/CatalogAdd" asp-route-id="@item.Id">Continue</a> }
+            else
+            {
+              <form method="post" asp-page-handler="Add" asp-route-id="@item.Id" class="u-display-inline"><button class="btn small primary" type="submit">Add</button></form>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="hint cat-foot" id="catalog-foot">Showing @available of @Model.Entries.Count. A pager (25 to a page, with page numbers) only appears when a list is longer than that.</p>
+}
+
+@section Scripts {
+  <script src="@ViewContext.HttpContext.AssetUrl("js/catalog.js")"></script>
+}

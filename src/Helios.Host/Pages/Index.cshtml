@@ -1,0 +1,100 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Library";
+    ViewData["Nav"] = "library";
+    var isAdmin = User.Is(HeliosClaims.IsAdmin);
+    var now = DateTimeOffset.UtcNow;
+}
+
+<div class="topbar">
+  <label class="search"><span class="sr-only">Search library</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search your library">
+  </label>
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Your library</h2>
+    <div class="tabs" role="group" aria-label="Filter by category">
+      <button class="tab" aria-pressed="true" data-f="all">All</button>
+      @foreach (var category in Model.Categories)
+      {
+        <button class="tab" aria-pressed="false" data-f="@category">@category</button>
+      }
+    </div>
+  </div>
+  @if (Model.Current is not null)
+  {
+    <p class="now-hint hint">One app runs at a time for now. <b>Leave</b> on an app's page brings you back here and keeps it running; <b>End</b> closes it. It runs in this browser, so closing the tab stops it unless the app saves its own progress.</p>
+  }
+  <div class="grid library-grid" id="grid">
+    @foreach (var c in Model.Apps)
+    {
+      var item = c.Row.Item;
+      <article class="openable card" data-sys="@item.Category" data-name="@item.Name">
+        <div class="u-aspect-ratio-16-9 cover @IndexModel.CoverClass(item.Name)"><span class="badge">@item.Category</span><b>@item.Name</b></div>
+        <div class="u-justify-content-flex-start-gap-79a8 meta">
+          @if (c.State == CardState.Running)
+          {
+            <span class="chip"><span class="dot ok"></span>Running</span><span class="hint">since @c.LastOpened!.Value.ToLocalTime().ToString("HH:mm")</span>
+          }
+          else if (c.Stated)
+          {
+            <span class="chip" title="You stated you own or license this."><span class="dot ok"></span>Approved</span><span class="hint">@(c.State == CardState.Recent ? IndexModel.PlayedText(c.LastOpened!.Value, now) : "Not opened yet")</span>
+          }
+          else
+          {
+            <span class="chip" title="Tell Helios you own or license it before you open it for the first time."><span class="dot warn"></span>Needs your statement</span><span class="hint">@(c.State == CardState.Recent ? IndexModel.PlayedText(c.LastOpened!.Value, now) : "Not opened yet")</span>
+          }
+        </div>
+        @if (c.State == CardState.Running)
+        {
+          <div class="u-display-flex-gap-8px-align-ite-519b above">
+            <form method="post" asp-page-handler="End" asp-route-sessionId="@c.Session!.Id" class="u-display-inline-flex-margin-0"><button class="btn small danger" type="submit">End</button></form>
+            <a class="btn small" href="#settings-@item.Id">Settings</a>
+          </div>
+          <a class="hit" asp-page="/Launch" aria-label="Open @item.Name"></a>
+        }
+        else if (c.Stated)
+        {
+          @if (c.State == CardState.Recent || item.Id == Model.Selected?.Item.Id)
+          {
+            <div class="u-display-flex-gap-8px-align-ite-519b above"><a class="btn small" href="#settings-@item.Id">Settings</a></div>
+          }
+          <form method="post" asp-page-handler="Open" asp-route-appId="@item.Id" class="hit"><button type="submit" aria-label="Open @item.Name"></button></form>
+        }
+        else
+        {
+          <a class="hit" asp-page="/Entitlement" asp-route-appId="@item.Id" aria-label="Open @item.Name"></a>
+        }
+      </article>
+    }
+  </div>
+  @if (Model.Apps.Count == 0)
+  {
+    <div class="u-text-align-center-padding-30px-20px panel">
+      <h3>No apps yet</h3>
+      <p class="u-margin-8px-auto-0-max-width-52ch hint">@(isAdmin ? (Model.Hidden > 0 ? "Apps are added but none can be opened yet. Manage Library shows what each one needs." : "Add apps from Manage Library.") : "An admin hasn't added any apps yet.")</p>
+    </div>
+  }
+  else if (isAdmin && Model.Hidden > 0)
+  {
+    <p class="hint">@Model.Hidden @(Model.Hidden == 1 ? "app is" : "apps are") not shown because @(Model.Hidden == 1 ? "it" : "they") can't be opened yet. <a asp-page="/Admin/Library/Index">Manage Library</a> shows what each needs.</p>
+  }
+  <p class="hint" id="empty" hidden>No apps match.</p>
+  <p class="hint library-note">Apps open in your own browser and run on your own computer. The first time you open an app, Helios asks you to confirm that you own or license it.</p>
+</section>
+
+@foreach (var c in Model.WithSettings)
+{
+  <partial name="_AppSettings" model="new AppSettingsModel(c.Row.Item.Id, c.Row.Item.Name, c.State == CardState.Running, c.Row.Item.Id == Model.Selected?.Item.Id ? Model.KeepsUpTo : null)" />
+}
+
+@section Scripts {
+  <script src="@ViewContext.HttpContext.AssetUrl("js/library.js")"></script>
+  <script src="@ViewContext.HttpContext.AssetUrl("js/prefs.js")"></script>
+  <script src="@ViewContext.HttpContext.AssetUrl("js/app-settings.js")"></script>
+  <script src="@ViewContext.HttpContext.AssetUrl("js/app-storage.js")"></script>
+}

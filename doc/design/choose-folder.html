@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Choose a folder - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a aria-current="page" href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Choose a folder</h1><span class="spacer"></span><a class="btn" href="build-app.html">Cancel</a></div>
+<p class="hint form-wide" style="margin-bottom:16px">These are the folders on <b>this host</b> (the computer Helios runs on), not on the computer your browser is on. Only folder names are listed; Helios opens nothing here until you choose one and save.</p>
+
+<div class="form-wide">
+  <p style="margin:0 0 8px"><a href="choose-folder.html">This host</a> &rsaquo; <a href="choose-folder.html">D:\</a> &rsaquo; <a href="choose-folder.html">Games</a> &rsaquo; <b>Quake II</b></p>
+  <table class="table">
+    <thead><tr><th>Folders in D:\Games\Quake II</th><th style="width:120px">Files inside</th><th style="width:120px"></th></tr></thead>
+    <tbody>
+      <tr><td><a href="choose-folder.html">&#8593; Up to Games</a></td><td></td><td></td></tr>
+      <tr><td><a href="choose-folder.html">baseq2</a></td><td>212</td><td><a class="btn small" href="choose-folder.html">Open</a></td></tr>
+      <tr><td><a href="choose-folder.html">ctf</a></td><td>38</td><td><a class="btn small" href="choose-folder.html">Open</a></td></tr>
+      <tr><td><a href="choose-folder.html">wasm</a></td><td>3</td><td><a class="btn small" href="choose-folder.html">Open</a></td></tr>
+    </tbody>
+  </table>
+  <p class="hint" style="margin:8px 0 0">Other drives: <a href="choose-folder.html">C:\</a> &middot; <a href="choose-folder.html">D:\</a> &middot; <a href="choose-folder.html">E:\</a>. Helios's own data folders and system folders are not offered.</p>
+  <div style="margin-top:16px"><a class="btn primary" href="build-app.html">Use D:\Games\Quake II</a></div>
+</div>
+
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-29).</b> <b>Cancel and Use this folder always return to the page that opened the picker</b>: the Add or Edit page, or the Build tab (Set up a folder as an app, and Build from source). They never take the person somewhere else. This mock is drawn as opened from the Build tab. What was typed on the page that opened it (a name, a category) comes back with the folder, as it does for Add today.</p>
+
+  </main>
+</div>
+</body>
+</html>

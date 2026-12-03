@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helios Threads</title>
+<style>
+  body { margin: 0; padding: 16px; font: 15px/1.45 system-ui, sans-serif; background: #101418; color: #e6edf3; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  p { margin: 4px 0 12px; color: #9fb0c0; max-width: 70ch; }
+  button { font: inherit; padding: 8px 14px; margin: 0 8px 8px 0; border-radius: 6px; border: 1px solid #3b4a5a; background: #1c2630; color: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  canvas { display: block; width: 100%; max-width: 640px; height: 56px; background: #0b0f13; border-radius: 6px; margin: 4px 0 12px; }
+  table { border-collapse: collapse; width: 100%; max-width: 820px; }
+  td { padding: 3px 10px 3px 0; border-bottom: 1px solid #222d38; vertical-align: top; }
+  td:first-child { color: #9fb0c0; width: 38%; }
+  .bad { color: #ff8a80; } .good { color: #8ee0a0; }
+</style>
+</head>
+<body>
+<h1>Helios Threads</h1>
+<p>Runs the same small program with threads, built as wasm64 and as wasm32: how much faster extra threads make it, whether threads share memory correctly, and whether a 4.5 GB heap works with several threads allocating at once. The page itself never waits for a thread, so the bar below should keep moving.</p>
+<button id="again">Run again</button>
+<canvas id="bar" width="640" height="56"></canvas>
+<table id="out"></table>
+
+<script>
+const $ = id => document.getElementById(id);
+const MB = 1048576;
+const rows = [];
+let lastPost = 0, running = false;
+
+// ---- frames: every animation frame while a phase is open is timed, so a page that is blocked shows as a long frame
+const gaps = {};
+let phase = null, last = 0;
+const bar = $('bar').getContext('2d');
+requestAnimationFrame(function tick(t) {
+  if (last && phase) (gaps[phase] ??= []).push(t - last);
+  last = t;
+  bar.fillStyle = '#0b0f13'; bar.fillRect(0, 0, 640, 56);
+  bar.fillStyle = '#3fb950'; bar.fillRect((t / 4) % 600, 18, 40, 20);
+  requestAnimationFrame(tick);
+});
+const frames = name => {
+  const a = gaps[name] || [];
+  if (!a.length) return 'no frames drawn';
+  const mean = a.reduce((x, y) => x + y, 0) / a.length;
+  return `${(1000 / mean).toFixed(0)} fps, worst frame ${Math.max(...a).toFixed(0)} ms`;
+};
+
+// ---- the table, and the same numbers sent to Helios's App tab
+function show(label, value, tone) {
+  const i = rows.findIndex(r => r[0] === label);
+  if (i >= 0) rows[i] = [label, value, tone]; else rows.push([label, value, tone]);
+  const out = $('out');
+  out.textContent = '';
+  for (const [l, v, t] of rows) {
+    const tr = out.insertRow();
+    tr.insertCell().textContent = l;
+    const c = tr.insertCell(); c.textContent = v; if (t) c.className = t;
+  }
+  post(false);
+}
+function post(final) {
+  const now = performance.now();
+  if (!final && now - lastPost < 300) return;
+  lastPost = now;
+  parent.postMessage({ helios: 1, type: 'stats', summary: rows.length ? `${rows.length} results` : 'ready',
+    values: rows.slice(0, 24).map(([l, v]) => ({ label: l.slice(0, 40), value: String(v).slice(0, 80) })) }, '*');
+}
+const ms = t => `${t.toFixed(t < 100 ? 1 : 0)} ms`;
+const sleep = t => new Promise(r => setTimeout(r, t));
+
+const hasMemory64 = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 5, 3, 1, 4, 0]));
+const cores = navigator.hardwareConcurrency || 4;
+
+async function load(name, factoryName) {
+  const t0 = performance.now();
+  await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = name + '.js'; s.onload = ok; s.onerror = () => fail(new Error(name + '.js did not load')); document.head.appendChild(s); });
+  const m = await window[factoryName]({ locateFile: f => f });
+  return { m, ms: performance.now() - t0 };
+}
+
+// Runs a job on some threads and waits for it by polling, so the page stays free. Returns the wall time and how many threads started.
+async function job(m, kind, threads, n, label) {
+  phase = label;
+  const t0 = performance.now();
+  const started = m._start_job(kind, threads, n);
+  while (m._job_done() < threads) await sleep(5);
+  const took = performance.now() - t0;
+  phase = null;
+  return { took, started };
+}
+
+async function measure(tag, build) {
+  const m = build.m;
+  show(`${tag} loaded`, `${ms(build.ms)} with its pool of 8 worker threads, ${m._pointer_bits()}-bit pointers`);
+
+  // 1. do more threads mean more work done in the same time? every thread does the same 200M steps, so the ideal wall time stays flat (best of 3 after a warm-up)
+  const steps = 200_000_000, counts = [1, 2, 4, 8].filter(c => c <= cores);
+  const times = [];
+  await job(m, 0, 1, steps, `${tag} warm-up`); // the first job also pays for waking the CPU and the workers, so it is not timed
+  for (const c of counts) {
+    let best = Infinity;
+    for (let k = 0; k < 3; k++) { const r = await job(m, 0, c, steps, `${tag} compute x${c}`); best = Math.min(best, r.took); if (r.started !== c) show(`${tag} threads`, `asked for ${c}, got ${r.started}`, 'bad'); }
+    times.push(best);
+  }
+  show(`${tag} 200M steps per thread (best of 3)`, counts.map((c, i) => `${c}: ${ms(times[i])}`).join(', '));
+  show(`${tag} speed-up with threads`, counts.map((c, i) => `${c} thr ${(c * times[0] / times[i]).toFixed(1)}x`).join(', ') + ` (ideal = the thread count; this PC reports ${cores} threads)`, 'good');
+  show(`${tag} page during threads`, frames(`${tag} compute x${counts.at(-1)}`));
+
+  // 2. nothing may be lost when threads update one counter
+  const per = 3_000_000, tc = Math.min(4, cores);
+  await job(m, 2, tc, per, `${tag} atomics`);
+  const counter = m._job_counter(), expect = per * tc;
+  show(`${tag} shared counter`, `${tc} threads x ${per.toLocaleString()} adds = ${counter.toLocaleString()} (expected ${expect.toLocaleString()})`, counter === expect ? 'good' : 'bad');
+
+  // 3. threads and the page see the same memory: threads write a 64 MB buffer, the page (and then other threads) check it
+  const buf = Number(m._io_buffer(64));
+  if (!buf) show(`${tag} shared buffer`, 'allocation failed', 'bad');
+  if (buf) {
+    const w = await job(m, 4, tc, 0, `${tag} fill`);
+    let wrong = 0;
+    const view = new Uint8Array(m.HEAPU8.buffer, buf, 64 * MB);
+    const probe = (o) => { let x = (BigInt(o) + 1n) * 0x9E3779B97F4A7C15n & 0xFFFFFFFFFFFFFFFFn; x ^= x >> 29n; x = x * 0xBF58476D1CE4E5B9n & 0xFFFFFFFFFFFFFFFFn; return Number(x >> 56n); };
+    for (let i = 0; i < 4096; i++) { const o = Math.floor(Math.random() * 64 * MB); if (view[o] !== probe(o)) wrong++; }
+    const one = await job(m, 1, 1, 0, `${tag} check x1`); const oneBad = m._job_result(0);
+    const many = await job(m, 1, tc, 0, `${tag} check x${tc}`); let manyBad = 0; for (let i = 0; i < tc; i++) manyBad += m._job_result(i);
+    show(`${tag} filled by ${tc} threads`, `${ms(w.took)}; page spot-checked 4,096 bytes, wrong: ${wrong}`, wrong ? 'bad' : 'good');
+    show(`${tag} checked by threads`, `1 thread ${ms(one.took)} (wrong ${oneBad}), ${tc} threads ${ms(many.took)} (wrong ${manyBad}), ${(one.took / many.took).toFixed(1)}x`, oneBad || manyBad ? 'bad' : 'good');
+  }
+
+  // 4. a big heap with several threads allocating at once
+  const total = tag === 'wasm64' ? 4608 : 4096, each = total / tc;
+  const r = await job(m, 3, tc, each, `${tag} memory`);
+  let got = 0; for (let i = 0; i < tc; i++) got += m._job_got_mb(i);
+  show(`${tag} memory asked / got`, `${total} / ${got} MB by ${tc} threads in ${ms(r.took)}, heap ${m._heap_mb().toFixed(0)} MB`, got >= total ? 'good' : 'bad');
+  m._release_all();
+  show(`${tag} page during memory`, frames(`${tag} memory`));
+}
+
+async function run() {
+  if (running) return;
+  running = true; $('again').disabled = true;
+  rows.length = 0; for (const k of Object.keys(gaps)) delete gaps[k];
+  try {
+    show('Cross-origin isolated', String(self.crossOriginIsolated), self.crossOriginIsolated ? 'good' : 'bad');
+    show('SharedArrayBuffer', typeof SharedArrayBuffer !== 'undefined' ? 'available' : 'missing', typeof SharedArrayBuffer !== 'undefined' ? 'good' : 'bad');
+    show('Processor threads', String(cores));
+    show('Addressing', hasMemory64 ? 'wasm64 and wasm32 can both run here' : 'no Memory64 in this browser: wasm32 only', hasMemory64 ? 'good' : 'bad');
+    if (!self.crossOriginIsolated || typeof SharedArrayBuffer === 'undefined') throw new Error('threads are not available on this page (it is not cross-origin isolated)');
+    if (hasMemory64) await measure('wasm64', await load('threads64', 'HeliosThreads64'));
+    await measure('wasm32', await load('threads32', 'HeliosThreads32'));
+    show('Finished', 'yes', 'good');
+  } catch (e) {
+    show('Stopped', String(e && e.message || e), 'bad');
+  } finally {
+    running = false; $('again').disabled = false;
+    post(true); setTimeout(() => post(true), 500); setTimeout(() => post(true), 1500); // Helios keeps at most four updates a second, so the last ones are sent again
+  }
+}
+$('again').onclick = run;
+parent.postMessage({ helios: 1, type: 'ready' }, '*');
+post(true);
+run();
+</script>
+</body>
+</html>

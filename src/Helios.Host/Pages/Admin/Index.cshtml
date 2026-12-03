@@ -1,0 +1,70 @@
+@page
+@model Helios.Host.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin";
+    ViewData["Nav"] = "admin";
+}
+
+<div class="topbar"><h1>Admin</h1></div>
+
+<section class="tiles" aria-label="Admin tools">
+  <a class="tile" asp-page="/Admin/Users/Index">
+    <h3>Users</h3><b>@Model.UserCount</b>
+    <p>@(Model.UsersNotAccepted == 0 ? "everyone has accepted the Legal Notice" : $"{Model.UsersNotAccepted} haven't accepted the Legal Notice yet")</p>
+  </a>
+  <a class="tile" asp-page="/Admin/Library/Providers/Index">
+    <h3>Providers</h3><b>@Model.InstalledProviderNames.Count</b>
+    <p>@(Model.InstalledProviderNames.Count == 0 ? "none installed yet" : "installed: " + string.Join(", ", Model.InstalledProviderNames))</p>
+  </a>
+  <a class="tile" asp-page="/Admin/Library/Index">
+    <h3>Manage Library</h3><b>@Model.Counts.Apps</b>
+    <p>@(Model.Counts.Apps == 1 ? "app, with its own folder" : "apps, each with its own folder")</p>
+  </a>
+  <a class="tile" asp-page="/Admin/Secure">
+    <h3>Security</h3><b>@(Model.HttpsOn ? "On" : "Off")</b>
+    <p>@(Model.HttpsOn ? "HTTPS certificate installed" : "needed to use Helios from other devices")</p>
+  </a>
+  <a class="tile" asp-page="/Admin/Audit/Index" asp-route-outcome="@(Model.AttentionToday > 0 ? "attention" : null)">
+    <h3>Audit log</h3><b>@Model.AuditCount</b>
+    <p>@(Model.AuditCount == 1 ? "entry" : "entries"), kept @(Model.AuditKeepDays == 0 ? "forever" : $"for {Model.AuditKeepDays} days")</p>
+    @if (Model.AttentionToday > 0) { <p><span class="dot warn"></span> <b>@Model.AttentionToday</b> @(Model.AttentionToday == 1 ? "needs" : "need") attention in the last 24 hours. Open to see.</p> }
+  </a>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>This host</h2><span>Read-only</span></div>
+  <div class="panel">
+    <dl class="facts">
+      <dt>Helios version</dt><dd>@Model.Host.Version</dd>
+      <dt>Platform</dt><dd>@Model.Platform</dd>
+      <dt>Legal Notice version</dt><dd>@LegalNotice.CurrentVersion</dd>
+      <dt>Data folder</dt><dd class="path">@Model.Host.DataFolder</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>Back up</h2></div>
+  <div class="panel">
+    <p>Download a copy of Helios's own data: accounts, library, installed provider records, statements, and test results. Keep it private, because it contains everyone's hashed passwords.</p>
+    <p class="u-margin-top-6px hint">It doesn't include your app or game files (Helios never copies them), downloaded providers, or sign-in keys. Instructions for restoring are inside the zip.</p>
+    <form method="post" asp-page="/Admin/Backup" class="u-margin-top-14px"><button class="btn" type="submit">Download a backup</button></form>
+  </div>
+</section>
+
+<section class="section" id="downloads">
+  <div class="section-head"><h2>Saved downloads</h2></div>
+  <div class="panel">
+    <p>Big apps open faster when their downloads are kept. Two places hold them: this computer keeps compressed copies of apps' files so they travel smaller, and each person's browser can keep an app's big files on their own device so opening the app again downloads nothing.</p>
+    <dl class="facts">
+      <dt>Compressed copies on this computer</dt><dd>@Model.KeptFiles @(Model.KeptFiles == 1 ? "file" : "files"), @IndexModel.Size(Model.KeptBytes), limit @IndexModel.Size(Model.KeptLimit)</dd>
+    </dl>
+    <p class="hint u-margin-top-6px">They are made again as apps ask for files, and the oldest go first when the limit is reached. Clearing them frees disk space and nothing else.</p>
+    <form method="post" asp-page-handler="ClearCopies" class="u-margin-top-14px"><button class="btn" type="submit">Clear the compressed copies</button></form>
+  </div>
+  <form class="panel u-margin-top-14px" method="post" asp-page-handler="SaveDownloads">
+    <div class="field"><label><input type="checkbox" name="keepInBrowsers" value="true" checked="@Model.KeepInBrowsers"> Let people's browsers keep apps' big downloads on their own devices</label>
+      <span class="hint">On by default. An app's program file and the blocks of a big data file can take as much room as the app is big on every device that plays it, so a big game can use gigabytes. Each person sees what an app has kept and can clear it on the Launch page, under Status. Turning this off keeps nothing for the next app opened; every launch then downloads afresh. What a browser already holds stays until the person clears it.</span></div>
+    <button class="btn primary" type="submit">Save</button>
+  </form>
+</section>

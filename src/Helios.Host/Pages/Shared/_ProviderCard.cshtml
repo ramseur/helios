@@ -1,0 +1,133 @@
+@model ProviderCardModel
+@{
+    var row = Model.Row;
+    var manifest = row.Provider.Manifest;
+    if (manifest.Role == Helios.Providers.ProviderRoles.Framework && manifest.Framework is { } tool)
+    {
+        var space = Model.Space;
+        <article class="panel item">
+          <div>
+            <h3>
+              @manifest.DisplayName <span class="chip">Framework</span>
+              @if (!row.Provider.IsCompatible) { <span class="chip"><span class="dot bad"></span>Can't run here</span> }
+              else if (row.Installed.Count > 0) { <span class="chip"><span class="dot ok"></span>Installed</span> }
+              else { <span class="chip"><span class="dot warn"></span>Not installed</span> }
+              @if (!Model.Offered) { <span class="chip"><span class="dot warn"></span>Turned off for builds</span> }
+            </h3>
+            @if (manifest.LegalNotice is { } toolNotice) { <p>@toolNotice</p> }
+            <div class="kv">
+              <span class="chip">@manifest.License</span>
+              <span class="chip">Version <code>@tool.Version</code> (pinned)</span>
+              <span class="chip">About @FrameworkSpace.Size(tool.ApproxSizeBytes) installed</span>
+              <span class="chip">Builds apps and supplies libraries to engines; never runs them</span>
+            </div>
+            @if (space is not null)
+            {
+              <div class="u-margin-top-10px kv">
+                @if (space.Enough == true) { <span class="chip"><span class="dot ok"></span>Room for it: @FrameworkSpace.Size(space.FreeBytes!.Value) free, @FrameworkSpace.Size(space.NeededBytes) needed</span> }
+                else if (space.Enough == false) { <span class="chip"><span class="dot bad"></span>Not enough room: @FrameworkSpace.Size(space.FreeBytes!.Value) free, @FrameworkSpace.Size(space.NeededBytes) needed</span> }
+                else { <span class="chip"><span class="dot warn"></span>Free space couldn't be read</span> }
+                @if (space.PathTooLong) { <span class="chip"><span class="dot warn"></span>The install folder's path is long, and the installer has failed under long paths on Windows</span> }
+              </div>
+              <p class="u-margin-top-8px hint">Would install in <code>@space.InstallPath</code></p>
+            }
+            @foreach (var problem in row.Provider.Problems) { <p class="u-color-bad hint">@problem</p> }
+          </div>
+          @if (Model.Manage)
+          {
+            <div class="actions">
+              <a class="btn small" asp-page="/Admin/Library/Providers/Configure" asp-route-id="@manifest.Id">Configure</a>
+              <a class="btn small @(row.Installed.Count == 0 ? "primary" : null)" asp-page="/Admin/Library/Providers/Framework" asp-route-id="@manifest.Id">@(row.Installed.Count == 0 ? "Install" : "Manage")</a>
+            </div>
+          }
+        </article>
+        return;
+    }
+    var noChecksum = (manifest.Source.Integrity?.Digest ?? "github-api") == "none";
+}
+<article class="panel item">
+  <div>
+    <h3>
+      @manifest.DisplayName
+      @if (!row.Provider.IsCompatible) { <span class="chip"><span class="dot bad"></span>Can't run here</span> }
+      else if (row.Installed.Count == 0) { <span class="chip"><span class="dot warn"></span>Not installed</span> }
+      else { <span class="chip"><span class="dot ok"></span>Installed</span> }
+      <span class="chip">@(manifest.DefaultCategory ?? "App")</span>
+    </h3>
+    @if (manifest.LegalNotice is { } notice) { <p>@notice</p> }
+    <div class="kv">
+      <span class="chip">@manifest.License</span>
+      @if (noChecksum) { <span class="chip"><span class="dot warn"></span>Publisher offers no checksum: installs need your approval</span> }
+      else { <span class="chip"><span class="dot ok"></span>Checked against the publisher's checksum</span> }
+    </div>
+
+    @if (Model.Manage && Model.Update is { } update)
+    {
+      <div class="u-margin-top-10px kv">
+        @if (update.Error is not null) { <span class="chip"><span class="dot warn"></span>@update.Error</span> }
+        else if (update.UpdateAvailable) { <span class="chip"><span class="dot warn"></span>Newer version available: <code>@update.Latest</code></span> }
+        else { <span class="chip"><span class="dot ok"></span>Up to date (newest is <code>@update.Latest</code>)</span> }
+        <span class="hint">Checked @update.CheckedAt.ToLocalTime().ToString("MMM d, HH:mm")</span>
+      </div>
+    }
+
+    @foreach (var problem in row.Provider.Problems)
+    {
+      <p class="u-color-bad hint">@problem</p>
+    }
+
+    @if (row.Installed.Count == 0)
+    {
+      <p class="u-margin-top-12px hint">Not installed.</p>
+    }
+    else
+    {
+      <div class="u-margin-top-12px-gap-8px list">
+        @foreach (var version in row.Installed)
+        {
+          var pinnedElsewhere = !version.IsPinned && row.Installed.Any(v => v.IsPinned);
+          <div class="u-margin-0-align-items-center kv">
+            <span class="chip">Version <code>@version.Version</code></span>
+            @if (version.IsCurrent) { <span class="chip"><span class="dot ok"></span>Current</span> }
+            @if (version.IsPinned) { <span class="chip"><span class="dot warn"></span>Pinned</span> }
+            @if (version.Integrity == IntegrityLevel.PublisherChecksum) { <span class="chip"><span class="dot ok"></span>Checksum verified</span> }
+            else { <span class="chip"><span class="dot warn"></span>No publisher checksum: approved by an admin, fingerprint saved</span> }
+            @if (Model.Manage)
+            {
+              @if (!version.IsCurrent)
+              {
+                <form class="inline-form" method="post" asp-page="/Admin/Library/Providers/Install" asp-page-handler="Current" asp-route-id="@manifest.Id" asp-route-version="@version.Version">
+                  <button class="btn small" type="submit" disabled="@pinnedElsewhere" title="@(pinnedElsewhere ? "Unpin the pinned version first" : null)">Make current</button>
+                </form>
+              }
+              @if (version.IsCurrent)
+              {
+                <form class="inline-form" method="post" asp-page="/Admin/Library/Providers/Install" asp-page-handler="Pin" asp-route-id="@manifest.Id" asp-route-version="@version.Version" asp-route-pinned="@(!version.IsPinned)">
+                  <button class="btn small" type="submit" title="@(version.IsPinned ? "Allow newer versions again" : "Keep this version: no newer install and no switching until unpinned")">@(version.IsPinned ? "Unpin" : "Pin")</button>
+                </form>
+              }
+              @if (!version.IsCurrent)
+              {
+                <form class="inline-form" method="post" asp-page="/Admin/Library/Providers/Install" asp-page-handler="Remove" asp-route-id="@manifest.Id" asp-route-version="@version.Version" data-confirm="Delete this version's files? You can install it again later.">
+                  <button class="btn small danger" type="submit" disabled="@version.IsPinned" title="@(version.IsPinned ? "Unpin it first" : "Deletes this version's files from the providers folder")">Remove</button>
+                </form>
+              }
+            }
+          </div>
+          @if (Model.Manage && version.InstallPath.Length > 0)
+          {
+            <p class="u-margin-0 hint">Installed in <code>@version.InstallPath</code></p>
+          }
+        }
+      </div>
+    }
+  </div>
+  @if (Model.Manage && row.Provider.IsCompatible)
+  {
+    <div class="actions">
+      <form method="post" asp-page="/Admin/Library/Providers/Install" asp-page-handler="Prepare" asp-route-id="@manifest.Id">
+        <button class="btn small @(row.Installed.Count == 0 ? "primary" : null)" type="submit" disabled="@row.Installed.Any(v => v.IsPinned)" title="@(row.Installed.Any(v => v.IsPinned) ? "Pinned: unpin first to install a newer version" : null)">@(row.Installed.Count == 0 ? "Install latest" : "Install a newer version")</button>
+      </form>
+    </div>
+  }
+</article>

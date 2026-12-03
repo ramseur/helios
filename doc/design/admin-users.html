@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Users - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a aria-current="page" href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    
+<div class="topbar">
+  <h1>Users</h1><span class="spacer"></span>
+  <button class="btn primary" id="add" type="button">Add user</button>
+</div>
+<p class="section-note">People who can sign in to this host. Each person accepts the Legal Notice for themselves. Admins can add and remove users and make other people admins (any number); there is no email or password reset, so give new people a starter password in person.</p>
+
+<table class="table">
+  <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Added</th><th class="num">Actions</th></tr></thead>
+  <tbody>
+      <tr>
+        <td><div class="who"><span class="avatar">A</span>admin (you)</div></td>
+        <td><span class="chip"><span class="dot"></span>Admin</span></td>
+        <td>
+          <div class="kv" style="margin:0">
+ <span class="chip"><span class="dot ok"></span>Active</span>           </div>
+        </td>
+        <td>Nov 3, 2026</td>
+        <td class="num">
+          <button class="btn small" type="button" disabled title="You can't change your own role">Make member</button>
+          <button class="btn small" type="button" disabled title="Use Sign out everywhere in My settings">Sign out everywhere</button>
+          <button class="btn small danger" type="button" data-remove="1" data-name="admin" disabled="disabled" title="You can&#x27;t remove your own account">Remove</button>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="who"><span class="avatar">S</span>sam</div></td>
+        <td><span class="chip"><span class="dot"></span>Member</span></td>
+        <td>
+          <div class="kv" style="margin:0">
+ <span class="chip"><span class="dot ok"></span>Active</span>           </div>
+        </td>
+        <td>Nov 3, 2026</td>
+        <td class="num">
+          <button class="btn small" type="button">Make admin</button>
+          <button class="btn small" type="button" title="Ends their sessions on every device">Sign out everywhere</button>
+          <button class="btn small danger" type="button" data-remove="2" data-name="sam">Remove</button>
+        </td>
+      </tr>
+  </tbody>
+</table>
+
+<dialog id="add-dialog" aria-labelledby="add-h" data-open="false">
+  <form onsubmit="return false" method="post" novalidate action="#">
+    <h2 id="add-h">Add a user</h2>
+    <p class="hint" style="margin:0 0 16px">They will choose their own password the first time they sign in.</p>
+    <div class="field">
+      <label for="Input_UserName">User name</label>
+      <input autocomplete="off" placeholder="e.g. sam" required type="text" id="Input_UserName" name="Input.UserName" value="">
+      <span class="hint">3-64 letters, numbers, dots, dashes, or underscores.</span>
+    </div>
+    <div class="field">
+      <label for="Input_Role">Role</label>
+      <select id="Input_Role" name="Input.Role">
+        <option value="member" selected>Member</option>
+        <option value="admin">Admin</option>
+      </select>
+      <span class="hint">Admins can add and remove people, change roles, and manage the library, security and settings. A Member can only play. You can change this later in the list.</span>
+    </div>
+    <div class="field">
+      <label for="Input_Password">Starter password</label>
+      <div class="secret">
+        <input autocomplete="off" required type="text" id="Input_Password" name="Input.Password" value="">
+        <button class="btn" type="button" id="gen">Generate</button>
+        <button class="btn" type="button" id="copy">Copy</button>
+      </div>
+      <span class="hint">Shown only now. Share it in person, not in a group chat.</span>
+    </div>
+    <div class="formerr validation-summary-valid" data-valmsg-summary="true"><ul><li style="display:none"></li>
+</ul></div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="add-cancel">Cancel</button>
+      <button class="btn primary" type="submit">Add user</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="del-dialog" aria-labelledby="del-h">
+  <form onsubmit="return false" method="post" action="#">
+    <h2 id="del-h">Remove user?</h2>
+    <p class="hint" id="del-text" style="margin:0 0 6px"></p>
+    <p class="hint">They are signed out right away and can't sign in again. Their statements about owning or licensing apps are removed, and audit entries stay. Anything an app saved is in their own browser, not on Helios.</p>
+    <input type="hidden" name="id" id="del-id">
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="del-cancel">Cancel</button>
+      <button class="btn danger" type="submit">Remove user</button>
+    </div>
+  </form>
+</dialog>
+
+
+  </main>
+</div>
+
+  <script src="../../src/Helios.Host/wwwroot/js/users.js"></script>
+
+</body>
+</html>

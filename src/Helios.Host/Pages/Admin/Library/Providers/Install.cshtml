@@ -1,0 +1,53 @@
+@page
+@model Helios.Host.Pages.Admin.Library.Providers.InstallModel
+@{
+    ViewData["Title"] = "Confirm install";
+    ViewData["Nav"] = "admin-library";
+    var p = Model.Prepared!;
+    var verified = p.Integrity == IntegrityLevel.PublisherChecksum;
+}
+
+<div class="topbar"><h1>Manage Library</h1></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "providers" })
+<h2 class="state">Confirm install</h2>
+
+<section class="u-max-width-720px panel">
+  <h3>@Model.ProviderName <code>@p.Version</code></h3>
+  <p class="u-margin-top-8px section-note">
+    The file has been downloaded from the release page named in this program's Helios manifest and is waiting here. Nothing is installed or run until you confirm.
+  </p>
+  @if (Model.Repo is { } repo)
+  {
+    <p class="u-margin-top-12px section-note">Downloaded from <b><code>github.com/@repo</code></b>. Before you install, check that this is the project's official page, or the page its own website points to for downloads (the FFmpeg project, for one, publishes source only and links to other people's Windows builds). Copycat projects with the same names exist and some carry malware. Helios never asks you to turn off antivirus.</p>
+  }
+  <div class="kv">
+    <span class="chip">File <code>@p.AssetName</code></span>
+    <span class="chip">@($"{p.Size / 1024.0 / 1024.0:0.#} MB")</span>
+    @if (verified) { <span class="chip"><span class="dot ok"></span>Matches the publisher's checksum</span> }
+    else { <span class="chip"><span class="dot warn"></span>The publisher offers no checksum for this file</span> }
+  </div>
+  <p class="u-margin-top-12px hint">SHA-256 fingerprint of what was downloaded:</p>
+  <p><code class="u-word-break-break-all">@p.Sha256</code></p>
+
+  @foreach (var warning in p.Warnings)
+  {
+    <p class="flash err">@warning</p>
+  }
+
+  <form method="post" asp-page-handler="Commit" novalidate>
+    <input type="hidden" asp-for="PreparedId">
+    @if (p.RequiresApproval)
+    {
+      <label class="consent">
+        <input asp-for="Approve" type="checkbox">
+        <span>I approve installing this exact file (fingerprint above). Helios will remember the fingerprint and refuse a different file for this version later.</span>
+      </label>
+    }
+    <div asp-validation-summary="All" class="formerr"></div>
+    <div class="u-display-flex-gap-10px">
+      <button class="btn primary" type="submit">Install</button>
+      <button class="btn" type="submit" asp-page-handler="Cancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+  <p class="u-margin-top-14px hint">After unpacking, Helios checks every file against the package's own list and that each WebAssembly file is well formed. Nothing is run on this host.</p>
+</section>

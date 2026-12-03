@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Helios.Apps\Helios.Apps.csproj" />
+    <ProjectReference Include="..\..\src\Helios.Domain\Helios.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Helios.Host\Helios.Host.csproj" />
+    <ProjectReference Include="..\..\src\Helios.Providers.Abstractions\Helios.Providers.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Helios.Providers.Runtime\Helios.Providers.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>

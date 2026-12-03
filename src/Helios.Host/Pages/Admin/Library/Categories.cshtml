@@ -1,0 +1,50 @@
+@page
+@model Helios.Host.Pages.Admin.Library.CategoriesModel
+@{
+    ViewData["Title"] = "Manage Library: Categories";
+    ViewData["Nav"] = "admin-library";
+}
+
+<div class="topbar"><h1>Manage Library</h1></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "categories" })
+
+<h2 class="state">Add a category</h2>
+<p class="section-note">Categories are how apps are grouped and filtered on the Library page. Rename them, add your own, or move apps between them. Nothing here touches your files.</p>
+<form class="u-max-width-720px panel" method="post" asp-page-handler="Add">
+  <div class="field"><label for="NewName">Name</label><input id="NewName" name="NewName" value="@Model.NewName" placeholder="e.g. Utilities" maxlength="24" autocomplete="off" required></div>
+  @if (!ModelState.IsValid) { <div class="formerr" role="alert">@foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors)) { <p>@e.ErrorMessage</p> }</div> }
+  <button class="btn primary" type="submit">Add category</button>
+</form>
+
+<h2 class="u-margin-top-40px state">Categories</h2>
+<table class="table">
+  <thead><tr><th>Category</th><th>Apps</th><th class="num">Actions</th></tr></thead>
+  <tbody>
+    @foreach (var row in Model.Rows)
+    {
+      <tr>
+        <td>
+          <form method="post" asp-page-handler="Rename" asp-route-id="@row.Category.Id" class="u-display-flex-gap-8px-align-items-center">
+            <input class="u-max-width-220px name-input" name="name" value="@row.Category.Name" maxlength="24" aria-label="Category name" required>
+            <button class="btn small" type="submit">Rename</button>
+          </form>
+        </td>
+        <td>@row.Apps</td>
+        <td class="num">
+          @if (row.Apps > 0 && Model.Rows.Count > 1)
+          {
+            <form method="post" asp-page-handler="Move" asp-route-id="@row.Category.Id" class="u-display-inline-flex-gap-6px-al-7c4b">
+              <select name="to" aria-label="Move its apps to">
+                @foreach (var other in Model.Rows.Where(r => r.Category.Id != row.Category.Id)) { <option value="@other.Category.Id">@other.Category.Name</option> }
+              </select>
+              <button class="btn small" type="submit">Move its apps</button>
+            </form>
+          }
+          <form method="post" asp-page-handler="Remove" asp-route-id="@row.Category.Id" class="u-display-inline">
+            <button class="btn small danger" type="submit" disabled="@(row.Apps > 0 || Model.Rows.Count <= 1)" title="@(row.Apps > 0 ? "Move its apps to another category first" : Model.Rows.Count <= 1 ? "Helios needs at least one category" : null)">Remove</button>
+          </form>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

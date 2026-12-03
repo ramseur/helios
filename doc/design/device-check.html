@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Check this device - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<main class="center">
+<div style="width:min(560px, calc(100vw - 32px));box-sizing:border-box">
+  <a class="brand"><span class="mark"></span><span>Helios</span></a>
+  <h1>Is this device ready?</h1>
+  <p class="lead">Open this page on the phone, tablet, TV or PC you want to use Helios on. It checks what apps need, here, in this browser.</p>
+
+  <p class="annot"><b>Design (2026-11-25), built 2026-11-25</b> at <code>/Check</code> (the QR code is backlog). Reached from <b>Check a device</b> on Admin &gt; Security, which shows this address (and a QR code to scan with a phone). It needs no sign-in, because it shows nothing private: only what this browser can do and whether the addresses work. Drawn here as a phone on the home Wi-Fi, opening the public address.</p>
+
+  <section class="panel">
+    <dl class="facts">
+      <dt>Secure connection</dt><dd><span class="chip"><span class="dot ok"></span>Yes</span> https, and this browser trusts the certificate</dd>
+      <dt>Apps' address</dt><dd><span class="chip"><span class="dot ok"></span>Reachable</span> https://[2600:1f18:4a::5]:6200</dd>
+      <dt>Threads (shared memory)</dt><dd><span class="chip"><span class="dot ok"></span>Yes</span></dd>
+      <dt>Large memory (Memory64)</dt><dd><span class="chip"><span class="dot ok"></span>Yes</span></dd>
+      <dt>WebGPU</dt><dd><span class="chip"><span class="dot ok"></span>Yes</span></dd>
+      <dt>Keeping big downloads</dt><dd><span class="chip"><span class="dot ok"></span>Yes</span> about 9 GB allowed</dd>
+      <dt>Controllers</dt><dd><span class="chip"><span class="dot ok"></span>Supported</span> press a button on one to see it here</dd>
+    </dl>
+    <div class="test-result ok" role="status" style="margin-top:16px"><span class="dot ok"></span><div><b>This device is ready.</b> Sign in to open your apps.</div></div>
+    <a class="btn primary" href="login.html" style="margin-top:14px">Sign in</a>
+  </section>
+
+  <h2 class="state">State: something is missing</h2>
+  <section class="panel">
+    <dl class="facts">
+      <dt>Secure connection</dt><dd><span class="chip"><span class="dot bad"></span>No</span> opened over plain http</dd>
+      <dt>Apps' address</dt><dd><span class="chip"><span class="dot warn"></span>Not checked</span> needs a secure connection first</dd>
+      <dt>Threads (shared memory)</dt><dd><span class="chip"><span class="dot bad"></span>No</span></dd>
+    </dl>
+    <div class="test-result bad" role="status" style="margin-top:16px"><span class="dot bad"></span><div><b>Open Helios at https://203.0.113.5:5443 instead.</b> Over plain http, apps here cannot use threads, WebGPU or saved downloads, and the sign-in travels unprotected.</div></div>
+  </section>
+  <p class="annot">Each failure says what to do in one line: open the https address; on the home network certificate, "this device does not trust Helios's certificate yet: ask the admin for the authority certificate"; for an unreachable apps' address, "the app ports are not forwarded, or this network cannot reach IPv6"; for a missing feature, "this browser does not have it: try a newer Chrome, Edge or Firefox".</p>
+
+  <p class="hint" style="text-align:center;margin-top:14px">Design shortcut: <a href="admin-secure.html">back to Security</a></p>
+</div>
+</main>
+</body>
+</html>

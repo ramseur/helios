@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Build from source - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span></div>
+<nav class="subtabs" aria-label="Manage Library sections">
+  <a href="manage-apps.html">Apps<span class="count">3</span></a>
+  <a href="catalog.html">Catalog<span class="count">4</span></a>
+  <a aria-current="page" href="build-app.html">Build</a>
+  <a  href="manage-providers.html">Providers<span class="count">3</span></a>
+  <a href="manage-categories.html">Categories<span class="count">3</span></a>
+</nav>
+
+<div class="build-grid">
+<section class="build-col">
+<h2 class="state">Set up a folder as an app</h2>
+<p class="section-note">You have the finished web app: a folder of files with a page to open and a WebAssembly file, for example a web build downloaded from its makers. Helios looks inside, asks a few short questions and writes the file it needs. Nothing is compiled.</p>
+
+<form onsubmit="return false" method="post" action="#">
+  <label for="SetupFolder">App folder</label>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><input id="SetupFolder" name="SetupFolder" type="text" value="" readonly placeholder="No folder chosen" style="flex:1"><a class="btn" href="choose-folder.html">Choose folder</a></div>
+  <p class="hint" style="margin:6px 0 0">The folder that holds the app's files, on this host. Helios only reads it until you tick that it may add one file.</p>
+  <p class="hint" style="margin:6px 0 0"><b>Where it runs from:</b> this folder, where it is. Nothing is copied. Helios serves its files to each person's browser from here, read-only, so if you move or delete the folder the app stops.</p>
+  <div style="display:flex;gap:10px;margin-top:14px"><a class="btn primary" href="pack-folder.html">Set up this folder</a></div>
+</form>
+</section>
+<section class="build-col">
+<h2 class="state" id="source">Build from source</h2>
+<p class="section-note">Builds a C or C++ project you <strong>own or are licensed to build and serve</strong> into a WebAssembly app, with Emscripten. The project needs a <code>helios-build.json</code> that says what to compile; Helios assembles the compiler command itself from it and accepts only files inside the project. The build runs in a folder of its own and the exact source is kept beside the result. <strong>This is not a sandbox</strong>: the compiler runs as the account Helios runs as, so build only code you trust.</p>
+
+<form onsubmit="return false" method="post" action="#">
+  <label for="ProjectFolder">Project folder</label>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><input id="ProjectFolder" name="ProjectFolder" type="text" value="" readonly placeholder="No folder chosen" style="flex:1"><a class="btn" href="choose-folder.html">Choose folder</a></div>
+  <p class="hint" style="margin:6px 0 0">The folder that holds <code>helios-build.json</code>, on this host. Helios copies it; the original is never changed.</p>
+  <p class="hint" style="margin:6px 0 0"><b>Where it runs from:</b> Helios builds in a folder of its own, and the finished app runs from there, not from your project. Your project is not changed, and its source is kept beside the result.</p>
+  <div style="display:flex;gap:10px;margin-top:14px"><a class="btn primary" href="build-progress.html">Build</a></div>
+</form>
+</section>
+</div>
+
+<p class="annot" style="margin-top:24px"><b>Design note (2026-11-29).</b> <b>Build is a tab of Manage Library, and it is the start of Dev Studio:</b> every operation that makes an app goes here, and if it works well a separate Dev Studio will not be needed. Today it holds the two sections above. As it grows it takes on what was planned for Dev Studio: getting a project from GitHub, more kinds of project (CMake, Make), the tools they need, a list of recent builds with their logs, and clear progress and errors. Backlog, not drawn.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

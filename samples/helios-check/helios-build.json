@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "recipe": "emcc",
+  "name": "Helios Check",
+  "version": "1.0.0",
+  "publisher": "Helios",
+  "license": "CC0-1.0",
+  "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "sourceUrl": "https://github.com/ramseur/helios",
+  "notices": "NOTICE.txt",
+  "network": [],
+  "emcc": {
+    "sources": ["src/main.c"],
+    "optimize": "O2",
+    "memoryGrowth": true,
+    "maximumMemoryMb": 2048,
+    "shell": "web/shell.html"
+  }
+}

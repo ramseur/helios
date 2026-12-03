@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Catalog - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar"><h1>Manage Library</h1><span class="spacer"></span></div>
+<nav class="subtabs" aria-label="Manage Library sections">
+  <a href="manage-apps.html">Apps<span class="count">3</span></a>
+  <a aria-current="page" href="catalog.html">Catalog<span class="count">4</span></a>
+  <a href="build-app.html">Build</a>
+  <a href="manage-providers.html">Providers<span class="count">3</span></a>
+  <a href="manage-categories.html">Categories<span class="count">3</span></a>
+</nav>
+
+<h2 class="state">Catalog</h2>
+<p class="section-note">Apps Helios can fetch from their makers' own sites. Helios downloads every file itself and checks each one against a checksum that ships with Helios, then shows you exactly what it found. <strong>Nothing is added until you approve it</strong>, and each person who opens an app still states that they own or license it. The list comes with Helios and changes when Helios is updated.</p>
+
+<div class="catalog-bar" role="search">
+  <label class="search"><span class="sr-only">Search the catalog</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input type="search" placeholder="Search the catalog">
+  </label>
+  <div class="tabs" role="group" aria-label="Filter by category">
+    <button class="tab" type="button" aria-pressed="true">All <span class="count">4</span></button>
+    <button class="tab" type="button" aria-pressed="false">App <span class="count">1</span></button>
+    <button class="tab" type="button" aria-pressed="false">Game <span class="count">1</span></button>
+    <button class="tab" type="button" aria-pressed="false">Emulator <span class="count">2</span></button>
+  </div>
+  <label class="cat-status"><span class="sr-only">Show</span>
+    <select aria-label="Show"><option>Available</option><option>Added</option><option selected>All</option></select>
+  </label>
+  <span class="hint cat-count">2 available, 2 added</span>
+</div>
+
+<table class="table cat-table">
+  <thead><tr><th>App</th><th>What it is</th><th class="num">Size</th><th>License</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+      <tr class="cat-row">
+        <td><b>Warzone 2100</b> <span class="chip">Game</span></td>
+        <td class="cat-line">The Warzone 2100 Project's own web build of its real-time strategy game.</td>
+        <td class="num">84 MB</td>
+        <td title="GPL-2.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0 AND OFL-1.1 AND BSL-1.0">GPL-2.0-or-later and 4 more</td>
+        <td><span class="chip"><span class="dot ok"></span>Available</span></td>
+        <td class="num"><a class="btn small primary" href="catalog-add.html">Add</a></td>
+      </tr>
+      <tr class="cat-row">
+        <td><b>N64Wasm</b> <span class="chip">Emulator</span></td>
+        <td class="cat-line">A Nintendo 64 emulator that runs in the browser. You bring your own games.</td>
+        <td class="num">3 MB</td>
+        <td>MIT</td>
+        <td><span class="chip"><span class="dot ok"></span>Added</span></td>
+        <td class="num"><a class="btn small" href="manage-apps.html">View</a></td>
+      </tr>
+      <tr class="cat-row">
+        <td><b>TabStationToo</b> <span class="chip">Emulator</span></td>
+        <td class="cat-line">A PlayStation 2 emulator (PCSX2) that runs in the browser. You bring your own BIOS and games.</td>
+        <td class="num">16 MB</td>
+        <td title="GPL-3.0-or-later AND OFL-1.1 AND MIT">GPL-3.0-or-later and 2 more</td>
+        <td><span class="chip"><span class="dot ok"></span>Added</span></td>
+        <td class="num"><a class="btn small" href="manage-apps.html">View</a></td>
+      </tr>
+      <tr class="cat-row">
+        <td><b>Helios Check</b> <span class="chip">App</span></td>
+        <td class="cat-line">Helios's own test app: shows whether this browser and this host can run apps well. Uses no camera, microphone or network.</td>
+        <td class="num">52 KB</td>
+        <td>CC0-1.0</td>
+        <td><span class="chip"><span class="dot ok"></span>Available</span></td>
+        <td class="num"><a class="btn small primary" href="catalog-add.html">Add</a></td>
+      </tr>
+  </tbody>
+</table>
+<p class="hint cat-foot">Showing 1 to 4 of 4. A pager (25 to a page, with page numbers) only appears when a list is longer than that.</p>
+
+<p class="annot" style="margin-top:20px"><b>Design note (2026-11-30).</b> <b>The first Catalog entries are the apps already in this Helios (Warzone 2100, N64Wasm, TabStationToo) and Helios Check, the test app that used to be offered on the Apps tab.</b> Their names, sizes and descriptions are real; <b>the TabStationToo license is a placeholder</b> (the exact identifier is not settled). Warzone 2100 is drawn as Available so the <a href="catalog-add.html">Add page</a> can be reached; it is also shown in the Apps tab in the other mocks. The Catalog is a tab of Manage Library beside Apps, Build, Providers and Categories, because adding apps is an admin job and people who are not admins never see it. <b>Built to be read without scrolling:</b> one line to a row; the search, the category buttons and the Show list stay at the top while the rows scroll; <b>Show</b> starts on <b>Available</b>, so what is already added is out of the way (drawn here on All, to show every state). An entry is <b>Available</b>, <b>Added</b> (it links to the Apps tab) or blocked, with the reason in its status (not enough room, a missing tool such as <a href="manage-providers.html">Emscripten</a>). <b>Helios Check is not downloaded:</b> it ships beside Helios, so adding it checks that copy against its fingerprint. The list ships with Helios, so it has no refresh button. Built for a few dozen entries; up to a few hundred it stays usable with the search and filters; beyond that a pager appears, and browsing thousands of projects is the job of the desktop Catalog app. A detail under each row, and entries that need files the owner already has, are backlog.</p>
+
+  </main>
+</div>
+
+</body>
+</html>

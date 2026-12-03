@@ -1,0 +1,306 @@
+@page
+@model Helios.Host.Pages.Admin.SecureModel
+@{
+    ViewData["Title"] = "Security";
+    ViewData["Nav"] = "admin-secure";
+    var auto = Model.Auto;
+    var info = Model.Info;
+    var isIp = Model.Reach == "ip";
+    var totalPorts = Math.Max(Model.Ranges.Http?.Count ?? 0, Model.Ranges.Https?.Count ?? 0);
+    var ranges = string.Join(", ", new[] { Model.Ranges.Https is { } s ? $"https {s}" : null, Model.Ranges.Http is { } h ? $"http {h}" : null }.Where(r => r is not null));
+    var testOnly = auto.CertificateIsAutomatic && auto.UseStaging;
+}
+
+<div class="topbar"><h1>Security</h1></div>
+<p class="section-note wide">HTTPS (SSL) is what lets phones, TVs, consoles and other PCs use Helios safely, and what gives apps their fastest features there (threads and shared memory, WebGPU, saved downloads, controllers). On this PC, <code>localhost</code> always works without it.</p>
+
+<div class="sec-page">
+@if (Model.Result is { } result)
+{
+  <div class="test-result @(result.Tone)" role="status"><span class="dot @(result.Tone)"></span><div>@result.Text</div></div>
+}
+@if (Model.Attention is { } attention)
+{
+  <div class="test-result bad" role="alert"><span class="dot bad"></span><div><b>@attention</b>
+    @if (auto.Enabled) { <form method="post" asp-page-handler="AutoGet" class="u-display-inline"><button class="btn small" type="submit">Renew now</button></form> }</div></div>
+}
+
+<h2 class="state">Status</h2>
+<section class="panel">
+  @if (Model.ShareUrl is { } share)
+  {
+    <p class="sec-lead hint">Other devices open Helios at</p>
+    <p class="sec-address path" id="share-url">@share</p>
+    <div class="sec-actions">
+      <button class="btn" type="button" data-copy="share-url">Copy the address</button>
+      <a class="btn" asp-page="/Check">Check a device</a>
+      <form method="post" asp-page-handler="Test"><button class="btn" type="submit" title="Asks the secure port for its certificate, the way another device would">Test</button></form>
+      @if (auto.Enabled) { <form method="post" asp-page-handler="AutoGet"><button class="btn" type="submit">Renew now</button></form> }
+      <a class="btn" href="#reach">Change how people reach Helios</a>
+    </div>
+  }
+  else
+  {
+    <p class="sec-lead hint">Other devices</p>
+    <p class="sec-address">@(info is null ? "Not set up yet" : info.Expired(Model.Now) ? "The certificate has expired" : "The secure port is not open")</p>
+    <p class="hint">Other devices can open pages over plain http, but apps there lose threads, WebGPU and saved downloads, and passwords travel unprotected. <a href="#reach">Set up HTTPS below</a>.</p>
+  }
+  <dl class="facts">
+    <dt>Reached by</dt><dd>@(Model.Current switch { "ip" => "This network's public IP address", "domain" => "Your domain name", "home" => "The home network certificate", "own" => "A certificate you installed", _ => "Only this PC" })</dd>
+    <dt>Secure port</dt><dd>@(info is null ? "Off: no certificate is installed" : Model.Listening ? $"Listening on port {Model.Port}" : $"Port {Model.Port} is used by another program")</dd>
+    @if (info is not null)
+    {
+      <dt>Certificate</dt><dd>@(Model.HomeInUse ? "From the home network authority" : auto.CertificateIsAutomatic ? "From Let's Encrypt" : info.SelfSigned ? "Self-signed" : "Installed by an admin"), for @string.Join(", ", info.Names)
+        @if (testOnly) { <span class="chip"><span class="dot warn"></span>Test certificate: browsers will not trust it</span> }
+        else if (info.SelfSigned) { <span class="chip"><span class="dot warn"></span>Itself (self-signed): browsers will warn until it is trusted on each device</span> }
+        else if (Model.HomeInUse) { <span class="chip"><span class="dot warn"></span>Trusted where the authority is installed</span> }
+        else if (auto.CertificateIsAutomatic) { <span class="chip"><span class="dot ok"></span>Trusted by every device</span> }
+        else { <span class="chip">Issued by @info.Issuer</span> }
+      </dd>
+      <dt>Valid until</dt><dd>@info.NotAfter.ToLocalTime().ToString("yyyy-MM-dd HH:mm")@(info.NotAfter - info.NotBefore < TimeSpan.FromDays(10) ? " (certificates for an IP address last about six days)" : "")
+        @if (info.Expired(Model.Now)) { <span class="chip"><span class="dot bad"></span>Expired</span> }
+        else if (info.ExpiresSoon(Model.Now) && !auto.CertificateIsAutomatic) { <span class="chip"><span class="dot warn"></span>Expires soon</span> }
+        else { <span class="chip"><span class="dot ok"></span>In date</span> }
+      </dd>
+      @if (auto.Enabled && auto.CertificateIsAutomatic)
+      {
+        <dt>Next renewal</dt><dd>Around @Helios.Host.Acme.AcmeRules.RenewsAround(info).ToLocalTime().ToString("yyyy-MM-dd HH:mm"), by itself. Every renewal is in the <a asp-page="/Admin/Audit/Index">Audit log</a></dd>
+      }
+      @if (!Model.ChainAssembled) { <dt>Chain</dt><dd><span class="chip"><span class="dot warn"></span>This computer could not assemble the certificate chain, so only the certificate itself is sent. Some browsers may warn until the intermediate certificates are available.</span></dd> }
+    }
+    <dt>Apps open at</dt><dd>
+      @if (Model.AppsAt is { } apps && Uri.TryCreate(apps, UriKind.Absolute, out var appsUri))
+      {
+        @(Model.AppsOwnHost ? appsUri.Host : "The same address")<text>, </text>@(totalPorts > 0 ? $"each on its own port: {ranges} ({Model.PortsInUse} of {totalPorts} in use)" : "on one shared port")
+        <span class="chip"><span class="dot @(Model.AppsOwnHost ? "ok" : "warn")"></span>@(Model.AppsOwnHost ? "Separate from your sign-in" : "Kept apart by ports")</span>
+      }
+      else if (totalPorts > 0) { @($"Each on its own port: {ranges} ({Model.PortsInUse} of {totalPorts} in use)") }
+      else { <text>One shared address: app ports are off (below)</text> }
+    </dd>
+    <dt>On this PC</dt><dd class="path">http://localhost always works</dd>
+  </dl>
+</section>
+
+<h2 class="state" id="reach">How will people reach Helios?</h2>
+<section class="panel">
+  <div class="reach-list">
+    @foreach (var (way, title, note) in new[]
+    {
+        ("local", "Only on this PC", "Open http://localhost. Nothing to set up. Other devices can open pages, but apps there lose threads, WebGPU and saved downloads."),
+        ("ip", "Over the internet, with this network's public IP address", "Trusted by every device, TVs and consoles too, with nothing to install and no domain to buy. Let's Encrypt issues it; it lasts about six days and Helios renews it by itself."),
+        ("domain", "With my own domain name", "The same, for a domain you own that points at this network (for example helios.example.com). The certificate lasts 90 days."),
+        ("home", "On my home network only, not the internet", "Helios makes a small certificate authority of its own; you install it once on each device. Devices that cannot install one (most TVs and consoles) will not work this way."),
+    })
+    {
+      <a class="reach-option @(Model.Reach == way ? "chosen" : "")" href="?reach=@way#reach" aria-current="@(Model.Reach == way ? "true" : null)"><b>@title</b>
+        @if (way == "ip") { <span class="chip"><span class="dot ok"></span>Recommended</span> }
+        @if (way == Model.Current) { <span class="chip"><span class="dot ok"></span>In use now</span> }
+        <span class="hint">@note</span></a>
+    }
+  </div>
+  <p class="hint">Your own certificate file, or a reverse proxy in front of Helios: see Advanced below.</p>
+  <hr class="sec-rule">
+
+  @if (Model.Reach is "ip" or "domain")
+  {
+    <h3>@(isIp ? "Set up the public IP address" : "Set up your domain name")</h3>
+    @if (auto.Enabled)
+    {
+      <dl class="facts">
+        <dt>@(System.Net.IPAddress.TryParse(auto.Domain, out _) ? "Address" : "Domain")</dt><dd>@auto.Domain @if (auto.UseStaging) { <span class="chip"><span class="dot warn"></span>Test servers: certificate not trusted by browsers</span> }</dd>
+        <dt>Challenge port</dt><dd>@(Model.AcmeListening ? $"Listening on port {Model.AcmePort}" : $"Port {Model.AcmePort} is used by another program")</dd>
+        <dt>Certificate</dt><dd>@(auto.CertificateIsAutomatic ? "From Let's Encrypt, renews itself" : "None from Let's Encrypt yet")</dd>
+        @if (auto.LastAttemptAt is { } at)
+        {
+          <dt>Last try</dt><dd><span class="chip"><span class="dot @(auto.LastAttemptOk == true ? "ok" : "bad")"></span>@at.ToLocalTime().ToString("MMM d, HH:mm")</span> @auto.LastAttemptMessage</dd>
+        }
+      </dl>
+      <div class="sec-actions u-margin-top-12px">
+        @if (testOnly)
+        {
+          <form method="post" asp-page-handler="Real"><button class="btn primary" type="submit">Get the real certificate</button></form>
+        }
+        <form method="post" asp-page-handler="AutoGet"><button class="btn @(testOnly ? "" : "primary")" type="submit">@(auto.CertificateIsAutomatic ? "Renew now" : "Get certificate now")</button></form>
+        <form method="post" asp-page-handler="AutoOff" data-confirm="Turn off automatic certificates? The current certificate keeps working until it expires, but it will not renew."><button class="btn" type="submit">Turn off</button></form>
+      </div>
+      <p class="hint">Getting a certificate takes up to a minute while Let's Encrypt checks the address. To change the address or email, turn this off and set it up again.</p>
+    }
+    else
+    {
+      <form method="post" asp-page-handler="Setup" class="setup-steps">
+        <input type="hidden" name="Reach" value="@Model.Reach">
+        <section class="setup-step">
+          <span class="setup-num">1</span>
+          <div class="setup-body">
+            <h4>@(isIp ? "This network's public IP address" : "Your domain name")</h4>
+            <div class="setup-cols">
+              <div class="field"><label for="AutoDomain">@(isIp ? "Public IP address" : "Domain name")</label>
+                <input id="AutoDomain" name="AutoDomain" value="@Model.AutoDomain" placeholder="@(isIp ? "203.0.113.5" : "helios.example.com")" autocomplete="off" required>
+                <span class="hint">@(isIp ? "Your router's status page shows it (often called WAN or Internet address). Helios does not ask an outside service for it. A private address such as 192.168.1.20 will not work." : "A domain you own, pointing at this network's public IP address. A local name such as helios.local will not work.")</span></div>
+              @if (isIp)
+              {
+                <div class="field"><label>This PC's public IPv6 address</label>
+                  @if (Model.Ipv6 is { } v6)
+                  {
+                    <code class="setup-value">@v6</code>
+                    <span class="hint">Found on this PC. It goes on the certificate too, and apps will open there, each on its own host. For that, also let port 80, port @Model.Port and the https app ports in to this PC over IPv6 on the router.</span>
+                  }
+                  else
+                  {
+                    <span class="hint">No public IPv6 address on this PC: apps will share the address above, each on its own port.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="setup-step">
+          <span class="setup-num">2</span>
+          <div class="setup-body">
+            <h4>On your router, forward these ports to this PC@(Model.Lan is { } lan ? Html.Raw(" <code>" + System.Net.WebUtility.HtmlEncode(lan.ToString()) + "</code>") : null)</h4>
+            <table class="table">
+              <thead><tr><th>Router port</th><th>To this PC</th><th>What it is for</th></tr></thead>
+              <tbody>
+                <tr><td>80</td><td>@Model.AcmePort</td><td>Let's Encrypt's check, every few days. It answers nothing else</td></tr>
+                <tr><td>@Model.Port</td><td>@Model.Port</td><td>Helios itself</td></tr>
+                @if (Model.Ranges.Https is { } appRange) { <tr><td class="nowrap">@appRange</td><td class="nowrap">@appRange</td><td>Apps, one port each</td></tr> }
+              </tbody>
+            </table>
+            <p class="hint">Devices at home that open the public address need a router that loops the connection back (most do). Keep the ports closed if you only use Helios on this PC.</p>
+          </div>
+        </section>
+
+        <section class="setup-step">
+          <span class="setup-num">3</span>
+          <div class="setup-body">
+            <h4>Get the certificate</h4>
+            <div class="setup-cols">
+              <div class="field"><label for="AutoEmail">Email (optional)</label><input id="AutoEmail" name="AutoEmail" type="email" value="@Model.AutoEmail" autocomplete="off"><span class="hint">Let's Encrypt writes here if renewal ever fails.</span></div>
+              <div>
+                <div class="field"><label><input type="checkbox" name="AutoTerms" value="true" checked="@Model.AutoTerms"> I agree to the <a href="https://letsencrypt.org/repository/" target="_blank" rel="noopener noreferrer">Let's Encrypt Subscriber Agreement</a></label></div>
+                <div class="field"><label><input type="checkbox" name="AutoTest" value="true" checked="@(Model.AutoTest || Request.Method == "GET" && auto.LastAttemptAt is null)"> Try Let's Encrypt's test servers first</label><span class="hint">Recommended the first time: it proves the port forwarding works. The test certificate is not trusted, and none of the real limits are used.</span></div>
+              </div>
+            </div>
+            <button class="btn primary" type="submit">Get certificate</button>
+            <p class="hint u-margin-10px-0-0">This opens the challenge port (@Model.AcmePort) straight away and asks Let's Encrypt, which takes up to a minute.</p>
+          </div>
+        </section>
+      </form>
+    }
+  }
+  else if (Model.Reach == "home")
+  {
+    <h3>Set up the home network certificate</h3>
+    await HomeSection();
+  }
+  else
+  {
+    <h3>Only on this PC</h3>
+    <p class="hint">Open Helios at <code>http://localhost</code> on this PC. Nothing else is needed.</p>
+    @if (auto.Enabled || Model.NetRedirect || Model.NetHsts)
+    {
+      <form method="post" asp-page-handler="LocalOnly" data-confirm="Stop automatic certificates and turn off the redirect and HSTS? The installed certificate keeps working until you remove it.">
+        <button class="btn" type="submit">Use Helios only on this PC</button>
+        <span class="hint">Stops renewals and turns off the redirect and HSTS. An installed certificate stays until you remove it under Advanced.</span>
+      </form>
+    }
+  }
+</section>
+
+<h2 class="state" id="ports">App ports</h2>
+<p class="section-note">Each app opens on its own port, so apps cannot read each other's saves. Helios opens and secures these ports itself; there is nothing to set up for HTTPS. One port per app, so the number of ports is the number of apps.</p>
+<form class="panel" method="post" asp-page="/Admin/AppPorts" asp-page-handler="Save">
+  <div class="field"><label for="HttpPorts">Ports for plain http</label><input id="HttpPorts" name="HttpPorts" value="@Model.Ranges.Http" placeholder="5200-5219" autocomplete="off" class="sec-narrow">
+    <span class="hint">Helios opens these when it starts, so a changed http range takes a restart.</span></div>
+  <div class="field"><label for="HttpsPorts">Ports for https</label><input id="HttpsPorts" name="HttpsPorts" value="@Model.Ranges.Https" placeholder="6200-6219" autocomplete="off" class="sec-narrow">
+    <span class="hint">These open and close while Helios runs, whenever a certificate is installed. Clear both boxes to turn separate ports off.</span></div>
+  <p class="hint"><span class="dot @(totalPorts > 0 ? "ok" : "warn")"></span> @(totalPorts > 0 ? $"{Model.PortsInUse} of {totalPorts} in use." : "Separate ports are off: every app shares one address and its browser storage.")</p>
+  <div class="sec-actions"><button class="btn primary" type="submit">Save</button><a class="btn" asp-page="/Admin/AppPorts">Check ports</a></div>
+</form>
+
+<details class="alt-path sec-advanced">
+<summary><b>Advanced</b>: your own certificate, the home network certificate, redirect and HSTS, reverse proxies</summary>
+
+<h2 class="state">@(info is null ? "Install a certificate" : "Replace the certificate")</h2>
+<p class="section-note">Upload a certificate you already have: a <code>.pfx</code> or <code>.p12</code> file with its password, or a PEM certificate (<code>.pem</code>, <code>.crt</code>) together with its private key file (<code>.key</code>, <code>.pem</code>). The certificate must be in date and name the address people will use, and the address apps open at. Helios keeps its own protected copy and never shows the private key. An uploaded certificate is yours to renew.</p>
+<form class="panel" method="post" asp-page-handler="Upload" enctype="multipart/form-data">
+  <div class="field"><label for="Certificate">Certificate file</label><input id="Certificate" name="Certificate" type="file" accept=".pfx,.p12,.pem,.crt,.cer" required></div>
+  <div class="field"><label for="Key">Private key file (only for a PEM certificate)</label><input id="Key" name="Key" type="file" accept=".key,.pem"></div>
+  <div class="field"><label for="Password">Password (only for a .pfx or .p12)</label><input id="Password" name="Password" type="password" autocomplete="off"></div>
+  <button class="btn primary" type="submit">@(info is null ? "Install certificate" : "Replace certificate")</button>
+  <p class="u-margin-10px-0-0 hint">Run Helios as a normal user, and keep the secure port closed on your router unless you want to use Helios away from home.</p>
+</form>
+@if (info is not null)
+{
+  <form method="post" asp-page-handler="Remove" data-confirm="Remove the certificate? The secure ports close straight away." class="u-margin-top-12px"><button class="btn danger" type="submit">Remove the certificate</button></form>
+}
+
+@if (Model.Reach != "home")
+{
+  <h2 class="state">Home network certificate (no domain needed)</h2>
+  await HomeSection();
+}
+
+<h2 class="state">Redirect, HSTS and reverse proxy</h2>
+<p class="section-note">These apply as soon as you save; no restart.</p>
+<form class="panel" method="post" asp-page-handler="NetSave">
+  <div class="field"><label><input type="checkbox" name="NetRedirect" value="true" checked="@Model.NetRedirect"> Send plain <code>http://</code> visits from other devices to the secure address. A visit to <code>localhost</code> on this PC is never redirected, so you cannot lock yourself out.</label></div>
+  <div class="field"><label><input type="checkbox" name="NetHsts" value="true" checked="@Model.NetHsts"> Tell browsers to use only HTTPS for this address for six months (HSTS). Only for a certificate every device trusts (Let's Encrypt or your own); not for the home network certificate, because a device without the authority could then not open Helios at all.</label></div>
+  <div class="field"><label for="NetProxies">Reverse proxies to trust (optional)</label><textarea id="NetProxies" name="NetProxies" rows="3" placeholder="127.0.0.1&#10;192.168.1.5&#10;10.0.0.0/8" class="u-width-100pc">@Model.NetProxies</textarea>
+    <span class="hint">Only if you put Caddy, nginx or another proxy in front of Helios. Helios then believes the visitor address and HTTPS use that proxy reports; headers from any other address are ignored. The proxy must pass the original <code>Host</code> header along. See the README for Caddy and nginx examples.</span></div>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+
+<h2 class="state">Why this matters</h2>
+<p class="section-note wide">Over plain <code>http://</code> on your network, passwords and the sign-in cookie travel unprotected. Browsers also give apps their fastest features (threads and shared memory, WebGPU, saving large downloads in the browser) and read a controller only on a secure connection: <code>https://</code>, or <code>localhost</code> on the PC that runs Helios. Ordinary keyboard input works either way.</p>
+</details>
+</div>
+
+@{
+    async Task HomeSection()
+    {
+        <p class="section-note">For phones, tablets and PCs on your own network when Helios is not reachable from the internet. Helios makes a small certificate authority of its own, limited to private addresses and local names (even a stolen key could not vouch for a public website), and a certificate for this PC. Install the authority once on each device you own or look after; devices that cannot install one (most TVs and consoles) will not trust it.</p>
+        <section class="panel">
+          @if (Model.Authority is { } authority)
+          {
+            <dl class="facts">
+              <dt>Authority</dt><dd>@authority.Subject</dd>
+              <dt>Valid until</dt><dd>@authority.NotAfter.ToString("yyyy-MM-dd")</dd>
+              <dt>Fingerprint (SHA-256)</dt><dd class="path">@authority.Fingerprint</dd>
+              <dt>May sign for</dt><dd>@string.Join(", ", authority.AllowedNames), and private addresses</dd>
+              <dt>In use</dt><dd>@(Model.HomeInUse ? "Yes: the installed certificate comes from it, and renews itself" : "No: the installed certificate comes from somewhere else")</dd>
+            </dl>
+            <div class="sec-actions u-margin-top-12px">
+              <a class="btn primary" asp-page="/Admin/Secure" asp-page-handler="HomeDownload">Download the authority certificate</a>
+            </div>
+            <details class="alt-path" open>
+              <summary>Install it on each device</summary>
+              <ul class="u-margin-10px-0-0-18px-line-height-1-6">
+                <li><b>Windows:</b> double-click the file, Install Certificate, choose Local Machine (or Current User), then "Place all certificates in the following store" and pick <i>Trusted Root Certification Authorities</i>. Restart the browser.</li>
+                <li><b>Mac:</b> open the file in Keychain Access, then open it again and under Trust choose "Always Trust".</li>
+                <li><b>iPhone / iPad:</b> send the file to the device (AirDrop or email), open it, install the profile in Settings, then turn it on under Settings &gt; General &gt; About &gt; Certificate Trust Settings.</li>
+                <li><b>Android:</b> Settings &gt; Security &gt; Encryption and credentials &gt; Install a certificate &gt; CA certificate, then pick the file.</li>
+                <li><b>Linux / Firefox:</b> Firefox keeps its own list: Settings &gt; Privacy &amp; Security &gt; View Certificates &gt; Authorities &gt; Import.</li>
+              </ul>
+            </details>
+            <hr class="sec-rule">
+          }
+          <form method="post" asp-page-handler="HomeCreate">
+            <input type="hidden" name="Reach" value="@Model.Reach">
+            <div class="field"><label for="HomeNames">Names and addresses of this PC (one per line)</label><textarea id="HomeNames" name="HomeNames" rows="4" class="u-width-100pc">@Model.HomeNames</textarea>
+              <span class="hint">What you type into the browser to reach Helios: this PC's name and its address on your network (for example 192.168.1.20). If the address changes, make the certificate again.</span></div>
+            @if (Model.Authority is null)
+            {
+              <div class="field"><label for="HomeExtra">Other local names the authority may sign for (optional)</label><textarea id="HomeExtra" name="HomeExtra" rows="2" class="u-width-100pc"></textarea>
+                <span class="hint">By default it may sign for this PC's name, <code>localhost</code>, and names ending in <code>.local</code>, <code>.lan</code>, <code>.home</code>, <code>.home.arpa</code> and <code>.internal</code>. This cannot be widened later without making a new authority.</span></div>
+            }
+            <button class="btn primary" type="submit">@(Model.Authority is null ? "Create the authority and certificate" : "Make the certificate again")</button>
+          </form>
+          @if (Model.Authority is not null)
+          {
+            <form method="post" asp-page-handler="HomeReset" data-confirm="Delete the authority? Devices that trusted it will not trust a new one until you install the new authority certificate on each of them." class="u-margin-top-12px"><button class="btn danger" type="submit">Delete the authority</button></form>
+          }
+        </section>
+    }
+}

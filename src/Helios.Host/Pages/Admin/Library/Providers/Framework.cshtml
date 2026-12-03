@@ -1,0 +1,101 @@
+@page
+@model Helios.Host.Pages.Admin.Library.Providers.FrameworkModel
+@using Helios.Host.Library
+@{
+    var provider = Model.Provider!;
+    var manifest = provider.Manifest;
+    var info = manifest.Framework!;
+    var job = Model.Job;
+    ViewData["Title"] = "Install " + manifest.DisplayName;
+    ViewData["Nav"] = "admin-library";
+}
+
+<div class="topbar"><h1>@manifest.DisplayName</h1> <span class="u-margin-left-10px chip">Framework</span><span class="spacer"></span><a class="btn" asp-page="/Admin/Library/Providers/Index">Back to Providers</a></div>
+@await Component.InvokeAsync("LibraryTabs", new { active = "providers" })
+
+@if (Model.Watching) { <meta http-equiv="refresh" content="3"> }
+
+<section class="u-max-width-760px panel">
+  <p class="u-margin-0">Version <code>@info.Version</code> (pinned), about @FrameworkSpace.Size(info.ApproxSizeBytes) installed. Helios downloads every file itself and checks each against a checksum shipped with Helios <strong>before</strong> the installer runs, because the installer checks none of its own downloads. Nothing runs until you approve the checked files.</p>
+  @if (Model.Space is { } space)
+  {
+    <p class="u-margin-10px-0-0 hint">Installs in <code>@space.InstallPath</code>. Needs @FrameworkSpace.Size(space.NeededBytes) free while installing (@(space.FreeBytes is { } free ? FrameworkSpace.Size(free) + " free" : "free space unknown")).</p>
+  }
+</section>
+
+@if (Model.Installed.Count > 0)
+{
+  <h2 class="state">Installed</h2>
+  @foreach (var version in Model.Installed)
+  {
+    <section class="u-max-width-760px panel">
+      <div class="kv"><span class="chip"><span class="dot ok"></span>Installed</span><span class="chip">Version <code>@version.Version</code></span><span class="chip"><span class="dot ok"></span>Every download matched the checksum shipped with Helios</span></div>
+      <p class="u-margin-10px-0 hint">In <code>@version.InstallPath</code>. Installed @version.InstalledAt.ToLocalTime().ToString("MMM d, HH:mm").</p>
+      <div class="u-display-flex-gap-10px-flex-wrap-wrap">
+        <a class="btn primary" asp-page="/Admin/Library/Build">Build an app from source</a>
+        <form method="post" asp-page-handler="Remove" asp-route-id="@manifest.Id" asp-route-version="@version.Version" data-confirm="Delete this installation? Apps already built are plain files and keep working.">
+          <button class="btn danger" type="submit" disabled="@(job?.IsRunning == true)">Remove</button>
+        </form>
+      </div>
+    </section>
+  }
+}
+
+@if (job is not null)
+{
+  <h2 class="state">Install</h2>
+  <section class="u-max-width-760px panel" aria-live="polite">
+    <div class="kv">
+      @switch (job.Phase)
+      {
+        case FrameworkPhase.Downloading: <span class="chip"><span class="dot warn"></span>Downloading and checking</span> break;
+        case FrameworkPhase.Verified: <span class="chip"><span class="dot ok"></span>Checked: waiting for your approval</span> break;
+        case FrameworkPhase.Installing: <span class="chip"><span class="dot warn"></span>Installing</span> break;
+        case FrameworkPhase.Verifying: <span class="chip"><span class="dot warn"></span>Testing it</span> break;
+        case FrameworkPhase.Done: <span class="chip"><span class="dot ok"></span>Done</span> break;
+        case FrameworkPhase.Failed: <span class="chip"><span class="dot bad"></span>Failed</span> break;
+        default: <span class="chip"><span class="dot warn"></span>Cancelled</span> break;
+      }
+    </div>
+    <p class="u-margin-10px-0-0">@job.Message</p>
+    @if (job.Phase == FrameworkPhase.Downloading && job.BytesTotal > 0)
+    {
+      <progress max="@job.BytesTotal" value="@job.BytesDone" class="u-width-100pc-margin-top-10px"></progress>
+      <p class="u-margin-6px-0-0 hint">@FrameworkSpace.Size(job.BytesDone) of @FrameworkSpace.Size(job.BytesTotal)</p>
+    }
+    @if (job.Phase == FrameworkPhase.Verified)
+    {
+      <ul class="u-margin-10px-0-0-padding-left-18px hint">
+        @foreach (var file in job.Files) { <li><code>@file.Name</code>, @FrameworkSpace.Size(file.Size), SHA-256 <code>@file.Sha256[..12]…</code> matches</li> }
+      </ul>
+      <div class="u-display-flex-gap-10px-margin-t-ef61">
+        <form method="post" asp-page-handler="Approve" asp-route-id="@manifest.Id"><button class="btn primary" type="submit">Approve and install</button></form>
+        <form method="post" asp-page-handler="Cancel" asp-route-id="@manifest.Id"><button class="btn" type="submit">Discard</button></form>
+      </div>
+    }
+    @if (job.IsRunning)
+    {
+      <form method="post" asp-page-handler="Cancel" asp-route-id="@manifest.Id" class="u-margin-top-12px"><button class="btn" type="submit">Cancel</button></form>
+    }
+    @if (job.LogPath is { } logPath && job.Phase is FrameworkPhase.Failed or FrameworkPhase.Installing or FrameworkPhase.Verifying)
+    {
+      <p class="u-margin-10px-0-0 hint">The installer's output is in <code>@logPath</code>.</p>
+    }
+  </section>
+}
+
+@if (Model.Installed.Count == 0 && job?.IsRunning != true && job?.Phase != FrameworkPhase.Verified)
+{
+  <h2 class="state">Install</h2>
+  <section class="u-max-width-760px panel">
+    @if (Model.CannotInstall is { } why)
+    {
+      <p class="u-margin-0">@why</p>
+    }
+    else
+    {
+      <p class="u-margin-0">This downloads about @FrameworkSpace.Size(info.Install!.Archives[Helios.Providers.Runtime.ProviderManifestLoader.CurrentPlatform()].Sum(f => f.Size) + info.Install.Emsdk.Size) from GitHub and Google's build servers.</p>
+      <form method="post" asp-page-handler="Start" asp-route-id="@manifest.Id" class="u-margin-top-12px"><button class="btn primary" type="submit">Download and check</button></form>
+    }
+  </section>
+}

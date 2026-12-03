@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Helios.Apps\Helios.Apps.csproj" />
+    <ProjectReference Include="..\Helios.Domain\Helios.Domain.csproj" />
+    <ProjectReference Include="..\Helios.Providers.Abstractions\Helios.Providers.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

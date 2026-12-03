@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: Library - Helios</title>
+<link rel="stylesheet" href="../../src/Helios.Host/wwwroot/css/site.css">
+
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="side">
+    <a class="brand" href="index.html"><span class="mark"></span><span>Helios<br><small>your apps, in your browser</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a aria-current="page" href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Library</a>
+      <a href="help.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.6v.2"/></svg>Help</a>
+      <p class="nav-label">Admin</p>
+      <a href="admin-overview.html"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 8h6V4h-6zM4 20h6v-3H4z"/></svg>Overview</a>
+      <a href="admin-users.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Users</a>
+      <a href="manage-apps.html"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Manage Library</a>
+      <a href="admin-secure.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
+      <a href="audit-log.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Audit log</a>
+    </nav>
+    <div class="side-foot">
+      <details class="usermenu">
+        <summary>
+          <span class="avatar">A</span>
+          <span class="who">admin<small>Admin</small></span>
+        </summary>
+        <div class="menu">
+          <a href="my-settings.html">My settings</a>
+          <a href="change-password.html">Change password</a>
+          <hr>
+          <form action="login.html" method="get"><button type="submit">Sign out</button></form>
+        </div>
+      </details>
+      <p><a href="legal.html">Legal notice</a> · Run only apps you own or license</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="topbar">
+  <label class="search"><span class="sr-only">Search library</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search your library">
+  </label>
+  <span class="spacer"></span> </div>
+
+
+<section class="section">
+  <div class="section-head">
+    <h2>Your library</h2>
+    <div class="tabs" role="group" aria-label="Filter by category">
+      <button class="tab" aria-pressed="true" data-f="all">All</button>
+      <button class="tab" aria-pressed="false" data-f="App">App</button>
+      <button class="tab" aria-pressed="false" data-f="Game">Game</button>
+      <button class="tab" aria-pressed="false" data-f="Emulator">Emulator</button>
+    </div>
+  </div>
+  <p class="hint" style="margin:0 0 14px;max-width:none">One app runs at a time for now. <b>Leave</b> on an app's page brings you back here and keeps it running; <b>End</b> closes it. It runs in this browser, so closing the tab stops it unless the app saves its own progress.</p>
+  <div class="grid library-grid" id="grid">
+      <article class="openable card" data-sys="Game" data-name="Warzone 2100" data-status="open">
+        <div class="cover c1" style="aspect-ratio:16/9"><span class="badge">Game</span><b>Warzone 2100</b></div>
+        <div class="meta" style="justify-content:flex-start;gap:10px;padding:10px 0 0"><span class="chip"><span class="dot ok"></span>Running</span><span class="hint">since 14:05</span></div>
+        <div class="above" style="display:flex;gap:8px;align-items:center;margin-top:10px"><form onsubmit="return false" method="post" action="#" style="display:inline-flex;margin:0"><button class="btn small danger" type="submit">End</button></form><a class="btn small" href="#settings-warzone-2100">Settings</a></div>
+        <a class="hit" href="launch.html" aria-label="Open Warzone 2100"></a>
+      </article>
+      <article class="openable card" data-sys="Emulator" data-name="TabStationToo" data-status="recent">
+        <div class="cover c3" style="aspect-ratio:16/9"><span class="badge">Emulator</span><b>TabStationToo</b></div>
+        <div class="meta" style="justify-content:flex-start;gap:10px;padding:10px 0 0"><span class="chip" title="You stated you own or license this."><span class="dot ok"></span>Approved</span><span class="hint">Played yesterday</span></div>
+        <div class="above" style="display:flex;gap:8px;align-items:center;margin-top:10px"><a class="btn small" href="#settings-tabstationtoo">Settings</a></div>
+        <a class="hit" href="launch.html" aria-label="Open TabStationToo"></a>
+      </article>
+      <article class="openable card" data-sys="Emulator" data-name="N64Wasm" data-status="new">
+        <div class="cover c8" style="aspect-ratio:16/9"><span class="badge">Emulator</span><b>N64Wasm</b></div>
+        <div class="meta" style="justify-content:flex-start;gap:10px;padding:10px 0 0"><span class="chip" title="Tell Helios you own or license it before you open it for the first time."><span class="dot warn"></span>Needs your statement</span><span class="hint">Not opened yet</span></div>
+        <a class="hit" href="entitlement.html" aria-label="Open N64Wasm"></a>
+      </article>
+  </div>
+  <p class="hint" id="empty" hidden>No apps match.</p>
+  <p class="hint" style="margin-top:14px;max-width:none">Apps open in your own browser and run on your own computer. The first time you open an app, Helios asks you to confirm that you own or license it.</p>
+</section>
+
+<p class="annot"><b>Design note (2026-11-29): the Library is the one home, and it is one catalog.</b> Now playing is gone, and so are the separate <i>My open apps</i> and <i>Continue</i> lists: an open app and a recently played app are the same app in a different state, so there is <b>one catalog of your library at the top of the page</b>, and each card says where that app is. <b>Status on the card:</b> <i>Running</i> with the time it started (and an <b>End</b> button), <i>Played yesterday</i> or a date, <i>Approved</i> for an app not opened yet, or <i>Needs your statement</i>. <b>Order:</b> what is running first, then what was opened most recently, then the rest by name. <b>Settings</b> is on every card that has been opened (running or played before); it opens that app's settings panel at the bottom (hidden until pressed; <b>Done</b> hides it; linkable, for example <code>#settings-warzone-2100</code>). An app never opened has no Settings button, because it has nothing stored yet. <b>Leave</b> on an app's page, and every link that used to go to Now playing, comes back here and keeps the app running; <b>End</b> closes it. One app runs at a time for now, and opening another closes it (the line above the catalog says so while something is running). <b>Filters:</b> the search box and the category buttons (All, App, Game, Emulator) apply to every card. There is no filter for status: each card already says whether it is running or when it was played, and running apps are listed first. The design draws the panels for Warzone 2100 and TabStationToo; every other app has the same one. The storage rows at the bottom of each panel are read from the app's own address in a hidden frame while the panel is open, without starting the app.</p>
+
+<section class="section settings-panel" id="settings-warzone-2100">
+  <div class="section-head"><h2>Settings for Warzone 2100</h2><span>Only for you, kept in this browser</span><a class="btn small" href="#">Done</a></div>
+  <div class="panel">
+    <p class="hint settings-note">Warzone 2100 is open. What you choose here is used when you go back to it.</p>
+    <div class="field settings-field"><label>How it starts</label>
+      <div class="fps-limit">
+        <label class="fps-any"><input type="radio" name="start-warzone-2100" value="normal" checked> Normal</label>
+        <label class="fps-any"><input type="radio" name="start-warzone-2100" value="wide"> Wide</label>
+        <label class="fps-any"><input type="radio" name="start-warzone-2100" value="full"> Full screen</label>
+        <div class="fps-actions"><button type="button" class="btn small" title="Apps you have not chosen for will start this way">Use this for every app</button> <button type="button" class="btn small">Use my default again</button> <span class="hint">Saved for this app only.</span></div>
+      </div>
+      <span class="hint">Wide hides the side menu so the app gets more room. Full screen fills your screen; browsers only allow that after a click, so Helios shows a <b>Press to go full screen</b> button over the app when it opens.</span>
+    </div>
+    <div class="field settings-field"><label>Frame limit</label>
+      <div class="fps-limit">
+        <label class="fps-any"><input type="checkbox" checked> Match my screen</label>
+        <div class="fps-slider"><input type="range" min="30" max="120" step="1" value="60" disabled><output>60</output><span>fps</span></div>
+        <div class="fps-actions"><button type="button" class="btn small" title="Apps you have not set a limit for will use this one">Use this for every app</button> <button type="button" class="btn small">Use my default again</button> <span class="hint">Saved for this app only.</span></div>
+      </div>
+      <span class="hint">The app draws as often as your screen refreshes. Turn off Match my screen to hold it to a limit from 30 to 120; it looks smoothest when the limit divides the rate of your screen (30 on a 60 Hz screen, 60 on a 120 Hz one).</span>
+    </div>
+    <div class="field settings-field settings-wide"><label>Outside access <span class="chip">Coming soon</span></label>
+      <p class="hint"><b>Coming soon.</b> Your admin will be able to let an app reach outside Helios, and you will choose here what you allow. This table shows how it will look.</p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Option</th><th>What it allows</th><th>For me</th></tr></thead>
+        <tbody>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Content from outside addresses</td></tr>
+        <tr>
+          <td><b>Outside scripts</b></td>
+          <td>Load scripts from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="scripts"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside styles</b></td>
+          <td>Load style sheets from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="styles"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside fonts</b></td>
+          <td>Load fonts from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="fonts"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside images</b></td>
+          <td>Load pictures from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="images"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside audio and video</b></td>
+          <td>Load sound and video from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="media"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside workers</b></td>
+          <td>Run background workers loaded from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="workers"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside frames</b></td>
+          <td>Show pages from outside addresses inside the app.</td>
+          <td style="width:230px"><select disabled aria-label="frames"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside files without a resource policy</b></td>
+          <td>Use outside files that do not say they may be used by other sites (the browser's credentialless mode).</td>
+          <td style="width:230px"><select disabled aria-label="corp"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Connections and downloads</td></tr>
+        <tr>
+          <td><b>Connections</b></td>
+          <td>Connect to outside addresses while it runs, over https.</td>
+          <td style="width:230px"><select disabled aria-label="connect"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>WebSockets</b></td>
+          <td>Open WebSocket connections (wss) to outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="websocket"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Downloads</b></td>
+          <td>Download large content while it runs. The person is told before a large download begins and can stop it; it is kept in their browser, counted in the app's storage, and cleared by Erase.</td>
+          <td style="width:230px"><select disabled aria-label="download"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Sending forms</b></td>
+          <td>Submit forms to outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="forms"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Running code</td></tr>
+        <tr>
+          <td><b>Run text as code</b></td>
+          <td><span class="bad-text">Stronger than the others.</span> Let the app build code from text (<b>eval</b>). Anything it fetches could then run as part of it. Only an admin can turn it on.</td>
+          <td style="width:230px"><select disabled aria-label="eval"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Build with no WebAssembly file</b></td>
+          <td>Accept a build that has no WebAssembly file of its own because it loads its engine from outside.</td>
+          <td style="width:230px"><select disabled aria-label="nowasm"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Device features</td></tr>
+        <tr>
+          <td><b>Camera and microphone</b></td>
+          <td>Ask the person for their camera or microphone.</td>
+          <td style="width:230px"><select disabled aria-label="camera"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Location</b></td>
+          <td>Ask the person for their location.</td>
+          <td style="width:230px"><select disabled aria-label="location"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>USB and other devices</b></td>
+          <td>Connect to USB and similar devices.</td>
+          <td style="width:230px"><select disabled aria-label="usb"><option>Off, set by your admin</option></select></td>
+        </tr>
+        </tbody>
+      </table></div>
+      <span class="hint">Warzone 2100 asks for no outside access, so every option is off. The same table your admin uses, with fewer choices: you can allow or block what your admin left to you or turned on; what your admin turned off, or kept for admins, is shown and cannot be changed here.</span>
+    </div>
+    <h3 class="settings-sub">What Warzone 2100 keeps in this browser</h3>
+    <p class="hint settings-note">Read from Warzone 2100's own address, without starting the app. <b>Everything here is stored by your browser, on this computer, for Warzone 2100 only; none of it is kept on the host.</b> <b>This app can keep up to about 3.2 GB on this device:</b> the first time you play it, your browser may keep the app's program and data so it starts faster next time.</p>
+    <p class="hint">Where it is: your browser keeps it in its own site data for this app's address, so you can also see and remove it there. In Chrome and Edge that is Settings &gt; Privacy and security &gt; Site settings &gt; View permissions and data stored across sites. The size can read higher than what the app downloaded, because the browser counts everything the app's address keeps.</p>
+    <table class="dock-table">
+        <tr><td>Total</td><td>3.2 GB of 180 GB. The 180 GB is what the browser allows right now; it changes as the disk fills or empties. It is Cache and App data added together.<div class="row-actions"><button type="button" class="btn danger">Erase everything</button></div></td></tr>
+        <tr><td>Cache</td><td>2.9 GB. The app's program and big files that Helios saved, so the next start downloads less. Nothing you made is in it, so it is safe to clear.<div class="row-actions"><button type="button" class="btn">Clear 2.9 GB</button></div></td></tr>
+        <tr><td>App data</td><td>0.3 GB. Saved games, settings, and anything the app downloaded or made for itself. Only Warzone 2100 knows what is inside, and erasing it removes your progress. It cannot be undone.<div class="row-actions"><button type="button" class="btn">Erase 0.3 GB</button></div></td></tr>
+        <tr><td>Keep it</td><td><span class="warn">No, the browser may clear it when the disk is short. </span><div class="row-actions"><button type="button" class="btn">Ask the browser to keep it</button></div></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="section settings-panel" id="settings-tabstationtoo">
+  <div class="section-head"><h2>Settings for TabStationToo</h2><span>Only for you, kept in this browser</span><a class="btn small" href="#">Done</a></div>
+  <div class="panel">
+    <p class="hint settings-note">TabStationToo is not running. What you choose here is used the next time you open it, and none of this starts it.</p>
+    <div class="field settings-field"><label>How it starts</label>
+      <div class="fps-limit">
+        <label class="fps-any"><input type="radio" name="start-tabstationtoo" value="normal"> Normal</label>
+        <label class="fps-any"><input type="radio" name="start-tabstationtoo" value="wide" checked> Wide</label>
+        <label class="fps-any"><input type="radio" name="start-tabstationtoo" value="full"> Full screen</label>
+        <div class="fps-actions"><button type="button" class="btn small" title="Apps you have not chosen for will start this way">Use this for every app</button> <button type="button" class="btn small">Use my default again</button> <span class="hint">Saved for this app only.</span></div>
+      </div>
+      <span class="hint">Wide hides the side menu so the app gets more room. Full screen fills your screen; browsers only allow that after a click, so Helios shows a <b>Press to go full screen</b> button over the app when it opens.</span>
+    </div>
+    <div class="field settings-field"><label>Frame limit</label>
+      <div class="fps-limit">
+        <label class="fps-any"><input type="checkbox" checked> Match my screen</label>
+        <div class="fps-slider"><input type="range" min="30" max="120" step="1" value="60" disabled><output>60</output><span>fps</span></div>
+        <div class="fps-actions"><button type="button" class="btn small" title="Apps you have not set a limit for will use this one">Use this for every app</button> <button type="button" class="btn small">Use my default again</button> <span class="hint">Saved for this app only.</span></div>
+      </div>
+      <span class="hint">The app draws as often as your screen refreshes. Turn off Match my screen to hold it to a limit from 30 to 120; it looks smoothest when the limit divides the rate of your screen (30 on a 60 Hz screen, 60 on a 120 Hz one).</span>
+    </div>
+    <div class="field settings-field settings-wide"><label>Outside access <span class="chip">Coming soon</span></label>
+      <p class="hint"><b>Coming soon.</b> Your admin will be able to let an app reach outside Helios, and you will choose here what you allow. This table shows how it will look.</p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Option</th><th>What it allows</th><th>For me</th></tr></thead>
+        <tbody>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Content from outside addresses</td></tr>
+        <tr>
+          <td><b>Outside scripts</b></td>
+          <td>Load scripts from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="scripts"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside styles</b></td>
+          <td>Load style sheets from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="styles"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside fonts</b></td>
+          <td>Load fonts from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="fonts"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside images</b></td>
+          <td>Load pictures from outside addresses.</td>
+          <td style="width:230px"><select aria-label="images"><option selected="selected">Allowed</option><option>Blocked for me</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside audio and video</b></td>
+          <td>Load sound and video from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="media"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside workers</b></td>
+          <td>Run background workers loaded from outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="workers"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside frames</b></td>
+          <td>Show pages from outside addresses inside the app.</td>
+          <td style="width:230px"><select disabled aria-label="frames"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Outside files without a resource policy</b></td>
+          <td>Use outside files that do not say they may be used by other sites (the browser's credentialless mode).</td>
+          <td style="width:230px"><select disabled aria-label="corp"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Connections and downloads</td></tr>
+        <tr>
+          <td><b>Connections</b></td>
+          <td>Connect to outside addresses while it runs, over https.</td>
+          <td style="width:230px"><select disabled aria-label="connect"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>WebSockets</b></td>
+          <td>Open WebSocket connections (wss) to outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="websocket"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Downloads</b></td>
+          <td>Download large content while it runs. The person is told before a large download begins and can stop it; it is kept in their browser, counted in the app's storage, and cleared by Erase.</td>
+          <td style="width:230px"><select disabled aria-label="download"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Sending forms</b></td>
+          <td>Submit forms to outside addresses.</td>
+          <td style="width:230px"><select disabled aria-label="forms"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Running code</td></tr>
+        <tr>
+          <td><b>Run text as code</b></td>
+          <td><span class="bad-text">Stronger than the others.</span> Let the app build code from text (<b>eval</b>). Anything it fetches could then run as part of it. Only an admin can turn it on.</td>
+          <td style="width:230px"><select disabled aria-label="eval"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Build with no WebAssembly file</b></td>
+          <td>Accept a build that has no WebAssembly file of its own because it loads its engine from outside.</td>
+          <td style="width:230px"><select disabled aria-label="nowasm"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr><td colspan="3" style="font-weight:650;background:rgba(255,255,255,.04)">Device features</td></tr>
+        <tr>
+          <td><b>Camera and microphone</b></td>
+          <td>Ask the person for their camera or microphone.</td>
+          <td style="width:230px"><select disabled aria-label="camera"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>Location</b></td>
+          <td>Ask the person for their location.</td>
+          <td style="width:230px"><select disabled aria-label="location"><option>Off, set by your admin</option></select></td>
+        </tr>
+        <tr>
+          <td><b>USB and other devices</b></td>
+          <td>Connect to USB and similar devices.</td>
+          <td style="width:230px"><select disabled aria-label="usb"><option>Off, set by your admin</option></select></td>
+        </tr>
+        </tbody>
+      </table></div>
+      <span class="hint">The same table your admin uses, with fewer choices: you can allow or block what your admin left to you or turned on (blocking something the app needs may stop it starting); what your admin turned off, or kept for admins, is shown and cannot be changed here.</span>
+    </div>
+    <h3 class="settings-sub">What TabStationToo keeps in this browser</h3>
+    <p class="hint settings-note">Read from TabStationToo's own address, without starting the app. <b>Everything here is stored by your browser, on this computer, for TabStationToo only; none of it is kept on the host.</b> <b>This app can keep up to about 3.2 GB on this device:</b> the first time you play it, your browser may keep the app's program and data so it starts faster next time.</p>
+    <p class="hint">Where it is: your browser keeps it in its own site data for this app's address, so you can also see and remove it there. In Chrome and Edge that is Settings &gt; Privacy and security &gt; Site settings &gt; View permissions and data stored across sites. The size can read higher than what the app downloaded, because the browser counts everything the app's address keeps.</p>
+    <table class="dock-table">
+        <tr><td>Total</td><td>3.2 GB of 180 GB. The 180 GB is what the browser allows right now; it changes as the disk fills or empties. It is Cache and App data added together.<div class="row-actions"><button type="button" class="btn danger">Erase everything</button></div></td></tr>
+        <tr><td>Cache</td><td>2.9 GB. The app's program and big files that Helios saved, so the next start downloads less. Nothing you made is in it, so it is safe to clear.<div class="row-actions"><button type="button" class="btn">Clear 2.9 GB</button></div></td></tr>
+        <tr><td>App data</td><td>0.3 GB. Saved games, settings, and anything the app downloaded or made for itself. Only TabStationToo knows what is inside, and erasing it removes your progress. It cannot be undone.<div class="row-actions"><button type="button" class="btn">Erase 0.3 GB</button></div></td></tr>
+        <tr><td>Keep it</td><td><span class="warn">No, the browser may clear it when the disk is short. </span><div class="row-actions"><button type="button" class="btn">Ask the browser to keep it</button></div></td></tr>
+    </table>
+  </div>
+</section>
+  </main>
+</div>
+
+  <script src="../../src/Helios.Host/wwwroot/js/library.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Helios.Domain\Helios.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
